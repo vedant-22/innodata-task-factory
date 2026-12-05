@@ -31,6 +31,7 @@ packages = ["src/taskfactory"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+norecursedirs = ["canaries", "eval", ".*", "__pycache__"]
 markers = [
     "docker: needs a running Docker daemon (fast lane)",
     "slow: takes more than a minute",

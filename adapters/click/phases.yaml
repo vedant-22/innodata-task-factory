@@ -1,0 +1,44 @@
+# Processing phase of every function in the package (architecture 7.1). File default first, then
+# qualname patterns (fnmatch) that override it. Used to derive a task's phase from its patch hunks.
+files:
+  src/click/parser.py: tokenize
+  src/click/types.py: conversion and validation
+  src/click/formatting.py: rendering
+  src/click/exceptions.py: error and exit
+  src/click/utils.py: I/O side effects
+  src/click/termui.py: I/O side effects
+  src/click/_termui_impl.py: I/O side effects
+  src/click/_compat.py: I/O side effects
+  src/click/testing.py: test-runner utilities
+  src/click/shell_completion.py: completion logic
+  src/click/decorators.py: dispatch and lifecycle
+  src/click/core.py: dispatch and lifecycle
+  src/click/globals.py: dispatch and lifecycle
+functions:
+  src/click/core.py:
+    "*.consume_value": value sourcing
+    "*.resolve_envvar_value": value sourcing
+    "*.value_from_envvar": value sourcing
+    "*.get_default": value sourcing
+    "Context.lookup_default": value sourcing
+    "Option.prompt_for_value": value sourcing
+    "*.type_cast_value": conversion and validation
+    "*.process_value": conversion and validation
+    "*.handle_parse_result": conversion and validation
+    "*.value_is_missing": conversion and validation
+    "*.format_*": rendering
+    "*.get_help_record": rendering
+    "*.get_usage": rendering
+    "*.get_help": rendering
+    "*.collect_usage_pieces": rendering
+    "*.get_short_help_str": rendering
+    "*.make_metavar": rendering
+    "*.get_error_hint": error and exit
+    "*.to_info_dict": introspection and serialization
+    "*.shell_complete": completion logic
+    "*._main_shell_completion": completion logic
+  src/click/types.py:
+    "*.to_info_dict": introspection and serialization
+    "*.shell_complete": completion logic
+    "*.get_metavar": rendering
+    "*.get_missing_message": rendering

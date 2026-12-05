@@ -1,0 +1,99 @@
+"""`factory run`: drives a whole run. Detached runs start in their own session, so a dying parent
+(for example a terminal or an agent session) does not kill them. One writer per run (lock)."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+import traceback
+from pathlib import Path
+
+from .config import load_adapter, load_factory
+from .llm.claude_cli import ModelLayer, cli_version
+from .packager import runner_sha
+from .sandbox import fast_lane, image
+from .stages import s0_ingest
+from .state import Run, factory_version
+from .util import ROOT, read_json, write_json
+from . import pipeline
+
+
+def _detach(args, run: Run) -> int:
+    argv = [a for a in sys.argv[1:] if a != "--detach"]
+    if "--run-id" not in argv and not args.resume:
+        argv += ["--run-id", run.run_id]
+    log = open(run.dir / "run.log", "a")
+    p = subprocess.Popen([sys.executable, "-m", "taskfactory.cli"] + argv, stdout=log, stderr=subprocess.STDOUT,
+                         stdin=subprocess.DEVNULL, start_new_session=True, cwd=str(ROOT))
+    (run.dir / "detached.pid").write_text(str(p.pid))
+    print(f"started run {run.run_id} detached (pid {p.pid}); log: runs/{run.run_id}/run.log")
+    return 0
+
+
+def main(args) -> int:
+    a = load_adapter(args.repo)
+    cfg = load_factory()
+    run_id = args.resume or args.run_id or Run.make_id(a, args.seed, args.batch)
+    run = Run(run_id)
+    if args.detach:
+        return _detach(args, run)
+    run.acquire()
+    logf = open(run.dir / "progress.log", "a")
+
+    def log(msg):
+        line = f"{time.strftime('%H:%M:%S')} {msg}"
+        print(line, flush=True)
+        logf.write(line + "\n")
+        logf.flush()
+
+    meta = read_json(run.dir / "run.json", {})
+    if not meta:
+        meta = {"run_id": run_id, "adapter": str(Path(args.repo)), "repo": a.repo_slug, "base_commit": a.base_commit,
+                "seed": args.seed, "batch": args.batch, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+                "factory_version": factory_version(), "claude_cli": cli_version(), "candidate_file": args.candidate}
+        write_json(run.dir / "run.json", meta)
+    ml = ModelLayer(ROOT / "cassettes" / run_id, run.dir / "ledger_model.jsonl", mode=args.mode, log=log,
+                    timeout_sec=cfg["caps"]["call_timeout_sec"], backoff_min=cfg["retry_backoff_min"])
+    log(f"run {run_id} mode={args.mode} factory={meta['factory_version']}")
+    baseline = s0_ingest.run(a, run, log=log)
+    tag = image.ensure_image(a, log=log)
+    canonical = runner_sha(fast_lane.runner_files())
+
+    if args.candidate:
+        candidates = [json.loads((ROOT / args.candidate).read_text())]
+    else:
+        from . import discovery  # S1 to S4
+        candidates = discovery.run(a, run, ml, cfg, n=args.n, seed=args.seed, batch=args.batch, log=log)
+
+    results = read_json(run.dir / "results.json", {})
+    for cand in candidates:
+        key = cand["id"]
+        if results.get(key, {}).get("status") in ("valid", "dropped") and results[key].get("factory") == meta["factory_version"]:
+            log(f"[{key}] already {results[key]['status']}, skipping")
+            continue
+        try:
+            b = pipeline.TaskBuild(a, run, ml, cfg, cand, tag, baseline, args.seed, log=log).build()
+            results[key] = {"status": "built", "build": b}
+            write_json(run.dir / "results.json", results)
+            if args.until == "S8":
+                continue
+            v = pipeline.validate(a, run, tag, b, canonical, args.arm_runs, args.amd_runs, log=log)
+            results[key] = {"status": "valid" if v["valid"] else "invalid", "build": b,
+                            "validation": {"valid": v["valid"], "parity": v["parity"], "g15": v["g15"]["passed"],
+                                           "g8": v["g8"]["passed"], "lint": v["g8"]["lint"]},
+                            "factory": meta["factory_version"]}
+            log(f"[{key}] {'VALID' if v['valid'] else 'NOT VALID'}")
+        except pipeline.Dropped as e:
+            results[key] = {"status": "dropped", "stage": e.stage, "gate": e.gate, "detail": e.detail,
+                            "factory": meta["factory_version"]}
+            run.ledger(event="drop", task=key, stage=e.stage, gate=e.gate, detail=e.detail)
+            log(f"[{key}] DROPPED at {e.stage}/{e.gate}: {str(e.detail)[:300]}")
+        except Exception as e:  # noqa: BLE001 - one task's crash must not stop the run
+            results[key] = {"status": "error", "error": repr(e), "trace": traceback.format_exc()[-3000:]}
+            log(f"[{key}] ERROR {e!r}")
+        write_json(run.dir / "results.json", results)
+    log(f"done: {sum(1 for r in results.values() if r.get('status') == 'valid')} valid of {len(results)}; "
+        f"model calls this process {ml.calls}, drift {ml.drift_count}")
+    return 0

@@ -1,0 +1,40 @@
+# {{ s.title }}
+
+## Background
+
+{{ s.context }}
+
+## Requirements
+
+{% for r in s.requirements %}- **{{ r.id }}.** {{ r.text }}
+{% endfor %}
+## Public interface
+
+{% for p in s.public_interface %}- `{{ p.signature }}`: {{ p.description }}
+{% endfor %}
+## Examples
+{% for e in examples %}
+### Example {{ loop.index }}: {{ e.title }}
+
+```python
+{{ e.code }}
+```
+
+{{ e.invocation }}{% if e.trailing_newline %} (the text ends with a newline){% endif %}:
+
+```text
+{{ e.shown_output }}
+```
+
+The exit code is {{ e.expected_exit_code }}.
+{% endfor %}
+## Repository rules
+
+- Every existing test must keep passing.
+{% for rule in rules %}- {{ rule }}
+{% endfor %}- Do not add new dependencies.
+
+## Not in scope
+
+{% for o in s.out_of_scope %}- {{ o }}
+{% endfor %}

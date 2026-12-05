@@ -32,6 +32,11 @@ def cmd_image(args):
     return 0
 
 
+def cmd_run(args):
+    from . import runner_main
+    return runner_main.main(args)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory", description="Coding task factory")
     p.add_argument("--repo", default=None, help="adapter yaml (default: default_adapter in factory.yaml)")
@@ -43,6 +48,19 @@ def main(argv=None):
     s = sub.add_parser("image", help="build or reuse the task environment image")
     s.add_argument("--platform")
     s.set_defaults(fn=cmd_image)
+    s = sub.add_parser("run", help="run the pipeline (live calls are recorded, recorded calls are reused)")
+    s.add_argument("--candidate", help="a single hand-picked candidate json (skips S1 to S4)")
+    s.add_argument("--n", type=int, default=5)
+    s.add_argument("--seed", type=int, default=42)
+    s.add_argument("--batch", type=int, default=1)
+    s.add_argument("--run-id")
+    s.add_argument("--resume", help="run id to resume")
+    s.add_argument("--mode", default="auto", choices=["auto", "record", "replay"])
+    s.add_argument("--arm-runs", type=int, default=3)
+    s.add_argument("--amd-runs", type=int, default=1)
+    s.add_argument("--until", default="S9", help="last stage to run")
+    s.add_argument("--detach", action="store_true", help="start in a new session, log to runs/<id>/run.log")
+    s.set_defaults(fn=cmd_run)
     args = p.parse_args(argv)
     if not args.repo:
         from .config import load_factory

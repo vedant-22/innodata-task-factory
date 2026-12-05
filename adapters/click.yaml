@@ -45,3 +45,5 @@ prompt_context:
     - "Offline and deterministic: no network, sleeps, threads, subprocesses, real terminals, pagers, editors, `click.launch`, `click.edit`, `click.getchar`, clipboard or colour detection."
     - "Help output assertions must pin the width with `context_settings={\"terminal_width\": 80}` and check only the lines the text states."
     - "Import only `click`, `click.testing`, `pytest` and the standard library."
+  example_invocation: "Running `click.testing.CliRunner().invoke(cli, {argv}{env}{input})` gives this `result.output`"
+example_harness: adapters/click/example_harness.py

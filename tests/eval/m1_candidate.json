@@ -1,0 +1,11 @@
+{
+  "id": "m1-atomic-unchanged",
+  "title": "Atomic file output that leaves the target untouched when the content did not change",
+  "summary": "click.File(..., atomic=True) and click.open_file(..., atomic=True) always replace the target file on close, even when the new content is byte-identical to the old one. Build tools that generate source files then see a fresh modification time and rebuild everything downstream. Add an opt-in so that an atomic write whose final content equals the existing file's content does not replace the file, while every other behaviour of atomic writes stays the same.",
+  "mechanism": "I/O side-effect semantics",
+  "interface_kind": "new kwarg",
+  "predicted_phase": "I/O side effects",
+  "interaction_surfaces": ["click.File parameter type", "lazy files", "the '-' stdout convention"],
+  "grounding": {"kind": "issue", "issue": 1378, "stance": "neutral"},
+  "why_not_bugfix": "Replacing the file on every atomic close is the documented behaviour today. Skipping an unchanged write is a new capability that users must ask for."
+}
