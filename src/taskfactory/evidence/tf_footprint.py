@@ -1,10 +1,11 @@
 """Evidence-lane pytest plugin: which functions of the package does each test execute? No deps."""
 import json
+import os
 import sys
 
 import pytest
 
-SRC = "/app/src/click/"
+SRC = os.environ.get("TF_FOOTPRINT_SRC", "/app/src/")
 _data = {}
 
 

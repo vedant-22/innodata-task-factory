@@ -60,6 +60,6 @@ main() {
     [ -f "$RUN/$f" ] && [ ! -L "$RUN/$f" ] && cp "$RUN/$f" "$LOG/$f" 2>/dev/null
   done
   tail -n 6 "$LOG/regression.log" "$LOG/feature.log" 2>/dev/null
-  python -I -S "$SAFE/runner/grade.py" "$SAFE" "$RUN" "$LOG" "$PRIV" "$REPO/src/click"
+  python -I -S "$SAFE/runner/grade.py" "$SAFE" "$RUN" "$LOG" "$PRIV" "$REPO/src"
 }
 main "$@"; exit $?

@@ -1,0 +1,26 @@
+# Task factory. Every target that a judge needs works without a model key.
+SHELL := /bin/bash
+REPO ?= adapters/click.yaml
+SET ?= $(shell ls -d outputs/*/ 2>/dev/null | head -1)
+HARBOR ?= uv run harbor
+FACTORY := uv run factory --repo $(REPO)
+
+.PHONY: setup doctor test selfcheck image verify demo replay reproduce run docs prepush clean
+
+setup:            ## python env, clone of the target repo at the base commit, novelty refs
+	bash scripts/setup.sh $(REPO)
+
+doctor:           ## versions and prerequisites
+	$(FACTORY) doctor
+
+test:             ## unit tests, no Docker
+	uv run pytest -m "not docker"
+
+selfcheck:        ## every canary, including the nine cheat patches (Docker)
+	$(FACTORY) selfcheck
+
+image:            ## build or reuse the task environment image
+	$(FACTORY) image
+
+clean:            ## remove scratch folders (runs/ and work/ are git-ignored)
+	@echo "Scratch lives in work/, runs/ and outputs-replay/. Remove them by hand if you want the space back."

@@ -1,4 +1,5 @@
 # Factory settings. Every model role is one line, so anyone with a key can change it.
+default_adapter: adapters/click.yaml
 default_model: claude-fable-5-2
 roles:
   cartographer:   {model: claude-fable-5-2, effort: high}
