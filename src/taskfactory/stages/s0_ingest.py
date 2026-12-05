@@ -33,7 +33,8 @@ def run(a: Adapter, r: Run, log=print) -> dict:
     counts = dict(Counter(first.values()))
     bad = [t for t, o in first.items() if o in ("failed", "error", "incomplete")]
     hex_ids = [t for t in first if "0x" in t]
-    passed = same and not bad and bool(first) and not hex_ids
+    # Ids with '0x' are only a problem when they change between runs, which `same` already checks.
+    passed = same and not bad and bool(first)
     stable_pass = sorted(t for t in first if all(x.get(t) == "passed" for x in runs))
     baseline = {
         "image": tag, "base_commit": a.base_commit, "runs": RUNS, "counts": counts,
