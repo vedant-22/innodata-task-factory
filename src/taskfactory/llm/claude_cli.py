@@ -25,6 +25,7 @@ from . import errors
 CLAUDE = os.environ.get("TF_CLAUDE_BIN") or shutil.which("claude") or str(Path.home() / ".local/bin/claude")
 AGENT_TOOLS = "Read,Edit,Write,Glob,Grep"
 _ledger_lock = threading.Lock()
+_concurrency = threading.BoundedSemaphore(int(os.environ.get("TF_MAX_MODEL_CALLS", "4")))
 
 
 def child_env() -> dict:
@@ -105,7 +106,8 @@ class ModelLayer:
                 return CallResult(rec["response"], rec.get("meta", {}), replayed=True, drift=drift)
         if self.mode == "replay":
             raise errors.ReplayMissing(str(path.relative_to(self.cassettes)))
-        out, meta = self._run_with_retries(role, task_id, call_name, attempt, request, cwd)
+        with _concurrency:
+            out, meta = self._run_with_retries(role, task_id, call_name, attempt, request, cwd)
         write_json(path, {"role": role, "task_id": task_id, "call": call_name, "attempt": attempt,
                           "request": request, "request_hash": h, "response": out, "meta": meta})
         return CallResult(out, meta)

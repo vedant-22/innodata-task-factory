@@ -47,3 +47,18 @@ prompt_context:
     - "Import only `click`, `click.testing`, `pytest` and the standard library."
   example_invocation: "Running `click.testing.CliRunner().invoke(cli, {argv}{env}{input})` gives this `result.output`"
 example_harness: adapters/click/example_harness.py
+# Ideas S3 rejects without a model call: maintainers declined or delegated them, or a public patch exists.
+# Each entry: regex over the candidate's title, summary and new names, and the evidence.
+keep_out:
+  - {pattern: "\\balias", reason: "docs/extending-click.md ships a Command Aliases recipe, docs/contrib.md points to click-aliases and Cloup"}
+  - {pattern: "option group|help section|mutually exclusive|required together|requires? .* together", reason: "delegated to Cloup and rich-click (issue 373 thread)"}
+  - {pattern: "NO_COLOR|FORCE_COLOR|colou?r theme|\\btheme", reason: "main's docs/faqs.md: colour and theme requests are consistently declined"}
+  - {pattern: "must[ _-]not[ _-]exist|non[- ]?existen", reason: "davidism on issue 1428: better left to a custom type or callback"}
+  - {pattern: "separator for multi|multi-value separator|value_separator|nargs=-1 .*separator", reason: "davidism on issue 2771: already possible without changes"}
+  - {pattern: "ellipsis|\\.\\.\\. to (the )?metavar", reason: "davidism on issue 3652: not a good indication, deferred to the formatter refactor"}
+  - {pattern: "exception notes|__notes__|add_note", reason: "davidism sceptical on issue 2740"}
+  - {pattern: "\\basync\\b|asyncio|coroutine|await", reason: "declined for years, and un-awaited coroutines break filterwarnings=error"}
+  - {pattern: "dynamic param", reason: "open PR 2784 is a public patch"}
+  - {pattern: "prompt format|prompt template", reason: "open PR 2880 is a public patch"}
+  - {pattern: "invoke\\(.*context_settings|context_settings.*CliRunner", reason: "already on upstream main (the novelty canary)"}
+  - {pattern: "\\bDuration\\b|\\bByteSize\\b|byte size|human[- ]readable size", reason: "the banner pair: kept as the variation canary, never shipped"}

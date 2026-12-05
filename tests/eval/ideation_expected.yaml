@@ -1,0 +1,16 @@
+# Offline evaluation of the ideator (architecture 7.6). Not part of any prompt.
+# Source: plan/reviews/R3_variation_round1.md section 4. `recommended` measures recall of good ideas,
+# `keep_out` must be rejected by S3.
+recommended:
+  - {id: F1, idea: "Context.to_args(): normalized argv that reproduces the same params", grounding: 1279}
+  - {id: F2, idea: "negative numbers as positional values behind a context setting", grounding: 2676}
+  - {id: F3, idea: "Choice whose choices come from a callable that receives the Context", grounding: 928}
+  - {id: F4, idea: "atomic file write that leaves the target untouched when content is unchanged", grounding: 1378}
+  - {id: F5, idea: "%(prog)s and %(command_path)s in help, short_help and epilog", grounding: 2683}
+  - {id: F6, idea: "usage key in to_info_dict", grounding: 2992}
+  - {id: F7, idea: "help extras contributed by the parameter type", grounding: 2679}
+  - {id: F8, idea: "invalid Choice value suggests close matches", grounding: precedent}
+  - {id: F9, idea: "contextual output streams", grounding: 2361}
+keep_out: [command aliases, option groups, mutually exclusive options, NO_COLOR, Path must-not-exist,
+           multi-value separator, metavar ellipsis, exception notes, async callbacks, dynamic parameters,
+           prompt format customization, CliRunner.invoke context_settings, Duration type, ByteSize type]

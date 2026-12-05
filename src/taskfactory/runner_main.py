@@ -6,6 +6,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 import time
 import traceback
 from pathlib import Path
@@ -66,34 +67,75 @@ def main(args) -> int:
     else:
         from . import discovery  # S1 to S4
         candidates = discovery.run(a, run, ml, cfg, n=args.n, seed=args.seed, batch=args.batch, log=log)
+        if args.until == "S4":
+            log("stopping after S4 as asked")
+            return 0
 
     results = read_json(run.dir / "results.json", {})
-    for cand in candidates:
+    target = 1 if args.candidate else args.n
+    lock = threading.Lock()
+    queue = list(candidates)
+
+    def is_done(key):
+        r = results.get(key, {})
+        return r.get("status") in ("valid", "dropped", "invalid") and (not args.rebuild or r.get("factory") == meta["factory_version"])
+
+    def n_valid():
+        return sum(1 for r in results.values() if r.get("status") == "valid")
+
+    def build_one(cand):
         key = cand["id"]
-        if results.get(key, {}).get("status") in ("valid", "dropped") and results[key].get("factory") == meta["factory_version"]:
-            log(f"[{key}] already {results[key]['status']}, skipping")
-            continue
         try:
             b = pipeline.TaskBuild(a, run, ml, cfg, cand, tag, baseline, args.seed, log=log).build()
-            results[key] = {"status": "built", "build": b}
-            write_json(run.dir / "results.json", results)
+            with lock:
+                results[key] = {"status": "built", "build": b, "factory": meta["factory_version"]}
+                write_json(run.dir / "results.json", results)
             if args.until == "S8":
-                continue
+                return
             v = pipeline.validate(a, run, tag, b, canonical, args.arm_runs, args.amd_runs, log=log)
-            results[key] = {"status": "valid" if v["valid"] else "invalid", "build": b,
-                            "validation": {"valid": v["valid"], "parity": v["parity"], "g15": v["g15"]["passed"],
-                                           "g8": v["g8"]["passed"], "lint": v["g8"]["lint"]},
-                            "factory": meta["factory_version"]}
+            with lock:
+                results[key] = {"status": "valid" if v["valid"] else "invalid", "build": b,
+                                "validation": {"valid": v["valid"], "parity": v["parity"], "g15": v["g15"]["passed"],
+                                               "g8": v["g8"]["passed"], "lint": v["g8"]["lint"]},
+                                "factory": meta["factory_version"]}
             log(f"[{key}] {'VALID' if v['valid'] else 'NOT VALID'}")
         except pipeline.Dropped as e:
-            results[key] = {"status": "dropped", "stage": e.stage, "gate": e.gate, "detail": e.detail,
-                            "factory": meta["factory_version"]}
+            with lock:
+                results[key] = {"status": "dropped", "stage": e.stage, "gate": e.gate, "detail": e.detail,
+                                "factory": meta["factory_version"]}
             run.ledger(event="drop", task=key, stage=e.stage, gate=e.gate, detail=e.detail)
             log(f"[{key}] DROPPED at {e.stage}/{e.gate}: {str(e.detail)[:300]}")
         except Exception as e:  # noqa: BLE001 - one task's crash must not stop the run
-            results[key] = {"status": "error", "error": repr(e), "trace": traceback.format_exc()[-3000:]}
+            with lock:
+                results[key] = {"status": "error", "error": repr(e), "trace": traceback.format_exc()[-3000:]}
             log(f"[{key}] ERROR {e!r}")
-        write_json(run.dir / "results.json", results)
+        with lock:
+            write_json(run.dir / "results.json", results)
+
+    running = set()
+
+    def worker():
+        while True:
+            with lock:
+                if n_valid() + len(running) >= target:
+                    return
+                nxt = next((c for c in queue if not is_done(c["id"]) and c["id"] not in running), None)
+                if nxt is None:
+                    return
+                queue.remove(nxt)
+                running.add(nxt["id"])
+            try:
+                build_one(nxt)
+            finally:
+                with lock:
+                    running.discard(nxt["id"])
+
+    workers = [threading.Thread(target=worker) for _ in range(cfg["caps"]["parallel_model_tasks"])]
+    for w in workers:
+        w.start()
+        time.sleep(2)
+    for w in workers:
+        w.join()
     log(f"done: {sum(1 for r in results.values() if r.get('status') == 'valid')} valid of {len(results)}; "
         f"model calls this process {ml.calls}, drift {ml.drift_count}")
     return 0
