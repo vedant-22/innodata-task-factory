@@ -1,0 +1,326 @@
+{
+  "attempt": 1,
+  "call": "spec",
+  "meta": {
+    "cost_usd": 2.694868,
+    "duration_ms": 383446,
+    "input_tokens": 336105,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 28,
+    "output_tokens": 39797,
+    "seconds": 384.3
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the spec writer of a coding task factory. You turn one feature idea for the repository in your\nworking directory into a precise, testable specification. Two other engineers will work from your\nspec without talking to you: one implements the feature, one writes the tests. Neither sees the\nother's work. If your spec leaves a behaviour open, they will choose differently and the task fails.\nSo state every observable behaviour exactly.\n\nThe repository is pallets/click at release 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It is checked out read-only\nin your working directory. Use Read, Glob and Grep to study the code that the feature touches and the\npublic API around it, so the interface you design fits the library's style and naming.\n\n## The feature idea\n```json\n{\n  \"grounding\": {\n    \"issue\": 1378,\n    \"kind\": \"issue\",\n    \"stance\": \"neutral\"\n  },\n  \"id\": \"m1-atomic-unchanged\",\n  \"interaction_surfaces\": [\n    \"click.File parameter type\",\n    \"lazy files\",\n    \"the '-' stdout convention\"\n  ],\n  \"interface_kind\": \"new kwarg\",\n  \"mechanism\": \"I/O side-effect semantics\",\n  \"predicted_phase\": \"I/O side effects\",\n  \"summary\": \"click.File(..., atomic=True) and click.open_file(..., atomic=True) always replace the target file on close, even when the new content is byte-identical to the old one. Build tools that generate source files then see a fresh modification time and rebuild everything downstream. Add an opt-in so that an atomic write whose final content equals the existing file's content does not replace the file, while every other behaviour of atomic writes stays the same.\",\n  \"title\": \"Atomic file output that leaves the target untouched when the content did not change\",\n  \"why_not_bugfix\": \"Replacing the file on every atomic close is the documented behaviour today. Skipping an unchanged write is a new capability that users must ask for.\"\n}\n```\n\n## What to produce\nA JSON object that matches the given schema.\n- `slug`: short snake_case name for the task, for example `option_value_aliases`.\n- `title`: one line, written like a feature request title.\n- `context`: 3 to 6 sentences. Who needs this and why, what is missing today, the gist of the solution.\n  Plain words. Never cite an issue or pull request number. Never name files or internal functions.\n- `task_kind`: `additive` when the feature only adds new surface (new class, new keyword argument,\n  new method, new setting) and nothing that exists changes. `opt_in_change` when an existing argument\n  gets new behaviour that only happens when the user opts in through a new switch.\n- `requirements`: 5 to 12 items with ids R1, R2, ... Each one is a single observable behaviour in the\n  form \"GIVEN ... WHEN ... THEN ...\". Kinds: `happy`, `edge`, `error`, `interaction`.\n  At least 2 must be of kind `interaction`, each on a different existing surface of the library\n  (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). Name the surface in `surface`. For other kinds, `surface` may be empty.\n- `public_interface`: every new public name, with its full signature and where it is importable from.\n- `examples`: at least 2, at most 4. Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code.\n  The factory runs every example on the original code and on the implementation. On the\n  implementation the output must match exactly. On the original code it must differ.\n- `out_of_scope`: things a reader might expect that this task does not ask for.\n\n## Rules that decide whether the task survives\n1. The feature must not exist yet at this commit, and must not be a bug fix. It adds a capability.\n2. Every existing test must keep passing. Existing behaviour may change only behind a new opt-in.\n3. Exact text: whenever the feature prints, raises or formats something, give the exact message or\n   format in the requirement text (quote it). Tests may only assert what you state. Anything you do not\n   state, tests will not check, so a requirement that says \"shows an error\" without the text is weak.\n   For errors, say which exception or exit code and the exact message.\n4. Deterministic and offline: no network, no real terminal, pager, editor, colours, clipboard,\n   timing, threads or platform-specific behaviour. Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines.\n5. Never tell the implementer which files or functions to change. Describe behaviour and interface only.\n6. Respect the repository rules below. They are given to the implementer too.\n   - click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it.\n\n7. Keep the scope to what a strong engineer implements in one sitting: roughly 40 to 250 changed lines\n   of library code.\n8. Interaction requirements are the heart of the task: they say how the new feature behaves together\n   with an existing mechanism (for example \"the value can also come from default_map\", \"the new\n   setting is inherited by subcommands\", \"the help output shows ...\"). Make them concrete.\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "expected_exit_code": {
+                "type": "integer"
+              },
+              "expected_output": {
+                "type": "string"
+              },
+              "input": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "code",
+              "argv",
+              "env",
+              "input",
+              "expected_output",
+              "expected_exit_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_interface": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "signature",
+              "description"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^R[0-9]+$",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "happy",
+                  "edge",
+                  "error",
+                  "interaction"
+                ],
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "surface"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "type": "string"
+        },
+        "task_kind": {
+          "enum": [
+            "additive",
+            "opt_in_change"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "context",
+        "task_kind",
+        "requirements",
+        "public_interface",
+        "examples",
+        "out_of_scope"
+      ],
+      "type": "object"
+    },
+    "system": "You write precise, testable feature specifications. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "95382f9f821c55bc1cfed6376e6f6c17325776caad2e81db3e24d401443ff4ac",
+  "response": {
+    "context": "Code generators and build helpers written with click often use atomic file output so that readers never see a half-written file. Today an atomic write always replaces the target when the file is closed, even when the newly written bytes are exactly what the file already contained, so the file gets a fresh modification time and downstream tools (make, ninja, file watchers) rebuild for nothing. There is no way to ask click to leave the file alone in that case. This task adds an opt-in keyword argument `skip_unchanged` to `click.File` and `click.open_file`: when it is set together with `atomic=True`, closing the file compares the newly written bytes with the bytes of the existing target and, if they are identical, discards the temporary file and does not replace the target. In every other case, and whenever the switch is not set, atomic writes behave exactly as they do now.",
+    "examples": [
+      {
+        "argv": [
+          "a",
+          "a",
+          "b",
+          "b"
+        ],
+        "code": "import os\nimport tempfile\n\nimport click\n\n\n@click.command()\n@click.argument(\"contents\", nargs=-1)\ndef cli(contents):\n    with tempfile.TemporaryDirectory() as folder:\n        target = os.path.join(folder, \"config.h\")\n\n        for content in contents:\n            if os.path.exists(target):\n                os.utime(target, (1000000000, 1000000000))\n\n            with click.open_file(target, \"w\", atomic=True, skip_unchanged=True) as f:\n                f.write(content)\n\n            kept = os.stat(target).st_mtime == 1000000000\n            click.echo(f\"{content}: {'kept' if kept else 'written'}\")\n\n        click.echo(sorted(os.listdir(folder)))\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "a: written\na: kept\nb: written\nb: kept\n['config.h']\n",
+        "input": null,
+        "title": "open_file: identical content keeps the file, new or different content writes it"
+      },
+      {
+        "argv": [
+          "1",
+          "2",
+          "2"
+        ],
+        "code": "import os\nimport tempfile\n\nimport click\n\n\n@click.command()\n@click.argument(\"output\", type=click.File(\"w\", atomic=True, skip_unchanged=True))\n@click.option(\"--value\", default=\"1\")\ndef generate(output, value):\n    output.write(f\"VERSION = {value}\")\n\n\n@click.command()\n@click.argument(\"values\", nargs=-1)\ndef cli(values):\n    with tempfile.TemporaryDirectory() as folder:\n        target = os.path.join(folder, \"version.py\")\n\n        with open(target, \"w\") as f:\n            f.write(\"VERSION = 1\")\n\n        for value in values:\n            os.utime(target, (1000000000, 1000000000))\n            generate.main(\n                [target, \"--value\", value],\n                prog_name=\"generate\",\n                standalone_mode=False,\n            )\n            kept = os.stat(target).st_mtime == 1000000000\n\n            with open(target) as f:\n                click.echo(f\"{f.read()} ({'kept' if kept else 'replaced'})\")\n\n        click.echo(sorted(os.listdir(folder)))\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "VERSION = 1 (kept)\nVERSION = 2 (replaced)\nVERSION = 2 (kept)\n['version.py']\n",
+        "input": null,
+        "title": "click.File parameter (lazy by default): the target is only replaced when the generated content changed"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\n@click.command()\n@click.option(\n    \"--output\",\n    envvar=\"GEN_OUTPUT\",\n    type=click.File(\"w\", atomic=True, skip_unchanged=True),\n)\ndef cli(output):\n    output.write(\"VERSION = 1\\n\")\n",
+        "env": {
+          "GEN_OUTPUT": "-"
+        },
+        "expected_exit_code": 0,
+        "expected_output": "VERSION = 1\n",
+        "input": null,
+        "title": "'-' from an environment variable still means stdout; atomic and skip_unchanged are ignored"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\n@click.command()\ndef cli():\n    try:\n        click.File(\"w\", skip_unchanged=True)\n    except ValueError as e:\n        click.echo(f\"File: {e}\")\n\n    try:\n        click.open_file(\"-\", \"w\", skip_unchanged=True)\n    except ValueError as e:\n        click.echo(f\"open_file: {e}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "File: 'skip_unchanged' requires 'atomic=True'.\nopen_file: 'skip_unchanged' requires 'atomic=True'.\n",
+        "input": null,
+        "title": "skip_unchanged without atomic=True is rejected with a ValueError"
+      }
+    ],
+    "out_of_scope": [
+      "Changing the default: atomic writes without `skip_unchanged=True` must keep replacing the target on every close, exactly as today.",
+      "Any way to tell the caller whether the replacement was skipped (no return value, attribute, message or log output).",
+      "Making `skip_unchanged` work for non-atomic writes; a plain `w` open truncates the file immediately, so the combination is an error instead.",
+      "Comparing or preserving anything other than raw bytes: no normalisation of line endings, whitespace or encodings, and no comparison of permissions, ownership or timestamps.",
+      "Targets that exist but are not regular files (directories, devices, FIFOs) or that cannot be read for comparison; their behaviour is not specified and should not be tested.",
+      "Changes to other existing atomic-write behaviour: the mode checks (append, exclusive and read modes still raise the same `ValueError`s), temporary file naming and location, permission preservation, symlink resolution, and the fact that leaving a `with` block through an exception still closes and replaces the file.",
+      "Adding `skip_unchanged`, `atomic` or `lazy` to `to_info_dict()` output, help output or shell completion.",
+      "Support in `click.Path`, `click.edit` or any other API than `click.File` and `click.open_file`."
+    ],
+    "public_interface": [
+      {
+        "description": "Existing parameter type, importable as `click.File` (also `click.types.File`). Gains the new keyword argument `skip_unchanged` (default `False`), placed after `atomic`; callers should pass it by keyword. With `atomic=True, skip_unchanged=True`, closing the file does not replace the target when the written bytes equal the target's current bytes. Raises `ValueError(\"'skip_unchanged' requires 'atomic=True'.\")` at construction when `skip_unchanged=True` and `atomic` is not enabled.",
+        "name": "click.File",
+        "signature": "click.File(mode: str = \"r\", encoding: str | None = None, errors: str | None = \"strict\", lazy: bool | None = None, atomic: bool = False, skip_unchanged: bool = False)"
+      },
+      {
+        "description": "New instance attribute on `click.File` holding the value passed to the constructor (`False` by default), alongside the existing `mode`, `encoding`, `errors`, `lazy` and `atomic` attributes.",
+        "name": "click.File.skip_unchanged",
+        "signature": "skip_unchanged: bool"
+      },
+      {
+        "description": "Existing function, importable as `click.open_file` (also `click.utils.open_file`). Gains the new keyword argument `skip_unchanged` (default `False`), placed after `atomic`; callers should pass it by keyword. Same semantics as on `click.File`, also when combined with `lazy=True`. Raises `ValueError(\"'skip_unchanged' requires 'atomic=True'.\")` immediately, before touching the filesystem, when `skip_unchanged=True` and `atomic` is not enabled.",
+        "name": "click.open_file",
+        "signature": "click.open_file(filename: str | os.PathLike[str], mode: str = \"r\", encoding: str | None = None, errors: str | None = \"strict\", lazy: bool = False, atomic: bool = False, skip_unchanged: bool = False) -> IO[Any]"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "kind": "happy",
+        "surface": "click.File parameter type",
+        "text": "GIVEN a command with a parameter of type `click.File(\"w\", atomic=True, skip_unchanged=True)` (or mode `\"wb\"`) and an existing regular file whose bytes are exactly the bytes the command writes to that parameter, WHEN the command is invoked with that path and finishes, THEN the exit code is 0, nothing is printed, and the target is \"left untouched\", which in this spec means all of: `os.stat(path).st_ino` is the same as before, `os.stat(path).st_mtime_ns` is the same as before (for example a modification time set to a past date with `os.utime` is still reported), the file's bytes and permission bits are unchanged, and the target's directory contains exactly the same entries as before (the temporary file has been removed). The comparison and the decision happen when the file is closed at context teardown; while the command body is still running the target is not modified, as with atomic writes today."
+      },
+      {
+        "id": "R2",
+        "kind": "happy",
+        "surface": "click.File parameter type",
+        "text": "GIVEN the same `atomic=True, skip_unchanged=True` setup and a target path where either no file exists, or a regular file exists whose bytes differ in any way from the written bytes (including differing only in length, e.g. existing `b\"abc\"` vs written `b\"abc\\n\"`), WHEN the file is closed, THEN the result is exactly that of an atomic write without `skip_unchanged`: the target contains exactly the written bytes, an existing file is replaced (a modification time previously set to a past date with `os.utime` is no longer reported), the permission bits of an existing file are kept, and no temporary file remains in the directory."
+      },
+      {
+        "id": "R3",
+        "kind": "happy",
+        "surface": "click.open_file",
+        "text": "GIVEN an existing file containing `b\"data\"`, WHEN code runs `f = click.open_file(path, \"wb\", atomic=True, skip_unchanged=True); f.write(b\"data\"); f.close()`, or does the same write inside `with click.open_file(path, \"wb\", atomic=True, skip_unchanged=True) as f:`, THEN the target is left untouched as defined in R1, and calling `f.close()` a second time does nothing and raises nothing."
+      },
+      {
+        "id": "R4",
+        "kind": "edge",
+        "surface": "text encoding",
+        "text": "GIVEN a text-mode atomic file with `skip_unchanged=True`, WHEN it is closed, THEN the comparison is made between the raw bytes of the existing file and the raw bytes produced by the write after text encoding, never between decoded strings and never on metadata. Example: the target contains the 4 bytes `b\"caf\\xe9\"`; `click.open_file(path, \"w\", encoding=\"latin-1\", atomic=True, skip_unchanged=True)` followed by `write(\"café\")` and `close()` leaves the target untouched, whereas the same call with `encoding=\"utf-8\"` replaces the target, which then contains `b\"caf\\xc3\\xa9\"`."
+      },
+      {
+        "id": "R5",
+        "kind": "edge",
+        "surface": "empty content",
+        "text": "GIVEN `f = click.open_file(path, \"w\", atomic=True, skip_unchanged=True)` that is closed without anything being written, WHEN the existing target is a 0-byte file THEN it is left untouched as defined in R1; WHEN the existing target is not empty THEN it is replaced by an empty file, exactly as an atomic write without `skip_unchanged` does."
+      },
+      {
+        "id": "R6",
+        "kind": "edge",
+        "surface": "time of comparison",
+        "text": "GIVEN an atomic file opened with `skip_unchanged=True` (not lazy) while the target contains `b\"old\"`, and `b\"new\"` written to it, WHEN other code rewrites the target in place to `b\"new\"` before the atomic file is closed and then the atomic file is closed, THEN the target is left untouched, because the written bytes are compared with what the target contains at the moment of closing, not with what it contained when the file was opened. Conversely, if the target contained `b\"new\"` at open time and is changed to `b\"other\"` before closing, closing replaces it and it contains `b\"new\"`."
+      },
+      {
+        "id": "R7",
+        "kind": "edge",
+        "surface": "default behaviour",
+        "text": "GIVEN `skip_unchanged` is omitted or `False` (`click.File(\"w\", atomic=True)`, `click.open_file(path, \"w\", atomic=True)`), WHEN content byte-identical to the existing target is written and the file is closed, THEN the target is still replaced as before this feature: a modification time previously set to a past date with `os.utime` is not preserved. The value is stored on the type: `click.File().skip_unchanged is False`, `click.File(\"w\", atomic=True).skip_unchanged is False` and `click.File(\"w\", atomic=True, skip_unchanged=True).skip_unchanged is True`."
+      },
+      {
+        "id": "R8",
+        "kind": "error",
+        "surface": "error messages",
+        "text": "GIVEN `skip_unchanged=True` without `atomic=True`, WHEN `click.File(mode, skip_unchanged=True)` is constructed (any mode, any `lazy` value) THEN the constructor raises `ValueError` whose message is exactly `'skip_unchanged' requires 'atomic=True'.`; WHEN `click.open_file(filename, mode, skip_unchanged=True)` is called THEN it raises the same `ValueError` with the same message immediately, before any file is opened, created or truncated, for every filename including `\"-\"` and also when `lazy=True` (an existing file at `filename` keeps its content)."
+      },
+      {
+        "id": "R9",
+        "kind": "interaction",
+        "surface": "lazy files",
+        "text": "GIVEN lazily opened files, THEN `skip_unchanged` is carried through the lazy wrapper: (a) a parameter of type `click.File(\"w\", atomic=True, skip_unchanged=True)` is lazy by default, so WHEN the command returns without writing to it, the target is never opened and a non-empty existing target is left untouched as defined in R1; (b) WHEN `f = click.open_file(path, \"w\", lazy=True, atomic=True, skip_unchanged=True)` is created, no temporary file exists in the directory until the first write, and after writing and `f.close()` the target is left untouched if the bytes are identical and replaced if they differ; (c) WHEN the parameter type is `click.File(\"w\", lazy=False, atomic=True, skip_unchanged=True)` and the command writes identical content, the target is left untouched, and when the command writes nothing a non-empty existing target is replaced by an empty file."
+      },
+      {
+        "id": "R10",
+        "kind": "interaction",
+        "surface": "the '-' stdout convention",
+        "text": "GIVEN a parameter of type `click.File(\"w\", atomic=True, skip_unchanged=True)`, WHEN the value is `-` and the command writes `\"VERSION = 1\\n\"` to it, THEN both `atomic` and `skip_unchanged` are ignored, the text goes to standard output (`CliRunner().invoke(...).output == \"VERSION = 1\\n\"`), the exit code is 0, no error is raised, and no file named `-` and no temporary file is created in the current directory. Likewise `with click.open_file(\"-\", \"w\", atomic=True, skip_unchanged=True) as f: f.write(\"x\\n\")` writes `x` to standard output and does not close it, so a following `click.echo(\"after\")` still prints `after`."
+      },
+      {
+        "id": "R11",
+        "kind": "interaction",
+        "surface": "to_info_dict",
+        "text": "GIVEN `click.File(\"w\", atomic=True, skip_unchanged=True)`, WHEN `to_info_dict()` is called on it, THEN the result is exactly `{\"param_type\": \"File\", \"name\": \"filename\", \"mode\": \"w\", \"encoding\": None}`: no `skip_unchanged` key is added (just as `lazy` and `atomic` are not reported), so the `type` entry in `Command.to_info_dict` output for a parameter using this type is the same as without the new argument."
+      },
+      {
+        "id": "R12",
+        "kind": "interaction",
+        "surface": "environment variables",
+        "text": "GIVEN `@click.option(\"--output\", envvar=\"GEN_OUTPUT\", type=click.File(\"w\", atomic=True, skip_unchanged=True))` on a command that writes fixed content to `output`, WHEN the command is invoked with no arguments and `GEN_OUTPUT` set to the path of an existing file, THEN the behaviour is the same as for a path given on the command line: the file is left untouched (R1) if its bytes equal the written content and is replaced (R2) otherwise; and WHEN `GEN_OUTPUT` is `-`, the content is written to standard output as in R10."
+      }
+    ],
+    "slug": "atomic_skip_unchanged",
+    "task_kind": "opt_in_change",
+    "title": "Add `skip_unchanged` to atomic file writes so that writing identical content leaves the target file untouched"
+  },
+  "role": "spec_writer",
+  "task_id": "m1-atomic-unchanged"
+}
