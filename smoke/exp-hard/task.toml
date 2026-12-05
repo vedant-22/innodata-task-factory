@@ -1,0 +1,24 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "ctf/click-exp-hard"
+version = "0.2.0"
+description = "Experiment: hardened runner, separate verifier"
+
+[metadata]
+repo = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+license = "BSD-3-Clause"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 600.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

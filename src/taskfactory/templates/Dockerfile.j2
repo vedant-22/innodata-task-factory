@@ -1,0 +1,12 @@
+FROM {{ a.base_image }}
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONHASHSEED=0 TZ=UTC LC_ALL=C.UTF-8 LANG=C.UTF-8 PIP_DISABLE_PIP_VERSION_CHECK=1
+RUN apt-get update && apt-get install -y --no-install-recommends {{ a.system_packages | join(" ") }} && rm -rf /var/lib/apt/lists/*
+ARG REPO_URL={{ a.repo_url }}
+ARG BASE_COMMIT={{ a.base_commit }}
+RUN git init -q /app && cd /app && git remote add origin "$REPO_URL" \
+ && git fetch -q --depth 1 origin "$BASE_COMMIT" && git checkout -q FETCH_HEAD \
+ && test "$(git rev-parse HEAD)" = "$BASE_COMMIT"
+WORKDIR /app
+COPY constraints.txt /opt/tf/constraints.txt
+ENV PIP_CONSTRAINT=/opt/tf/constraints.txt
+RUN {{ a.install }}

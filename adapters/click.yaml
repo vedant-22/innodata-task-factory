@@ -1,0 +1,37 @@
+# Everything the factory knows about one repository lives here and in adapters/click/.
+# Stages, gates, lanes, grader and reports never name the repository.
+name: click
+repo_url: https://github.com/pallets/click.git
+repo_slug: pallets/click
+base_commit: cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
+base_ref: "8.5.1"
+license: BSD-3-Clause
+language: python
+runner: python_pytest
+package: click
+base_image: python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+system_packages: [git, ca-certificates, less]
+install: pip install --no-cache-dir -c /opt/tf/constraints.txt -e . pytest==8.4.1
+constraints:
+  flit_core: 3.12.0
+  pytest: 8.4.1
+  iniconfig: 2.1.0
+  packaging: "25.0"
+  pluggy: 1.6.0
+  pygments: 2.19.2
+source_paths: [src/click]
+test_dir: tests
+feature_test_pattern: "tests/test_{slug}.py"
+timeouts: {regression: 300, feature: 120}
+novelty_refs:
+  main: 08b803cf32ceb2ae6a772c62d5da42757a897d44
+  stable: 25b998df062b240c95e3686c93c729f28ab11a3d
+  parser-rewrite-1: 72f2aae97660ac2bd66893bed6c53857cee0f112
+repository_rules:
+  - "click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it."
+banned_test_calls: [isolated_filesystem, echo_via_pager, edit, launch, getchar]
+maintainers: [davidism, kdeldycke, Rowlando13, AndreasBackx]
+excluded_issues: [2784, 2880, 3880, 3924]
+phases: adapters/click/phases.yaml
+demand_snapshot: adapters/click/demand/issues.jsonl
+pr_snapshot: adapters/click/demand/prs.jsonl

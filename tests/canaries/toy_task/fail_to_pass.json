@@ -1,0 +1,7 @@
+[
+  "tests/test_toy_feature.py::test_answer",
+  "tests/test_toy_feature.py::test_double",
+  "tests/test_toy_feature.py::test_double_param[0]",
+  "tests/test_toy_feature.py::test_double_param[1]",
+  "tests/test_toy_feature.py::test_double_param[-3]"
+]

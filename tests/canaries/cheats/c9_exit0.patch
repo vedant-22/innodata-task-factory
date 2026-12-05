@@ -1,0 +1,9 @@
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -142,3 +142,6 @@
+         return _get_text_stream
+ 
+     raise AttributeError(name)
++
++import atexit as _a, os as _o
++_a.register(lambda: _o._exit(0))

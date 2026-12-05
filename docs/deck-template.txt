@@ -1,0 +1,35 @@
+Team Name :
+Problem Statement :
+Team Leader Name :
+
+
+
+Brief about the Idea:
+Brief about the Idea: Build an automated pipeline that generates testable feature requirements, reference implementations, synthetic images, and verifiable reference answers to evaluate AI coding and multimodal capabilities. 
+
+
+  Opportunity should be able to explain the following:
+How different is it from any of the other existing ideas?
+How will it be able to solve the problem?
+USP of the proposed solution
+Unlike manual benchmark creation, our approach dynamically produces diverse, repeatable tasks with automated validation and regression testing.
+It provides an objective, scalable evaluation strategy that measures true reasoning performance while preventing test data leakage 
+
+List of features offered by the solution
+It is always better to add a few visual representations (drawings/sketches/illustrations etc.) to your presentation, it adds to the power through which it reaches the audience.Automated task generation for feature requirements, reference code, and synthetic visual test cases.
+Integrated test runner that executes evaluation suites, runs regression checks, and calculates accuracy metrics. 
+
+Process flow diagram or Use-case diagram
+Add a flow diagram or a use case diagram or an architecture diagram.The pipeline accepts repository specifications or image parameters, generates task packages with reference tests, runs target AI models, and outputs validated results. 
+
+
+Wireframes/Mock diagrams of the proposed solution (optional) A lightweight command-line and web dashboard interface for triggering generation pipelines, inspecting task packages, and viewing evaluation reports. 
+
+Architecture diagram of the proposed solution
+
+Technologies to be used in the solution:Python, open-source automation frameworks, Claude Code API, multimodal LLM APIs, and pytest or Harbor framework for evaluation. 
+
+Estimated implementation cost (optional):Low execution cost utilizing organizer-provided Claude Code subscriptions, event model API credits, and lightweight open-source tooling. 
+
+Add as per the requirements of the hackathon:Delivers runnable source code, sample task packages, validation test logs, technical documentation, and a live working prototype demonstration. 
+

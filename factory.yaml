@@ -1,0 +1,21 @@
+# Factory settings. Every model role is one line, so anyone with a key can change it.
+default_model: claude-fable-5-2
+roles:
+  cartographer:   {model: claude-fable-5-2, effort: high}
+  ideator:        {model: claude-fable-5-2, effort: xhigh}
+  screener:       {model: claude-fable-5-2, effort: high}
+  spec_writer:    {model: claude-fable-5-2, effort: xhigh}
+  implementer:    {model: claude-fable-5-2, effort: xhigh}
+  test_author:    {model: claude-opus-5-5, effort: xhigh}
+  arbiter:        {model: claude-fable-5-2, effort: high}
+  adversary:      {model: claude-fable-5-2, effort: xhigh}
+  triage:         {model: claude-fable-5-2, effort: high}
+  blind_solver_a: {model: claude-opus-5-5, effort: xhigh}
+  blind_solver_b: {model: sonnet, effort: null}
+  cosmetic_judge: {model: claude-opus-5-5, effort: high}
+caps:
+  repair_calls_per_task: 10
+  active_minutes_per_task: 90
+  parallel_model_tasks: 3
+  call_timeout_sec: 2400
+retry_backoff_min: [1, 2, 5, 15, 30]

@@ -1,0 +1,14 @@
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -674,3 +674,11 @@
+         return globals()[f"_{name}"]
+ 
+     raise AttributeError(name)
++
++def smoke_answer() -> int:
++    return 42
++
++
++def smoke_double(x: int) -> int:
++    while True:
++        pass
