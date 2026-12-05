@@ -125,7 +125,7 @@ class ModelLayer:
                 if request.get("mode") == "agent":
                     out, meta = self._agent(request, cwd)
                 else:
-                    out, meta = self._structured(request)
+                    out, meta = self._structured(request, cwd)
                 meta["seconds"] = round(time.time() - t0, 1)
                 self.calls += 1
                 self.ledger(event="call", role=role, task=task_id, call=call_name, attempt=attempt,
@@ -161,11 +161,12 @@ class ModelLayer:
             raise errors.CallTimeout(f"no answer in {self.timeout} s") from e
         return p
 
-    def _structured(self, request):
-        cmd = self._base_cmd(request) + ["--output-format", "json", "--tools", ""]
+    def _structured(self, request, cwd=None):
+        # Read-only tools (Read, Glob, Grep) are allowed for roles that study the base checkout.
+        cmd = self._base_cmd(request) + ["--output-format", "json", "--tools", request.get("tools", "")]
         if request.get("schema"):
             cmd += ["--json-schema", json.dumps(request["schema"])]
-        p = self._exec(cmd, request["prompt"])
+        p = self._exec(cmd, request["prompt"], cwd=cwd)
         try:
             res = json.loads(p.stdout)
         except ValueError:
@@ -204,7 +205,8 @@ class ModelLayer:
             raise errors.classify(p.stdout[-3000:] + p.stderr, p.returncode) or errors.Malformed("no result event")
         if final.get("is_error"):
             raise errors.classify(str(final.get("result")) + p.stderr, 1) or errors.CliCrash(str(final)[:300])
-        diff = subprocess.run(["git", "-C", str(cwd), "diff", "--no-color", "--no-ext-diff"],
+        subprocess.run(["git", "-C", str(cwd), "add", "-A"], capture_output=True)
+        diff = subprocess.run(["git", "-C", str(cwd), "diff", "--cached", "--no-color", "--no-ext-diff"],
                               capture_output=True, text=True).stdout
         tool_paths = audit_paths(events)
         meta = _meta(final)

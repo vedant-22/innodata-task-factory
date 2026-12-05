@@ -35,3 +35,13 @@ excluded_issues: [2784, 2880, 3880, 3924]
 phases: adapters/click/phases.yaml
 demand_snapshot: adapters/click/demand/issues.jsonl
 pr_snapshot: adapters/click/demand/prs.jsonl
+# Repository-specific text that the generic prompts include.
+prompt_context:
+  interaction_surfaces: "environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance"
+  example_contract: "Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code."
+  determinism: "Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines."
+  test_conventions:
+    - "The project runs pytest with `filterwarnings = error`. So: no custom markers, close every file you open, use `tmp_path` for files, never call `CliRunner.isolated_filesystem` (deprecated at this release), never trigger a DeprecationWarning."
+    - "Offline and deterministic: no network, sleeps, threads, subprocesses, real terminals, pagers, editors, `click.launch`, `click.edit`, `click.getchar`, clipboard or colour detection."
+    - "Help output assertions must pin the width with `context_settings={\"terminal_width\": 80}` and check only the lines the text states."
+    - "Import only `click`, `click.testing`, `pytest` and the standard library."

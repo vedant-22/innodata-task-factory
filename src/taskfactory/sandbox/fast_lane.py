@@ -163,16 +163,17 @@ SUITE_SCRIPT = r"""
 cd /app
 for p in /tf_in/patches/*.patch; do [ -s "$p" ] && git apply --whitespace=nowarn "$p"; done
 for f in /tf_in/extra_tests/*.py; do [ -f "$f" ] && cp "$f" /app/tests/; done
-install -d -m 755 /opt/tfplugin && cp /tf_in/runner/tf_reporter.py /opt/tfplugin/
+install -d -m 755 /opt/tfplugin && cp /tf_in/runner/tf_reporter.py /tf_in/runner/tf_detail.py /opt/tfplugin/
 install -d -m 777 /tmp/tfrun /tmp/tfrun/home
 DROP=""
 if command -v setpriv >/dev/null 2>&1; then DROP="setpriv --reuid=4242 --regid=4242 --clear-groups"; fi
 $DROP env -i PATH="$PATH" HOME=/tmp/tfrun/home LANG=C.UTF-8 LC_ALL=C.UTF-8 TZ=UTC TERM=dumb \
   PYTHONHASHSEED=0 PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=/opt/tfplugin \
-  timeout -k 10 "${TF_SUITE_TIMEOUT:-600}" python -m pytest -p tf_reporter -p no:cacheprovider -q --no-header \
-  --tb=short --tf-report=/tmp/tfrun/suite.jsonl $TF_PYTEST_ARGS > /tmp/tfrun/suite.log 2>&1
+  timeout -k 10 "${TF_SUITE_TIMEOUT:-600}" python -m pytest -p tf_reporter -p tf_detail -p no:cacheprovider -q \
+  --no-header --tb=short --tf-report=/tmp/tfrun/suite.jsonl --tf-detail=/tmp/tfrun/detail.jsonl $TF_PYTEST_ARGS \
+  > /tmp/tfrun/suite.log 2>&1
 echo $? > /logs/verifier/suite.exit
-cp /tmp/tfrun/suite.jsonl /tmp/tfrun/suite.log /logs/verifier/ 2>/dev/null
+cp /tmp/tfrun/suite.jsonl /tmp/tfrun/detail.jsonl /tmp/tfrun/suite.log /logs/verifier/ 2>/dev/null
 true
 """
 
@@ -184,7 +185,8 @@ def run_suite(image: str, patches: list[bytes] = (), extra_tests: dict[str, byte
     Returns ({node id: outcome}, raw result). Outcomes use the grader's own parser, so the lists the
     factory derives and the rewards the grader computes read pytest the same way.
     """
-    inputs = {"tf_in/runner/tf_reporter.py": (RUNNER_DIR / "tf_reporter.py").read_bytes()}
+    inputs = {"tf_in/runner/tf_reporter.py": (RUNNER_DIR / "tf_reporter.py").read_bytes(),
+              "tf_in/runner/tf_detail.py": (Path(__file__).parent / "tf_detail.py").read_bytes()}
     for i, p in enumerate(patches):
         inputs[f"tf_in/patches/{i:02d}.patch"] = p
     for n, b in (extra_tests or {}).items():
@@ -219,3 +221,18 @@ def parse_jsonl(text: str) -> dict[str, str]:
             out[tid] = ph.get("call") or "error"
     return out
 
+
+
+def parse_detail(text: str) -> dict:
+    """{node id: {"when", "message", "e_lines"}} plus {"__collect__": [...]} from tf_detail lines."""
+    out: dict = {"__collect__": []}
+    for line in text.splitlines():
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            continue
+        if "collect_error" in rec:
+            out["__collect__"].append(rec)
+        elif "id" in rec and rec["id"] not in out:
+            out[rec["id"]] = rec
+    return out
