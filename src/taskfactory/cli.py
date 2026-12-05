@@ -55,6 +55,20 @@ def cmd_replay(args):
     return replay.main(args.runs.split(","), args.only.split(",") if args.only else None, args.repo)
 
 
+def cmd_harden(args):
+    if args.detach:
+        import subprocess, sys
+        from .util import ROOT
+        argv = [x for x in sys.argv[1:] if x != "--detach"]
+        log = open(ROOT / "runs" / args.run / "harden.out", "a")
+        p = subprocess.Popen([sys.executable, "-m", "taskfactory.cli"] + argv, stdout=log, stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, start_new_session=True, cwd=str(ROOT))
+        print(f"harden started detached (pid {p.pid}); log: runs/{args.run}/harden.log")
+        return 0
+    from . import harden_main
+    return harden_main.main(args)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory", description="Coding task factory")
     p.add_argument("--repo", default=None, help="adapter yaml (default: default_adapter in factory.yaml)")
@@ -93,6 +107,13 @@ def main(argv=None):
     s.add_argument("--runs", required=True)
     s.add_argument("--only")
     s.set_defaults(fn=cmd_replay)
+    s = sub.add_parser("harden", help="S10 gates on every VALID task of a run")
+    s.add_argument("--run", required=True)
+    s.add_argument("--only")
+    s.add_argument("--steps")
+    s.add_argument("--mode", default="auto", choices=["auto", "record", "replay"])
+    s.add_argument("--detach", action="store_true")
+    s.set_defaults(fn=cmd_harden)
     args = p.parse_args(argv)
     if not args.repo:
         from .config import load_factory

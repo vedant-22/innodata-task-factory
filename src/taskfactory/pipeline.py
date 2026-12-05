@@ -119,6 +119,7 @@ class TaskBuild:
     def build(self) -> dict:
         a, key = self.a, self.key
         tdir = self.run.task_dir(key)
+        write_json(tdir / "candidate.json", self.cand)
         self.log(f"start: {self.cand['title']}")
         spec = self.spec()
         instruction = s5_spec.instruction_md(a, spec)
