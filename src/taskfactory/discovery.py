@@ -41,7 +41,7 @@ ALL_PHASES = [p for _, ps in PHASE_GROUPS for p in ps]
 RISKY = ("pager, progress bars, edit and launch, getchar and tty detection, colour detection, real-shell "
          "completion scripts, Windows-only behaviour, async or threads, file permission checks, help-text "
          "equality without a pinned width, environment or working-directory leaks")
-RISKY_RE = re.compile(r"\bpager\b|progress ?bar|\bspinner|click\.edit|\blaunch\b|getchar|\btty\b|isatty|"
+RISKY_RE = re.compile(r"\bpager\b|progress ?bar|\bspinner|\bedit\(|\blaunch\b|getchar|\btty\b|isatty|"
                       r"colou?r detect|windows|powershell|\bthread|permission", re.I)
 
 STANCE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["issues"], "properties": {
