@@ -37,7 +37,8 @@ def main(args) -> int:
     a = load_adapter(args.repo)
     cfg = load_factory()
     run_id = args.resume or args.run_id or Run.make_id(a, args.seed, args.batch)
-    run = Run(run_id)
+    runs_root = Path(args.runs_root) if getattr(args, "runs_root", None) else None
+    run = Run(run_id, root=runs_root)
     if args.detach:
         return _detach(args, run)
     run.acquire()
@@ -55,7 +56,16 @@ def main(args) -> int:
                 "seed": args.seed, "batch": args.batch, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "factory_version": factory_version(), "claude_cli": cli_version(), "candidate_file": args.candidate}
         write_json(run.dir / "run.json", meta)
-    ml = ModelLayer(ROOT / "cassettes" / run_id, run.dir / "ledger_model.jsonl", mode=args.mode, log=log,
+    cassettes = ROOT / "cassettes" / run_id
+    occ = cassettes / "occupied_at_start.json"
+    if args.mode != "replay" and not occ.exists() and not args.candidate:
+        from .discovery import occupied_from_other_runs
+        write_json(occ, occupied_from_other_runs(run_id))
+    if occ.exists() and not (run.dir / "occupied_at_start.json").exists():
+        write_json(run.dir / "occupied_at_start.json", read_json(occ))
+    elif (run.dir / "occupied_at_start.json").exists() and not occ.exists() and args.mode != "replay":
+        write_json(occ, read_json(run.dir / "occupied_at_start.json"))
+    ml = ModelLayer(cassettes, run.dir / "ledger_model.jsonl", mode=args.mode, log=log,
                     timeout_sec=cfg["caps"]["call_timeout_sec"], backoff_min=cfg["retry_backoff_min"])
     log(f"run {run_id} mode={args.mode} factory={meta['factory_version']}")
     baseline = s0_ingest.run(a, run, log=log)

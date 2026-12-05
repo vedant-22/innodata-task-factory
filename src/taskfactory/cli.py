@@ -37,6 +37,24 @@ def cmd_run(args):
     return runner_main.main(args)
 
 
+def cmd_verify(args):
+    from . import verify
+    return verify.main(args.set, args.platform, args.only)
+
+
+def cmd_publish(args):
+    from . import publish
+    from .config import load_adapter
+    res = publish.publish(load_adapter(args.repo), args.runs.split(","))
+    print(f"published {len(res['tasks'])} tasks to {res['set']}")
+    return 0
+
+
+def cmd_replay(args):
+    from . import replay
+    return replay.main(args.runs.split(","), args.only.split(",") if args.only else None, args.repo)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory", description="Coding task factory")
     p.add_argument("--repo", default=None, help="adapter yaml (default: default_adapter in factory.yaml)")
@@ -60,8 +78,21 @@ def main(argv=None):
     s.add_argument("--amd-runs", type=int, default=1)
     s.add_argument("--until", default="S9", help="last stage to run")
     s.add_argument("--rebuild", action="store_true", help="rebuild tasks finished by an older factory version")
+    s.add_argument("--runs-root")
     s.add_argument("--detach", action="store_true", help="start in a new session, log to runs/<id>/run.log")
     s.set_defaults(fn=cmd_run)
+    s = sub.add_parser("verify", help="official nop and oracle on every shipped task")
+    s.add_argument("--set")
+    s.add_argument("--platform")
+    s.add_argument("--only")
+    s.set_defaults(fn=cmd_verify)
+    s = sub.add_parser("publish", help="copy VALID tasks of runs into outputs/<set>/")
+    s.add_argument("--runs", required=True, help="comma-separated run ids")
+    s.set_defaults(fn=cmd_publish)
+    s = sub.add_parser("replay", help="rebuild shipped packages from cassettes and compare byte for byte")
+    s.add_argument("--runs", required=True)
+    s.add_argument("--only")
+    s.set_defaults(fn=cmd_replay)
     args = p.parse_args(argv)
     if not args.repo:
         from .config import load_factory

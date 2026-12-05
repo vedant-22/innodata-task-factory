@@ -24,3 +24,9 @@ image:            ## build or reuse the task environment image
 
 clean:            ## remove scratch folders (runs/ and work/ are git-ignored)
 	@echo "Scratch lives in work/, runs/ and outputs-replay/. Remove them by hand if you want the space back."
+
+verify:           ## official harbor nop and oracle on every shipped task (no key)
+	$(FACTORY) verify $(if $(SET),--set $(SET),)
+
+run:              ## live run, batch 1 (needs a key or a Claude Code login)
+	$(FACTORY) run --n 5 --seed 42 --batch 1

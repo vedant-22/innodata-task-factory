@@ -370,17 +370,6 @@ def run(a: Adapter, r: Run, ml, cfg: dict, n: int, seed: int, batch: int, log=pr
     """Returns the chosen candidates followed by the spares, in build order."""
     roles = cfg["roles"]
     occ_path = r.dir / "occupied_at_start.json"
-    if not occ_path.exists():
-        occ = []
-        for other in sorted((ROOT / "runs").glob("*/s4/selection.json")):
-            if other.parent.parent.name == r.run_id:
-                continue
-            o_c = {c["id"]: c for c in read_json(other.parent.parent / "s3" / "screened.json", [])}
-            res = read_json(other.parent.parent / "results.json", {})
-            for cid, rr in res.items():
-                if rr.get("status") == "valid" and cid in o_c:
-                    occ.append([o_c[cid]["predicted_phase"], o_c[cid]["mechanism"]])
-        write_json(occ_path, sorted(occ))
     occupied = {tuple(x) for x in read_json(occ_path, [])}
     demand = s1_map(a, r, ml, roles, log=log)
     cands = s2_ideate(a, r, ml, roles, demand, log=log)
@@ -388,3 +377,17 @@ def run(a: Adapter, r: Run, ml, cfg: dict, n: int, seed: int, batch: int, log=pr
     sel = s4_select(a, r, cands, n, seed, occupied, log=log)
     by_id = {c["id"]: c for c in cands}
     return [by_id[i] for i in sel["chosen"] + sel["spares"]]
+
+
+def occupied_from_other_runs(run_id: str) -> list:
+    """(phase, mechanism) cells of VALID tasks in earlier runs. Written once when a run starts."""
+    occ = []
+    for other in sorted((ROOT / "runs").glob("*/s4/selection.json")):
+        rdir = other.parent.parent
+        if rdir.name == run_id:
+            continue
+        o_c = {c["id"]: c for c in read_json(rdir / "s3" / "screened.json", [])}
+        for cid, rr in read_json(rdir / "results.json", {}).items():
+            if rr.get("status") == "valid" and cid in o_c:
+                occ.append([o_c[cid]["predicted_phase"], o_c[cid]["mechanism"]])
+    return sorted(occ)

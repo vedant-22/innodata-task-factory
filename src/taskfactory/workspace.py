@@ -12,7 +12,7 @@ from pathlib import Path
 from .config import Adapter
 from .util import CACHE, ROOT
 
-SCRATCH = CACHE / "scratch"
+SCRATCH = Path(os.environ.get("TF_SCRATCH") or (CACHE / "scratch"))
 _GIT_ENV = {"GIT_AUTHOR_NAME": "base", "GIT_AUTHOR_EMAIL": "base@localhost", "GIT_COMMITTER_NAME": "base",
             "GIT_COMMITTER_EMAIL": "base@localhost", "GIT_AUTHOR_DATE": "2000-01-01T00:00:00Z",
             "GIT_COMMITTER_DATE": "2000-01-01T00:00:00Z"}
