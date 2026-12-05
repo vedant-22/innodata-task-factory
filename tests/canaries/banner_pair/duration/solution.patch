@@ -1,0 +1,42 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..61f8c42 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import Duration as Duration
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..8ef300d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -816,6 +816,25 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++
++class Duration(ParamType[float]):
++    """Converts a duration such as ``90s``, ``5m`` or ``2h`` into seconds as a float."""
++
++    name = "duration"
++    _units = {"s": 1.0, "m": 60.0, "h": 3600.0, "d": 86400.0}
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, (int, float)):
++            return float(value)
++        text = str(value).strip().lower()
++        unit = text[-1:] if text[-1:] in self._units else "s"
++        number = text[:-1] if text[-1:] in self._units else text
++        try:
++            return float(number) * self._units[unit]
++        except ValueError:
++            self.fail(f"{value!r} is not a valid duration.", param, ctx)
++
++
+ class BoolParamType(ParamType[bool]):
+     name = "boolean"
+ 

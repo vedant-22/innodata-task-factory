@@ -1,0 +1,42 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..c75eb0e 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import ByteSize as ByteSize
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..20ff33d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -816,6 +816,25 @@ class FloatRange(_NumberRangeBase[float, float], FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++
++class ByteSize(ParamType[int]):
++    """Converts a size such as ``512``, ``10K``, ``5M`` or ``1G`` into a number of bytes."""
++
++    name = "byte_size"
++    _units = {"k": 1024, "m": 1024**2, "g": 1024**3, "t": 1024**4}
++
++    def convert(self, value, param, ctx):
++        if isinstance(value, int):
++            return value
++        text = str(value).strip().lower().removesuffix("b")
++        unit = text[-1:] if text[-1:] in self._units else ""
++        number = text[:-1] if unit else text
++        try:
++            return int(float(number) * self._units.get(unit, 1))
++        except ValueError:
++            self.fail(f"{value!r} is not a valid byte size.", param, ctx)
++
++
+ class BoolParamType(ParamType[bool]):
+     name = "boolean"
+ 

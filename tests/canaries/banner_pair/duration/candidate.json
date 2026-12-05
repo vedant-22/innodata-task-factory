@@ -1,0 +1,1 @@
+{"id": "banner-duration", "title": "Duration parameter type", "mechanism": "conversion or validation rule", "interface_kind": "new class", "predicted_phase": "conversion and validation", "interaction_surfaces": ["default values", "error messages"]}
