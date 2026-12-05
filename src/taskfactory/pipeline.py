@@ -146,7 +146,7 @@ class TaskBuild:
                 raise Dropped("S8", "G7", {k: v for k, v in d["findings"].items() if v})
             spec, instruction, patch, test_code, removed = self.repair(rnd, d, spec, instruction, patch, test_code)
             removed_reqs += removed
-        labels_ = self.labels(spec, patch)
+        labels_ = self.labels(spec, patch, d["base_failures"])
         task_id = packager.task_id_for(a, spec["slug"])
         pkg_dir = self.run.dir / "packages" / task_id
         info = packager.write(a, pkg_dir, task_id=task_id, spec=spec, instruction=instruction, patch=patch,
@@ -160,12 +160,14 @@ class TaskBuild:
                 "active_minutes": round(self.active / 60, 1), "routes": self.routes, "attempts": dict(self.n),
                 "base_failures": d["base_failures"], "examples": d["examples"], "quarantined": d["quarantined"]}
 
-    def labels(self, spec, patch):
+    def labels(self, spec, patch, base_failures):
         tree = workspace.fresh(self.a, self.run.run_id, self.key, "labels")
         workspace.apply_patch(tree, patch)
         ph = labels.derive_phase(self.a, patch, tree)
-        itf = labels.derive_interface(self.a, patch, workspace.base_checkout(self.a), tree, spec["task_kind"])
+        kind = labels.derive_task_kind(base_failures)
+        itf = labels.derive_interface(self.a, patch, workspace.base_checkout(self.a), tree, kind)
         return {"phase": ph["phase"], "phase_profile": ph["profile"], "interface_kind": itf["interface_kind"],
+                "task_kind": kind, "task_kind_declared": spec["task_kind"],
                 "interface_added": itf["added"], "mechanism": self.cand.get("mechanism", "unknown"),
                 "difficulty": labels.difficulty(spec, patch),
                 "declared": {k: self.cand.get(k) for k in ("mechanism", "interface_kind", "predicted_phase",

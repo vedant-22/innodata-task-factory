@@ -116,9 +116,7 @@ def derive_interface(a: Adapter, patch: str, base_tree: Path, applied_tree: Path
                 if extra:
                     target = "context_setting" if q == "Context.__init__" else "kwarg"
                     added[target] += [f"{q}({x})" for x in extra]
-    if task_kind == "opt_in_change":
-        kind = "new semantics behind an opt-in"
-    elif added["class"]:
+    if added["class"]:
         kind = "new class"
     elif added["context_setting"]:
         kind = "new context setting"
@@ -128,6 +126,8 @@ def derive_interface(a: Adapter, patch: str, base_tree: Path, applied_tree: Path
         kind = "new method"
     elif added["function"]:
         kind = "new function"
+    elif task_kind == "opt_in_change":
+        kind = "new semantics behind an opt-in"
     else:
         kind = "behaviour only"
     return {"interface_kind": kind, "added": {k: sorted(v) for k, v in added.items() if v}}
@@ -142,3 +142,9 @@ def difficulty(spec: dict, patch: str) -> str:
     if reqs <= 5 and files <= 1 and inter <= 2:
         return "S"
     return "M"
+
+
+def derive_task_kind(base_failures: dict) -> str:
+    """additive when every F2P test fails on base for a missing name, opt_in_change otherwise (5.8 step 4)."""
+    classes = {v["class"] for v in base_failures.values()}
+    return "additive" if classes <= {"missing_surface"} else "opt_in_change"
