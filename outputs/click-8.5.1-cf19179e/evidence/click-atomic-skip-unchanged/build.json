@@ -1,5 +1,5 @@
 {
-  "active_minutes": 15.5,
+  "active_minutes": 0.7,
   "attempts": {
     "implement": 1,
     "route": 0,
@@ -336,15 +336,17 @@
         "open_stream(skip_unchanged)"
       ]
     },
-    "interface_kind": "new semantics behind an opt-in",
+    "interface_kind": "new kwarg",
     "mechanism": "I/O side-effect semantics",
     "phase": "I/O side effects",
     "phase_profile": {
       "I/O side effects": 108,
       "conversion and validation": 32
-    }
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "opt_in_change"
   },
-  "package_dir": "/Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged",
+  "package_dir": "runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged",
   "quarantined": [],
   "repair_calls": 0,
   "routes": [],

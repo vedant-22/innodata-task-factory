@@ -34,11 +34,11 @@
 ........................................................................ [ 99%]
 ............F                                                            [100%]
 =================================== FAILURES ===================================
-______________________________ test_b851f9de4a1cd ______________________________
-tests/test_s851f9de4a1cd.py:6: in test_b851f9de4a1cd
+______________________________ test_bc50090d1283f ______________________________
+tests/test_sc50090d1283f.py:6: in test_bc50090d1283f
     assert False
 E   assert False
 ---------------- generated xml file: /tmp/tfrun/regression.xml -----------------
 =========================== short test summary info ============================
-FAILED tests/test_s851f9de4a1cd.py::test_b851f9de4a1cd - assert False
-1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.18s
+FAILED tests/test_sc50090d1283f.py::test_bc50090d1283f - assert False
+1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.77s

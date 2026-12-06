@@ -17,11 +17,13 @@
       "open_stream(skip_unchanged)"
     ]
   },
-  "interface_kind": "new semantics behind an opt-in",
+  "interface_kind": "new kwarg",
   "mechanism": "I/O side-effect semantics",
   "phase": "I/O side effects",
   "phase_profile": {
     "I/O side effects": 108,
     "conversion and validation": 32
-  }
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "opt_in_change"
 }

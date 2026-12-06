@@ -1,10 +1,10 @@
 ...............................................F                         [100%]
 =================================== FAILURES ===================================
-______________________________ test_b6dfa98138268 ______________________________
-tests/test_s6dfa98138268.py:6: in test_b6dfa98138268
+______________________________ test_baa81de56db9d ______________________________
+tests/test_saa81de56db9d.py:6: in test_baa81de56db9d
     assert False
 E   assert False
 ------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
 =========================== short test summary info ============================
-FAILED tests/test_s6dfa98138268.py::test_b6dfa98138268 - assert False
+FAILED tests/test_saa81de56db9d.py::test_baa81de56db9d - assert False
 1 failed, 47 passed in 0.06s
