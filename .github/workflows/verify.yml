@@ -1,0 +1,29 @@
+# Native x86_64 check on a clean Linux machine: setup, unit tests, gate canaries, then the organiser's
+# nop and oracle commands on every shipped task. Started by hand (Actions tab, "Run workflow") so a
+# half-finished push never shows a red run.
+name: verify
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "comma-separated task ids (empty = all shipped tasks)"
+        required: false
+        default: ""
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - name: setup
+        run: make setup
+      - name: unit tests and gate canaries (no Docker)
+        run: make test && make selfcheck-gates
+      - name: official nop and oracle on the shipped tasks
+        run: |
+          if [ -n "${{ github.event.inputs.only }}" ]; then
+            uv run factory --repo adapters/click.yaml verify --set outputs/click-8.5.1-cf19179e/ --only "${{ github.event.inputs.only }}"
+          else
+            make verify
+          fi
