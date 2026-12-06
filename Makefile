@@ -35,7 +35,10 @@ replay:           ## rebuild shipped packages from recorded answers, byte for by
 
 reproduce: replay ## same as replay
 
-demo docs prepush:
+demo:             ## end to end in under three minutes, no key (replayed answers, live Docker and Harbor)
+	$(FACTORY) demo $(if $(SET),--set $(SET),)
+
+docs prepush:
 	@echo "make $@ is not built yet"; exit 1
 
 run:              ## live run, batch 1 (needs a key or a Claude Code login)

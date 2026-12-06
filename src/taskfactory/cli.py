@@ -69,6 +69,11 @@ def cmd_harden(args):
     return harden_main.main(args)
 
 
+def cmd_demo(args):
+    from . import demo
+    return demo.main(args.set, args.repo, args.task)
+
+
 def cmd_report(args):
     from .config import load_adapter
     from .report import build
@@ -128,6 +133,10 @@ def main(argv=None):
     s.add_argument("--mode", default="auto", choices=["auto", "record", "replay"])
     s.add_argument("--detach", action="store_true")
     s.set_defaults(fn=cmd_harden)
+    s = sub.add_parser("demo", help="end to end in under three minutes: replayed answers, live Docker and Harbor")
+    s.add_argument("--set")
+    s.add_argument("--task")
+    s.set_defaults(fn=cmd_demo)
     s = sub.add_parser("report", help="S11: report.json, REPORT.md and evidence/index.html for a task set")
     s.add_argument("--set")
     s.add_argument("--runs", help="comma-separated run ids (default: the runs in shipped.json)")
