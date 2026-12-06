@@ -436,7 +436,7 @@ def constraints_ok(chosen: list[dict], occupied: set, n_target: int) -> list[str
     for i, x in enumerate(chosen):
         for y in chosen[i + 1:]:
             sx, sy = _terms(x), _terms(y)
-            if sx and sy and len(sx & sy) > min(len(sx), len(sy)) / 2:
+            if sx and sy and len(sx & sy) > len(sx | sy) / 2:
                 bad.append(f"{x['id']} and {y['id']} share more than half of their surfaces")
     return bad
 
@@ -450,20 +450,27 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
     for c in pool:
         c["surface_terms"] = surface_terms(a, c)
     rng = random.Random(seed)
+    tie = {c["id"]: rng.random() for c in pool}
     order = sorted(pool, key=lambda c: (-(c["screen"].get("verdict") or {}).get("realism", 0),
-                                        c["grounding"].get("kind") != "issue", rng.random()))
+                                        c["grounding"].get("kind") != "issue", tie[c["id"]]))
+    # Exhaustive over all n-subsets of the screened pool (a pool of 20 gives 15,504 subsets, well under a second).
+    # Hard: the constraints of constraints_ok. Then, in order: at least 4 interface kinds (rule 3), at least 3
+    # issue-grounded tasks (rule 7), the largest minimum pairwise distance, the highest total realism, the seed.
+    import itertools
+
+    def key(S):
+        ik_n = len({c["interface_kind"] for c in S})
+        gr = sum(1 for c in S if c["grounding"].get("kind") == "issue")
+        md = min((_dist(x, y) for x, y in itertools.combinations(S, 2)), default=1.0)
+        real = sum((c["screen"].get("verdict") or {}).get("realism", 0) for c in S)
+        return (-min(4, ik_n), -min(3, gr), -round(md, 6), -real, sum(tie[c["id"]] for c in S))
+
     chosen = []
-    while len(chosen) < n:
-        best, best_d = None, -1.0
-        for c in order:
-            if c in chosen or constraints_ok(chosen + [c], occupied, n):
-                continue
-            d = min((_dist(c, x) for x in chosen), default=1.0)
-            if d > best_d + 1e-9:
-                best, best_d = c, d
-        if best is None:
+    for size in range(min(n, len(order)), 0, -1):
+        feas = [S for S in itertools.combinations(order, size) if not constraints_ok(list(S), occupied, n)]
+        if feas:
+            chosen = list(min(feas, key=key))
             break
-        chosen.append(best)
     rest = [c for c in order if c not in chosen]
     # Spares, in rank order: a spare must keep every constraint when it replaces at least one chosen task,
     # so a drop can be backfilled without breaking the set. Fallback: the best remaining ones.

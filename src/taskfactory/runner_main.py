@@ -56,6 +56,9 @@ def main(args) -> int:
                 "seed": args.seed, "batch": args.batch, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
                 "factory_version": factory_version(), "claude_cli": cli_version(), "candidate_file": args.candidate}
         write_json(run.dir / "run.json", meta)
+    else:  # a resumed run keeps its own seed and batch, whatever the command line says
+        args.seed, args.batch = meta.get("seed", args.seed), meta.get("batch", args.batch)
+        args.candidate = args.candidate or meta.get("candidate_file")
     cassettes = ROOT / "cassettes" / run_id
     occ = cassettes / "occupied_at_start.json"
     if args.mode != "replay" and not occ.exists() and not args.candidate:
