@@ -15,7 +15,7 @@ from . import labels, packager, workspace
 from .config import Adapter
 from .stages import arbiter, s5_spec, s6_implement, s7_tests, s8_assemble, s9_validate
 from .state import Run
-from .util import dumps, write_json, write_text
+from .util import ROOT, dumps, rel, write_json, write_text
 
 SPEC_TRIES, PATCH_TRIES, TEST_TRIES, AGREE_ROUNDS = 3, 3, 3, 3
 
@@ -155,7 +155,7 @@ class TaskBuild:
         write_json(tdir / "package.json", info)
         write_json(tdir / "labels.json", labels_)
         self.log(f"packaged {task_id} ({info['package_sha256'][:12]})")
-        return {"task_id": task_id, "candidate": key, "package_dir": str(pkg_dir), "spec": spec,
+        return {"task_id": task_id, "candidate": key, "package_dir": rel(pkg_dir), "spec": spec,
                 "labels": labels_, "counts": d["counts"], "repair_calls": self.repair_calls,
                 "active_minutes": round(self.active / 60, 1), "routes": self.routes, "attempts": dict(self.n),
                 "base_failures": d["base_failures"], "examples": d["examples"], "quarantined": d["quarantined"]}
@@ -235,7 +235,7 @@ def s6_patch_size(patch: str) -> int:
 
 
 def validate(a: Adapter, run: Run, image: str, build: dict, runner_sha: str, arm_runs=3, amd_runs=1, log=print):
-    pkg = Path(build["package_dir"])
+    pkg = ROOT / build["package_dir"]
     ev = run.dir / "evidence" / build["task_id"]
     res = s9_validate.run(image, pkg, ev, runner_sha, arm_runs, amd_runs, log=lambda m: log(f"[{build['task_id']}] {m}"))
     run.gate("G8", build["candidate"], res["g8"]["passed"], {"lint": res["g8"]["lint"]["clean"]})

@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 
 from .config import Adapter
-from .util import ROOT, read_json, write_json
+from .util import ROOT, read_json, rel, write_json
 
 
 def set_name(a: Adapter) -> str:
@@ -62,7 +62,7 @@ def publish(a: Adapter, run_ids: list[str], out_root: Path | None = None, status
                     cmd = res.parents[2] / "command.txt"
                     if cmd.exists():
                         shutil.copy2(cmd, d / "command.txt")
-            write_json(ev / "build.json", {k: v for k, v in b.items() if k not in ("spec",)})
+            write_json(ev / "build.json", {k: (rel(v) if k == "package_dir" else v) for k, v in b.items() if k != "spec"})
             shipped.append({"task_id": tid, "run_id": rid, "candidate": key})
     write_json(out / "shipped.json", shipped)
     return {"set": str(out.relative_to(ROOT)), "tasks": shipped}
