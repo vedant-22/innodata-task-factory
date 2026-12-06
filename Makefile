@@ -45,8 +45,8 @@ docs:             ## report.json, then the number blocks of README and docs, the
 diversity:        ## G16: derived labels, execution footprints, banner canary (Docker)
 	$(FACTORY) diversity $(if $(SET),--set $(SET),)
 
-prepush:
-	@echo "make $@ is not built yet"; exit 1
+prepush:          ## checks before the repo goes public: secrets, file sizes, paths, tests, style
+	bash scripts/prepush.sh
 
 run:              ## live run, batch 1 (needs a key or a Claude Code login)
 	$(FACTORY) run --n 5 --seed 42 --batch 1
