@@ -64,5 +64,10 @@ def publish(a: Adapter, run_ids: list[str], out_root: Path | None = None, status
                         shutil.copy2(cmd, d / "command.txt")
             write_json(ev / "build.json", {k: (rel(v) if k == "package_dir" else v) for k, v in b.items() if k != "spec"})
             shipped.append({"task_id": tid, "run_id": rid, "candidate": key})
+        # The run manifest travels with the cassettes, so `make replay` works from a fresh clone.
+        meta = read_json(rdir / "run.json", {})
+        sel = read_json(rdir / "s4" / "selection.json", {})
+        meta["n"] = sel.get("n", 1)
+        write_json(ROOT / "cassettes" / rid / "run.json", meta)
     write_json(out / "shipped.json", shipped)
     return {"set": str(out.relative_to(ROOT)), "tasks": shipped}

@@ -28,11 +28,15 @@ clean:            ## remove scratch folders (runs/ and work/ are git-ignored)
 verify:           ## official harbor nop and oracle on every shipped task (no key)
 	$(FACTORY) verify $(if $(SET),--set $(SET),)
 
-RUNS ?= $(shell python3 -c "import json,glob; f=sorted(glob.glob('outputs/*/shipped.json')); print(','.join(sorted({r['run_id'] for r in json.load(open(f[0]))})) if f else '')")
 TASKS ?=
 
 replay:           ## rebuild shipped packages from recorded answers, byte for byte (no key)
-	$(FACTORY) replay --runs $(RUNS) $(if $(TASKS),--only $(TASKS),)
+	$(FACTORY) replay $(if $(SET),--set $(SET),) $(if $(TASKS),--only $(TASKS),)
+
+reproduce: replay ## same as replay
+
+demo docs prepush:
+	@echo "make $@ is not built yet"; exit 1
 
 run:              ## live run, batch 1 (needs a key or a Claude Code login)
 	$(FACTORY) run --n 5 --seed 42 --batch 1

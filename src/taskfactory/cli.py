@@ -52,7 +52,7 @@ def cmd_publish(args):
 
 def cmd_replay(args):
     from . import replay
-    return replay.main(args.runs.split(","), args.only.split(",") if args.only else None, args.repo)
+    return replay.main(args.set, args.only.split(",") if args.only else None, args.repo)
 
 
 def cmd_harden(args):
@@ -104,7 +104,7 @@ def main(argv=None):
     s.add_argument("--runs", required=True, help="comma-separated run ids")
     s.set_defaults(fn=cmd_publish)
     s = sub.add_parser("replay", help="rebuild shipped packages from cassettes and compare byte for byte")
-    s.add_argument("--runs", required=True)
+    s.add_argument("--set", help="task set folder (default: the first one under outputs/)")
     s.add_argument("--only")
     s.set_defaults(fn=cmd_replay)
     s = sub.add_parser("harden", help="S10 gates on every VALID task of a run")

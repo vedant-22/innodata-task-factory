@@ -81,9 +81,12 @@ def main(args) -> int:
             log("stopping after S4 as asked")
             return 0
 
+    only = getattr(args, "only_candidates", None)
+    if only:  # replay of shipped tasks: build exactly those
+        candidates = [c for c in candidates if c["id"] in only]
     results = read_json(run.dir / "results.json", {})
     current = factory_version()  # --rebuild redoes tasks built by any other factory version
-    target = 1 if args.candidate else args.n
+    target = len(candidates) if only else 1 if args.candidate else args.n
     lock = threading.Lock()
     queue = list(candidates)
 
