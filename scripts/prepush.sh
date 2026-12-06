@@ -7,7 +7,7 @@ ok()  { echo "  ok    $*"; }
 bad() { echo "  FAIL  $*"; fail=1; }
 echo "prepush checks"
 # 1. no secrets in tracked files or in history
-if git grep -nIE 'sk-ant-[A-Za-z0-9_-]{20,}|CLAUDE_CODE_OAUTH_TOKEN=[^ ]+|ANTHROPIC_API_KEY=[^ "$]+' -- . ':!scripts/prepush.sh' >/dev/null; then bad "secret-like string in tracked files"; else ok "no secrets in tracked files"; fi
+if git grep -nIE 'sk-ant-[A-Za-z0-9_-]{20,}|(OAUTH_TOKEN|API_KEY)=[A-Za-z0-9_-]{20,}' -- . ':!scripts/prepush.sh' >/dev/null; then bad "secret-like string in tracked files"; else ok "no secrets in tracked files"; fi
 if git log --all -p | grep -qE 'sk-ant-[A-Za-z0-9_-]{20,}'; then bad "API key pattern in git history"; else ok "no API key pattern in history"; fi
 git ls-files | grep -qE '(^|/)\.env$' && bad ".env is tracked" || ok ".env not tracked"
 # 2. no file GitHub would refuse (100 MB) or warn about (50 MB)
