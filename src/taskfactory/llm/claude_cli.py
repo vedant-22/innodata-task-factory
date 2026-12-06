@@ -127,6 +127,13 @@ class ModelLayer:
         h = request_hash(request)
         if self.mode in ("replay", "auto") and path.exists():
             rec = json.loads(path.read_text())
+            # The cassette names the model and effort that answered. When the factory settings move a role to
+            # another model later (6 Dec: every role moved to Opus 5.5 at high under usage limits), a recorded call
+            # still replays under the model it was recorded with. Any other change to the request is still drift.
+            rr = rec.get("request") or {}
+            pinned = dict(request, **{k: rr[k] for k in ("model", "effort") if k in rr})
+            if request_hash(pinned) == rec.get("request_hash"):
+                request, h = pinned, rec.get("request_hash")
             drift = rec.get("request_hash") != h
             if drift:
                 self.drift_count += 1
