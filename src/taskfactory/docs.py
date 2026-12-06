@@ -122,6 +122,37 @@ def headline_block(rep: dict) -> str:
     return "\n".join(lines)
 
 
+def cue_block(rep: dict) -> str:
+    """Numbers cue card for the video and the portal. Every value comes from report.json."""
+    c, imp, fun, mut = rep["counts"], rep["impact"], rep["funnel"], rep["mutation"]
+    can = rep.get("canaries", {})
+    blind = [t["blind_a"]["reward"] for t in rep["tasks"] if t["blind_a"].get("reward") is not None]
+    solved = sum(1 for x in blind if x == 1.0)
+    rp = rep.get("replay") or {}
+    caught = rep.get("caught_after_matrix", {})
+    lines = [
+        f"- Tasks shipped: {c['shipped']}. VALID (organiser's nop 0.0 and oracle 1.0): {c['valid']}. "
+        f"VERIFIED (every extra gate and the blind solve): {c['verified']}.",
+        f"- Batches: {c['batches']}. Distinct phases: {c['distinct_phases']}. "
+        f"Distinct mechanisms: {c['distinct_mechanisms']}. Interface kinds: {c['distinct_interface_kinds']}.",
+        f"- Funnel: {fun['candidates']} ideas, {fun['screened_pass']} passed screening, {fun['started']} built, "
+        f"{fun['dropped']} dropped by a gate.",
+        f"- Feature tests in total: {c['f2p_total']}. Regression tests per task: {c['p2p_per_task']}. "
+        f"Official Harbor runs: {c['harbor_runs']}. Tasks also checked on amd64: {c['amd64_checked']}.",
+        f"- Hunk reverts killed (T1): {mut['t1_killed']} of {mut['t1_graded']}. "
+        f"Targeted wrong implementations killed (T3): {mut['t3_killed']} of {mut['t3_valid']}.",
+        f"- Blind solves at reward 1.0: {solved} of {len(blind)} tried.",
+        f"- Cheat canaries scored 0.0: {can.get('runner', {}).get('ok', 0)} of {can.get('runner', {}).get('total', 0)}.",
+        f"- Findings by the extra gates on tasks that already passed the official matrix: {caught.get('count', 0)}.",
+        f"- Model cost: {imp['cost_usd_list_price_equivalent']} USD in total, {imp['cost_per_valid_task_usd']} USD "
+        f"per valid task, {imp['model_calls_per_task']} model calls per task. {imp['cost_note']}",
+    ]
+    if rp:
+        lines.append(f"- Replay: {rp.get('identical')} of {rp.get('total')} packages byte-identical, "
+                     f"request drift {rp.get('drift')}.")
+    return "\n".join(lines)
+
+
 def render_blocks(path: Path, blocks: dict[str, str]) -> bool:
     text = path.read_text()
     new = text
@@ -138,7 +169,7 @@ def main(set_dir: Path) -> int:
     if not rep:
         print("docs: no report.json, run `factory report` first")
         return 2
-    blocks = {"results": results_block(rep), "headline": headline_block(rep)}
+    blocks = {"results": results_block(rep), "headline": headline_block(rep), "cue": cue_block(rep)}
     for f in DOCS:
         p = ROOT / f
         if p.exists() and render_blocks(p, blocks):
