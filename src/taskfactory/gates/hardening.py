@@ -159,6 +159,12 @@ def _strip_doc(tree):
                 arg.annotation = None
         if isinstance(node, ast.AnnAssign):
             node.annotation = ast.Constant(None)
+        # A bare annotation (`x: bool` with no value) only fills __annotations__. Its hunk is non-behavioural.
+        for field in ("body", "orelse", "finalbody"):
+            body = getattr(node, field, None)
+            if isinstance(body, list) and any(isinstance(x, ast.AnnAssign) and x.value is None for x in body):
+                setattr(node, field, [x for x in body if not (isinstance(x, ast.AnnAssign) and x.value is None)]
+                        or [ast.Pass()])
     return tree
 
 
