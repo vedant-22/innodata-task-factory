@@ -431,6 +431,8 @@ def constraints_ok(chosen: list[dict], occupied: set, n_target: int) -> list[str
             bad.append(f"{c['id']} has fewer than 2 interaction surfaces")
         if (c["predicted_phase"], c["mechanism"]) in occupied:
             bad.append(f"{c['id']} occupies an existing (phase, mechanism) cell")
+        if ("idea", c.get("title")) in occupied:
+            bad.append(f"{c['id']} was already built by an earlier run")
         if ("issue", (c.get("grounding") or {}).get("issue")) in occupied:
             bad.append(f"{c['id']} is grounded in an issue an earlier task already used")
     for i, x in enumerate(chosen):
@@ -521,6 +523,9 @@ def occupied_from_other_runs(run_id: str) -> list:
             c = read_json(ROOT / meta["candidate_file"])
             cands[c["id"]] = c
         for cid, rr in read_json(rdir / "results.json", {}).items():
+            title = (cands.get(cid) or {}).get("title")
+            if title and rr.get("status") in ("valid", "dropped", "invalid", "error"):
+                occ.add(("idea", title))  # an idea an earlier run already built (or dropped) is not built again
             if rr.get("status") != "valid":
                 continue
             lab = (rr.get("build") or {}).get("labels") or {}

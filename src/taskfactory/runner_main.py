@@ -60,6 +60,18 @@ def main(args) -> int:
         args.seed, args.batch = meta.get("seed", args.seed), meta.get("batch", args.batch)
         args.candidate = args.candidate or meta.get("candidate_file")
     cassettes = ROOT / "cassettes" / run_id
+    pool_from = getattr(args, "pool_from", None) or meta.get("pool_from")
+    if pool_from and args.mode != "replay":
+        # Batch 2 and later reuse the recorded S1 to S3 answers of an earlier run (same prompts, so the same
+        # request hashes): no new ideation calls, and replay works from the committed cassettes alone.
+        import shutil
+        for role in ("cartographer", "ideator", "screener"):
+            src, dst = ROOT / "cassettes" / pool_from / role, cassettes / role
+            if src.exists() and not dst.exists():
+                shutil.copytree(src, dst)
+        if meta.get("pool_from") != pool_from:
+            meta["pool_from"] = pool_from
+            write_json(run.dir / "run.json", meta)
     occ = cassettes / "occupied_at_start.json"
     if args.mode != "replay" and not occ.exists() and not args.candidate:
         from .discovery import occupied_from_other_runs

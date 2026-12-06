@@ -92,6 +92,7 @@ def main(argv=None):
     s.add_argument("--amd-runs", type=int, default=1)
     s.add_argument("--until", default="S9", help="last stage to run")
     s.add_argument("--rebuild", action="store_true", help="rebuild tasks finished by an older factory version")
+    s.add_argument("--pool-from", help="reuse the recorded S1 to S3 answers of this earlier run (batch 2)")
     s.add_argument("--runs-root")
     s.add_argument("--detach", action="store_true", help="start in a new session, log to runs/<id>/run.log")
     s.set_defaults(fn=cmd_run)
