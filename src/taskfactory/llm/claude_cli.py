@@ -156,12 +156,30 @@ class ModelLayer:
         return cmd
 
     def _exec(self, cmd, prompt, cwd=None):
-        try:
-            p = subprocess.run(cmd, input=prompt, capture_output=True, text=True, env=child_env(),
-                               cwd=str(cwd) if cwd else None, timeout=self.timeout)
-        except subprocess.TimeoutExpired as e:
-            raise errors.CallTimeout(f"no answer in {self.timeout} s") from e
-        return p
+        """Runs one CLI call under a wall-clock deadline. subprocess timeouts use the monotonic clock,
+        which stops while the Mac sleeps, so a call cut by a sleep used to hang for hours (measured
+        6 Dec). Here the deadline is checked against time.time() and the whole process group is killed."""
+        p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                             text=True, env=child_env(), cwd=str(cwd) if cwd else None,
+                             start_new_session=True)
+        deadline = time.time() + self.timeout
+        box: dict = {}
+
+        def pump():
+            box["out"], box["err"] = p.communicate(input=prompt)
+
+        th = threading.Thread(target=pump, daemon=True)
+        th.start()
+        while th.is_alive():
+            th.join(15)
+            if th.is_alive() and time.time() > deadline:
+                try:
+                    os.killpg(p.pid, 9)
+                except OSError:
+                    p.kill()
+                th.join(30)
+                raise errors.CallTimeout(f"no answer in {self.timeout} s (wall clock)")
+        return subprocess.CompletedProcess(cmd, p.returncode, box.get("out", ""), box.get("err", ""))
 
     def _structured(self, request, cwd=None):
         # Read-only tools (Read, Glob, Grep) are allowed for roles that study the base checkout.
