@@ -92,7 +92,7 @@ def main(args) -> int:
         return r.get("status") in ("valid", "dropped", "invalid") and (not args.rebuild or r.get("factory") == current)
 
     def n_valid():
-        return sum(1 for r in results.values() if r.get("status") == "valid")
+        return sum(1 for k, r in results.items() if r.get("status") == "valid" and is_done(k))
 
     def build_one(cand):
         key = cand["id"]
