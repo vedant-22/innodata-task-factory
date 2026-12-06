@@ -473,7 +473,8 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
         if feas:
             chosen = list(min(feas, key=key))
             break
-    rest = [c for c in order if c not in chosen]
+    # An idea an earlier run already built is never a spare either, so a backfill cannot build it twice.
+    rest = [c for c in order if c not in chosen and ("idea", c.get("title")) not in occupied]
     # Spares, in rank order: a spare must keep every constraint when it replaces at least one chosen task,
     # so a drop can be backfilled without breaking the set. Fallback: the best remaining ones.
     def swappable(c):
