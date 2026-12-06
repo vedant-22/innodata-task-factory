@@ -20,3 +20,4 @@ cassettes-tmp/
 .pytest_cache/
 *.egg-info/
 outputs/*/evidence/*/matrix/**/agent/
+.playwright-mcp/

@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"League Spartan",Helvetica,Arial,sans-serif;background:#fff;color:#1d2430}
+.wrap{width:1800px;height:760px;padding:50px 60px;box-sizing:border-box}
+h1{font-size:40px;margin:0 0 8px}
+p.sub{font-size:22px;color:#4a5566;margin:0 0 40px}
+.row{display:flex;gap:18px;align-items:stretch}
+.st{flex:1;border:2px solid #1d2430;border-radius:10px;padding:14px 12px;background:#f6f7f9;position:relative}
+.st b{display:block;font-size:22px}
+.st span{display:block;font-size:17px;color:#384252;margin-top:6px;line-height:1.25}
+.g{display:inline-block;margin-top:10px;font-size:15px;background:#1d4ed8;color:#fff;border-radius:5px;padding:2px 7px;margin-right:4px}
+.arrow{font-size:34px;align-self:center;color:#1d2430}
+.lbl{font-size:20px;color:#4a5566;margin:26px 0 12px}
+.loop{border:2px dashed #b45309;border-radius:10px;padding:14px 18px;font-size:20px;color:#7c2d12;margin-top:30px}
+.drop{border:2px solid #b91c1c;color:#7f1d1d;border-radius:10px;padding:14px 18px;font-size:20px;margin-top:16px}
+</style></head><body><div class="wrap">
+<h1>Process flow: from a clean clone to a shipped task</h1>
+<p class="sub">A task ships when it passes every gate from S0 to S9. S10 decides VALID or VERIFIED. A failing candidate is repaired (orange) or dropped (red).</p>
+<div class="lbl">Discovery, once per batch</div>
+<div class="row">
+<div class="st"><b>S0 ingest</b><span>task image at the base commit, whole suite 3 times offline</span><i class="g">G0</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S1 map</b><span>processing phases, open issues as grounding</span></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S2 ideate</b><span>ideas per phase group</span></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S3 screen</b><span>feature, not a bug fix, not upstream</span><i class="g">G1</i><i class="g">G2</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S4 select</b><span>distinct phases, mechanisms, interfaces. Spares kept</span><i class="g">G3</i></div>
+</div>
+<div class="lbl">Build, once per task</div>
+<div class="row">
+<div class="st"><b>S5 spec</b><span>numbered requirements, runnable examples</span><i class="g">G4</i><i class="g">G4b</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S6 patch</b><span>model A, sees the spec only</span><i class="g">G5</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S7 tests</b><span>model B, sees the spec only</span><i class="g">G6</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S8 assemble</b><span>F2P and P2P measured, 3 runs on base and reference</span><i class="g">G7</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S9 matrix</b><span>organiser's nop and oracle, arm64 and amd64, 5+5 repeats</span><i class="g">G8</i><i class="g">G15</i></div><div class="arrow">&rarr;</div>
+<div class="st"><b>S10 harden</b><span>tracing, mutants, blind solve, closure, leaks, novelty</span><i class="g">G9</i><i class="g">T1</i><i class="g">T3</i><i class="g">G13</i><i class="g">G10</i><i class="g">G11</i><i class="g">G14</i></div>
+</div>
+<div class="loop">Repair loop: when patch and tests disagree in S8, an arbiter sends the fix to the spec, the patch or the tests. Unstated behaviour goes into the spec, never from the patch into the tests.</div>
+<div class="drop">Drop: a candidate that still fails after its repair budget is dropped with its reason, and a spare from S4 takes its place.</div>
+</div></body></html>

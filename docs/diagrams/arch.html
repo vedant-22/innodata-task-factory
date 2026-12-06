@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body{margin:0;font-family:"League Spartan",Helvetica,Arial,sans-serif;background:#fff;color:#1d2430}
+.wrap{width:1800px;height:680px;padding:50px 60px;box-sizing:border-box;position:relative}
+h1{font-size:40px;margin:0 0 8px}p.sub{font-size:22px;color:#4a5566;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:28px}
+.box{border:2px solid #1d2430;border-radius:10px;padding:16px 18px;background:#f6f7f9}
+.box h3{margin:0 0 8px;font-size:24px}.box p{margin:4px 0;font-size:18px;line-height:1.3;color:#384252}
+.blue{border-color:#1d4ed8;background:#eef3ff}.red{border-color:#b91c1c;background:#fff4f4}.green{border-color:#15803d;background:#f0fbf3}
+.col{display:flex;flex-direction:column;gap:22px}
+code{font-size:16px;background:#e5e7eb;padding:1px 5px;border-radius:4px}
+</style></head><body><div class="wrap">
+<h1>Architecture: one adapter in, Harbor packages and evidence out</h1>
+<p class="sub">The code names no repository. Everything specific to click is one adapter file.</p>
+<div class="grid">
+<div class="col">
+<div class="box"><h3>Inputs</h3><p><code>adapters/click.yaml</code>: repo, commit, test command, phase map</p><p>clean clone at 8.5.1 (cf19179e)</p><p>open issues snapshot (read only)</p></div>
+<div class="box"><h3>Settings</h3><p><code>factory.yaml</code>: which model does which job, retry caps</p></div>
+</div>
+<div class="col">
+<div class="box blue"><h3>Pipeline (state machine, S0 to S10)</h3><p>stages and gate library, ledger per run, resume after any stop, a lock against a second writer</p></div>
+<div class="box blue"><h3>Model layer</h3><p><code>claude -p</code> with a scrubbed environment and a wall-clock deadline</p><p>every request and answer recorded to <code>cassettes/</code>, replayed without a key</p><p>usage limits and crashes are waited out, never counted as failures</p></div>
+<div class="box blue"><h3>Two lanes, one source of truth</h3><p>Fast lane: <code>docker run --network none</code>, tar in and out, about 4 s, for repeats and mutants</p><p>Harbor lane: the organiser's exact nop and oracle commands, for every headline number</p></div>
+</div>
+<div class="col">
+<div class="box green"><h3>Outputs</h3><p><code>tasks/&lt;id&gt;/</code>: instruction.md, task.toml, environment, solution, tests</p><p><code>evidence/&lt;id&gt;/</code>: Harbor results, S8 runs, S10 gates</p><p><code>report.json</code>, <code>evidence/index.html</code></p></div>
+<div class="box red"><h3>Separate verifier</h3><p>agent container and verifier container</p><p>only <code>/app/src/click</code> crosses over</p><p>tests run unprivileged, the grader runs as root with <code>python -I -S</code></p><p>nine cheat patches score 0.0</p></div>
+</div></div></div></body></html>
