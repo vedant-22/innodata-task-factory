@@ -1,0 +1,330 @@
+{
+  "attempt": 1,
+  "call": "spec",
+  "meta": {
+    "cost_usd": 3.945245,
+    "duration_ms": 467059,
+    "input_tokens": 996723,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 30,
+    "output_tokens": 48885,
+    "seconds": 468.0
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the spec writer of a coding task factory. You turn one feature idea for the repository in your\nworking directory into a precise, testable specification. Two other engineers will work from your\nspec without talking to you: one implements the feature, one writes the tests. Neither sees the\nother's work. If your spec leaves a behaviour open, they will choose differently and the task fails.\nSo state every observable behaviour exactly.\n\nThe repository is pallets/click at release 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It is checked out read-only\nin your working directory. Use Read, Glob and Grep to study the code that the feature touches and the\npublic API around it, so the interface you design fits the library's style and naming.\n\n## The feature idea\n```json\n{\n  \"grounding\": {\n    \"issue\": null,\n    \"kind\": \"precedent\",\n    \"precedent\": \"`Context.__init__` already inherits state from the parent context: `obj`, the `default_map` sub-mapping keyed by `info_name`, `auto_envvar_prefix`, `color`, `show_default`, `terminal_width`, `help_option_names` and `token_normalize_func`. Separately, `Parameter.handle_parse_result` arbitrates between several options sharing one name inside a single context by comparing `ParameterSource` values (the more explicit source wins). The feature applies that same source-ranked arbitration across the parent chain, so parameter values can be inherited the way context settings already are.\"\n  },\n  \"id\": \"g2c2\",\n  \"interaction_surfaces\": [\n    \"environment variables and auto_envvar_prefix\",\n    \"default_map nested by info_name\",\n    \"get_parameter_source / set_parameter_source\",\n    \"prompts (Option.consume_value prompt condition)\",\n    \"required check and parameter callbacks in process_value\",\n    \"deprecated-parameter warning in handle_parse_result\",\n    \"context inheritance across nested groups and chain mode\"\n  ],\n  \"interface_kind\": \"new kwarg\",\n  \"mechanism\": \"value-source precedence\",\n  \"new_names\": [\n    \"inherit_value\"\n  ],\n  \"phase_group\": \"value sources and command lifecycle\",\n  \"predicted_phase\": \"value sourcing\",\n  \"screen\": {\n    \"novelty_pre\": {\n      \"info\": {},\n      \"name_hits\": {},\n      \"names_checked\": [\n        \"inherit_value\"\n      ],\n      \"pr_title_hits\": []\n    },\n    \"passed\": true,\n    \"rejects\": [],\n    \"verdict\": {\n      \"breaks_existing\": false,\n      \"exists_already\": false,\n      \"feasible\": true,\n      \"id\": \"g2c2\",\n      \"is_feature\": true,\n      \"realism\": 4,\n      \"reason\": \"Nothing lets an option fall back to an ancestor context's same-named value; it is opt-in and implementable in consume_value using the IntEnum ordering of ParameterSource. Shared parent/child options are a long-standing request that maintainers have historically pushed back on, and the precedence rules are intricate.\",\n      \"risky\": false\n    }\n  },\n  \"size\": \"M\",\n  \"summary\": \"Add an `inherit_value` keyword to `Option`. A subcommand option declared with it competes with the same-named parameter of its ancestor contexts, so `cli --verbose sub` and `cli sub --verbose` can both reach the subcommand.\\n\\n- In `consume_value`, candidates are the option's own sources (command line, env var, default_map, default) and the value of the nearest ancestor context whose `params` holds the same name, together with that ancestor's recorded `ParameterSource`.\\n- The most explicit source wins, using the existing `ParameterSource` ordering. On a tie the option's own context wins. So an ancestor's command-line value beats the child's default_map entry, a child's env var beats an ancestor's default_map entry, and an ancestor's plain default is used only when the child has no explicit default of its own.\\n- `ctx.get_parameter_source(name)` on the child reports the source the winning value really had (for example `COMMANDLINE` when inherited from the parent's command line).\\n- The inherited value goes through the child's own type and `callback`, the same way a default does. It satisfies `required=True` and suppresses `prompt` when its source is more explicit than `DEFAULT_MAP`.\\n- A `deprecated` option does not warn a second time for a value it only inherited.\\n- The lookup walks several levels (nested groups) and applies to every subcommand in chain mode. Ancestor params with `expose_value=False` are not in `ctx.params` and cannot be inherited.\\n- `Context.invoke(cmd)` and `forward` are unchanged. Options without the keyword behave exactly as before.\",\n  \"title\": \"`inherit_value=True`: an option falls back to the same-named value of an ancestor context\",\n  \"why_not_bugfix\": \"`consume_value` only ever looks at the current context's command line, env vars, default_map and default; parent values are reachable only by hand through `ctx.parent.params`. Cross-context value sourcing is new, opt-in behaviour behind a new keyword, and no current output changes without it.\"\n}\n```\n\n## What to produce\nA JSON object that matches the given schema.\n- `slug`: short snake_case name for the task, for example `option_value_aliases`.\n- `title`: one line, written like a feature request title.\n- `context`: 3 to 6 sentences. Who needs this and why, what is missing today, the gist of the solution.\n  Plain words. Never cite an issue or pull request number. Never name files or internal functions.\n- `task_kind`: `additive` when the feature only adds new surface (new class, new keyword argument,\n  new method, new setting) and nothing that exists changes. `opt_in_change` when an existing argument\n  gets new behaviour that only happens when the user opts in through a new switch.\n- `requirements`: 5 to 12 items with ids R1, R2, ... Each one is a single observable behaviour in the\n  form \"GIVEN ... WHEN ... THEN ...\". Kinds: `happy`, `edge`, `error`, `interaction`.\n  At least 2 must be of kind `interaction`, each on a different existing surface of the library\n  (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). Name the surface in `surface`. For other kinds, `surface` may be empty.\n- `public_interface`: every new public name, with its full signature and where it is importable from.\n- `examples`: at least 2, at most 4. Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code.\n  The factory runs every example on the original code and on the implementation. On the\n  implementation the output must match exactly. On the original code it must differ.\n- `out_of_scope`: things a reader might expect that this task does not ask for.\n\n## Rules that decide whether the task survives\n1. The feature must not exist yet at this commit, and must not be a bug fix. It adds a capability.\n2. Every existing test must keep passing. Existing behaviour may change only behind a new opt-in.\n3. Exact text: whenever the feature prints, raises or formats something, give the exact message or\n   format in the requirement text (quote it). Tests may only assert what you state. Anything you do not\n   state, tests will not check, so a requirement that says \"shows an error\" without the text is weak.\n   For errors, say which exception or exit code and the exact message.\n4. Deterministic and offline: no network, no real terminal, pager, editor, colours, clipboard,\n   timing, threads or platform-specific behaviour. Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines.\n5. Never tell the implementer which files or functions to change. Describe behaviour and interface only.\n6. Respect the repository rules below. They are given to the implementer too.\n   - click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it.\n\n7. Keep the scope to what a strong engineer implements in one sitting: roughly 40 to 250 changed lines\n   of library code.\n8. Interaction requirements are the heart of the task: they say how the new feature behaves together\n   with an existing mechanism (for example \"the value can also come from default_map\", \"the new\n   setting is inherited by subcommands\", \"the help output shows ...\"). Make them concrete.\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "expected_exit_code": {
+                "type": "integer"
+              },
+              "expected_output": {
+                "type": "string"
+              },
+              "input": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "code",
+              "argv",
+              "env",
+              "input",
+              "expected_output",
+              "expected_exit_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_interface": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "signature",
+              "description"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^R[0-9]+$",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "happy",
+                  "edge",
+                  "error",
+                  "interaction"
+                ],
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "surface"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "type": "string"
+        },
+        "task_kind": {
+          "enum": [
+            "additive",
+            "opt_in_change"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "context",
+        "task_kind",
+        "requirements",
+        "public_interface",
+        "examples",
+        "out_of_scope"
+      ],
+      "type": "object"
+    },
+    "system": "You write precise, testable feature specifications. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "fc0fe5d61faf1f7fefabf4b02d6fbc063241a60a58ba8591b08e67c2dea4735b",
+  "response": {
+    "context": "CLI authors often want a flag such as `--verbose` or `--region` to work both before and after the subcommand name (`cli --verbose sub` and `cli sub --verbose`). Today an option only looks at its own command line, environment variable, default map and default; a value given to a parent group is reachable only by hand through `ctx.parent.params`, and every project has to re-invent the precedence between the two levels. Click already inherits context settings from the parent context and already ranks value sources from most to least explicit. This feature adds an opt-in `inherit_value` keyword to options: an option declared with it also considers the same-named value of its nearest ancestor context and takes it when that value comes from a more explicit source than its own. The inherited value is then treated like any other value of the option (type conversion, callback, required check, prompt, reported source). Options that do not use the keyword behave exactly as before.",
+    "examples": [
+      {
+        "argv": [
+          "--verbose",
+          "sub"
+        ],
+        "code": "import click\n\n\n@click.group()\n@click.option(\"--verbose\", is_flag=True)\ndef cli(verbose):\n    pass\n\n\n@cli.command()\n@click.option(\"--verbose\", is_flag=True, inherit_value=True)\n@click.pass_context\ndef sub(ctx, verbose):\n    source = ctx.get_parameter_source(\"verbose\")\n    click.echo(f\"verbose={verbose} source={source.name}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "verbose=True source=COMMANDLINE\n",
+        "input": null,
+        "title": "A flag given before the subcommand reaches the subcommand and keeps its real source"
+      },
+      {
+        "argv": [
+          "deploy"
+        ],
+        "code": "import click\n\n\n@click.group(\n    context_settings={\n        \"auto_envvar_prefix\": \"APP\",\n        \"default_map\": {\"deploy\": {\"region\": \"from-map\"}},\n    }\n)\n@click.option(\"--region\")\ndef cli(region):\n    pass\n\n\n@cli.command()\n@click.option(\"--region\", inherit_value=True)\n@click.pass_context\ndef deploy(ctx, region):\n    source = ctx.get_parameter_source(\"region\")\n    click.echo(f\"region={region} source={source.name}\")\n",
+        "env": {
+          "APP_REGION": "from-env"
+        },
+        "expected_exit_code": 0,
+        "expected_output": "region=from-env source=ENVIRONMENT\n",
+        "input": null,
+        "title": "The parent's environment variable beats the subcommand's default_map entry"
+      },
+      {
+        "argv": [
+          "greet"
+        ],
+        "code": "import click\n\n\n@click.group()\n@click.option(\"--name\", prompt=True)\ndef cli(name):\n    pass\n\n\n@cli.command()\n@click.option(\"--name\", prompt=True, inherit_value=True)\n@click.pass_context\ndef greet(ctx, name):\n    source = ctx.get_parameter_source(\"name\")\n    click.echo(f\"Hello {name} source={source.name}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "Name: bob\nHello bob source=PROMPT\n",
+        "input": "bob\n",
+        "title": "A value the parent prompted for is inherited, so the user is asked only once"
+      },
+      {
+        "argv": [
+          "--level",
+          "abc",
+          "sub"
+        ],
+        "code": "import click\n\n\n@click.group()\n@click.option(\"--level\")\ndef cli(level):\n    pass\n\n\n@cli.command()\n@click.option(\"--level\", type=int, inherit_value=True)\ndef sub(level):\n    click.echo(f\"level={level!r}\")\n",
+        "env": {},
+        "expected_exit_code": 2,
+        "expected_output": "Usage: cli sub [OPTIONS]\nTry 'cli sub --help' for help.\n\nError: Invalid value for '--level': 'abc' is not a valid integer.\n",
+        "input": null,
+        "title": "The inherited value goes through the subcommand option's own type and fails there"
+      }
+    ],
+    "out_of_scope": [
+      "Support for `click.Argument`: the keyword is an option keyword only, and what happens when it is passed to an argument is not part of this task.",
+      "Merging values across levels: `multiple` values are not concatenated and `count` values are not added; one candidate wins as a whole.",
+      "Inheriting from a differently named parameter, from sibling subcommands, or from any ancestor other than the nearest one whose `params` holds the name.",
+      "`Context.invoke(other_command)` and `Context.forward`: they keep filling missing parameters from the invoked command's own defaults and do not apply `inherit_value`.",
+      "Offering the inherited value as the default shown in a prompt; the prompt keeps using the option's own default.",
+      "Any change to help output, `to_info_dict()` keys, usage lines or shell completion; behaviour of inheriting options during shell completion (resilient parsing) is not specified.",
+      "Combining `inherit_value` with several options that share one parameter name inside the same command (feature-switch groups) is not specified.",
+      "A context-wide or command-wide switch that turns inheritance on for all options at once.",
+      "Reshaping inherited values between incompatible declarations (for example a `multiple` parent value inherited by a single-value option); the value is handed to the inheriting option's type as it is.",
+      "Documentation pages and changelog entries."
+    ],
+    "public_interface": [
+      {
+        "description": "Importable as `click.Option` (defined in `click.core`). `inherit_value` is a new keyword argument, default `False`, added after the existing named parameters (their order is unchanged); callers pass it by keyword. When `True`, the option competes with the same-named value of its nearest ancestor context as described in the requirements.",
+        "name": "click.Option (new keyword argument `inherit_value`)",
+        "signature": "click.Option(param_decls=None, show_default=None, prompt=False, confirmation_prompt=False, prompt_required=True, hide_input=False, is_flag=None, flag_value=UNSET, multiple=False, count=False, allow_from_autoenv=True, type=None, help=None, hidden=False, show_choices=True, show_envvar=False, deprecated=False, inherit_value: bool = False, **attrs)"
+      },
+      {
+        "description": "Public instance attribute on every `click.Option`. Holds the value passed to the constructor; `False` when the keyword was not given.",
+        "name": "click.Option.inherit_value",
+        "signature": "inherit_value: bool"
+      },
+      {
+        "description": "The existing decorator, importable as `click.option`. It forwards `inherit_value` unchanged to the option class like every other keyword, so `@click.option(\"--verbose\", is_flag=True, inherit_value=True)` works.",
+        "name": "click.option (accepts `inherit_value`)",
+        "signature": "click.option(*param_decls: str, cls: type[Option] | None = None, inherit_value: bool = False, **attrs) -> decorator"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN the option class and the `click.option` decorator WHEN an option is declared with the new keyword `inherit_value=True` (`click.Option([\"--name\"], inherit_value=True)` or `@click.option(\"--name\", inherit_value=True)`) THEN construction succeeds and the option's public attribute `inherit_value` is `True`; WHEN the keyword is omitted THEN `inherit_value` is `False`. GIVEN a group `cli` with option `--name` and a subcommand `sub` whose `--name` option is declared with `inherit_value=True` WHEN `cli --name alice sub` runs THEN `sub`'s callback receives `name == \"alice\"` (exit code 0); WHEN `cli sub --name bob` runs THEN it receives `\"bob\"`; WHEN `cli --name alice sub --name bob` runs THEN it receives `\"bob\"`. The group's own value is never changed by the subcommand."
+      },
+      {
+        "id": "R2",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN an option declared with `inherit_value=True` on a command that runs under one or more parent contexts WHEN the command's parameters are processed THEN two candidates compete. The OWN candidate is the value and `ParameterSource` the option would resolve to without the keyword and before any prompt: its command line, else its environment variable, else its context's `default_map` entry, else its default (with no value at all, the own source counts as `DEFAULT`). The ANCESTOR candidate is `anc.params[name]` together with `anc.get_parameter_source(name)`, where `anc` is the nearest ancestor context (`ctx.parent`, then its parent, ...) whose `params` dict contains the option's `name` as a key; matching is by parameter name (the key in `ctx.params`), not by option strings, so a parent `-v/--verbose` matches a child `--verbose`, and the ancestor entry may come from an option or an argument. The ancestor candidate wins if and only if ALL of these hold: (a) the own source is not `COMMANDLINE`; (b) the ancestor value is not `None`; (c) the ancestor source is strictly more explicit than the own source in the existing order `PROMPT < COMMANDLINE < ENVIRONMENT < DEFAULT_MAP < DEFAULT`, or both sources are `DEFAULT` and the option was declared without a `default` argument. In every other case (including every other tie) the own candidate wins and the option behaves exactly as without the keyword. Values are never merged: with `count=True` options named `-v` on both levels, `cli -vv sub` gives `sub` the value `2` and `cli -vv sub -v` gives `1`."
+      },
+      {
+        "id": "R3",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN a group option `--mode` declared with `default=\"parent\"` and a subcommand option `--mode` declared with `inherit_value=True` WHEN `cli sub` runs (both candidates have source `DEFAULT`) THEN the subcommand receives `\"child\"` if its option was declared with `default=\"child\"`, and `\"parent\"` if it was declared without a `default` argument; in both cases `ctx.get_parameter_source(\"mode\")` in the subcommand is `ParameterSource.DEFAULT`. An automatically derived default does not count as a declared `default`: a subcommand boolean flag `--color/--no-color` declared with `inherit_value=True` and no `default` (automatic `False`) receives `True` on `cli sub` when the group declares `--color/--no-color` with `default=True`; and a subcommand `count=True` option declared without `default` (automatic `0`) receives `2` on `cli sub` when the group declares the same-named `count=True` option with `default=2`."
+      },
+      {
+        "id": "R4",
+        "kind": "interaction",
+        "surface": "get_parameter_source / set_parameter_source",
+        "text": "GIVEN an inheriting option WHEN the ancestor candidate wins THEN `ctx.get_parameter_source(name)` on the subcommand's context returns the ancestor's source, not `DEFAULT`: `ParameterSource.COMMANDLINE` for `cli --name x sub`, `ENVIRONMENT` when the parent read the value from an environment variable, `DEFAULT_MAP` when the parent took it from its default map, `PROMPT` when the parent prompted for it. This source is already reported when the option's own `callback` runs. WHEN the own candidate wins THEN the own source is reported as before. The ancestor's source is read at the moment the subcommand's parameters are processed (after the group's callback has run): GIVEN a group option `--region` with `default=\"top\"` whose group callback calls `ctx.set_parameter_source(\"region\", click.ParameterSource.COMMANDLINE)`, and a subcommand option `--region` declared with `envvar=\"REGION\", inherit_value=True`, WHEN `cli deploy` runs with env `REGION=child-env` THEN the subcommand receives `\"top\"` and reports `COMMANDLINE` (without that `set_parameter_source` call it receives `\"child-env\"` and reports `ENVIRONMENT`). If the ancestor's `params` holds the name but no source is recorded for it (`get_parameter_source` returns `None`, for example the group callback executed `ctx.params[\"extra\"] = \"x\"`), the ancestor candidate is ranked as `DEFAULT`: a subcommand `--extra` with `inherit_value=True` and no `default` receives `\"x\"` with source `DEFAULT`, and one declared with `default=\"own\"` receives `\"own\"`."
+      },
+      {
+        "id": "R5",
+        "kind": "interaction",
+        "surface": "environment variables and auto_envvar_prefix",
+        "text": "GIVEN a group created with `context_settings={\"auto_envvar_prefix\": \"APP\"}` and option `--region`, and a subcommand `deploy` with option `--region` declared with `default=\"d\", inherit_value=True` (so the group reads `APP_REGION` and the subcommand reads `APP_DEPLOY_REGION`) THEN: (1) env `APP_REGION=parent-env`, argv `deploy` -> the subcommand receives `\"parent-env\"` with source `ENVIRONMENT` (ancestor environment beats own default); (2) env `APP_REGION=parent-env` and `APP_DEPLOY_REGION=child-env`, argv `deploy` -> `\"child-env\"` with source `ENVIRONMENT` (tie, own wins); (3) env `APP_DEPLOY_REGION=child-env`, argv `--region cli-value deploy` -> `\"cli-value\"` with source `COMMANDLINE` (ancestor command line beats own environment variable); (4) env `APP_DEPLOY_REGION=child-env` and the group additionally has `default_map={\"region\": \"parent-map\"}`, argv `deploy` -> `\"child-env\"` with source `ENVIRONMENT` (own environment variable beats ancestor default map)."
+      },
+      {
+        "id": "R6",
+        "kind": "interaction",
+        "surface": "default_map nested by info_name",
+        "text": "GIVEN a group `cli` with option `--region` declared with `default=\"top\"`, a subcommand `deploy` with option `--region` declared with `default=\"d\", inherit_value=True`, and a `default_map` set on the group through `context_settings` (the subcommand's own map is the sub-mapping under the key `\"deploy\"`) THEN: (1) map `{\"deploy\": {\"region\": \"child-map\"}}`, argv `--region eu deploy` -> the subcommand receives `\"eu\"` with source `COMMANDLINE` (ancestor command line beats own default_map entry); (2) map `{\"region\": \"parent-map\"}`, argv `deploy` -> `\"parent-map\"` with source `DEFAULT_MAP` (ancestor default_map entry beats own default); (3) map `{\"region\": \"parent-map\", \"deploy\": {\"region\": \"child-map\"}}`, argv `deploy` -> `\"child-map\"` with source `DEFAULT_MAP` (tie, own wins); (4) map `{\"deploy\": {\"region\": \"child-map\"}}`, argv `deploy` -> `\"child-map\"` with source `DEFAULT_MAP` (own default_map entry beats ancestor default)."
+      },
+      {
+        "id": "R7",
+        "kind": "interaction",
+        "surface": "prompts",
+        "text": "GIVEN a subcommand option `--name` declared with `prompt=True, inherit_value=True` under a group that has an option `--name` WHEN the ancestor candidate wins with a source more explicit than `DEFAULT_MAP` (`PROMPT`, `COMMANDLINE` or `ENVIRONMENT`) THEN the subcommand option does not prompt and receives the inherited value: `cli --name alice greet` produces no `Name:` prompt and `greet` receives `\"alice\"`; if the group's option also has `prompt=True` and `cli greet` is run with input `bob`, the text `Name: bob` appears exactly once in the output, `greet` receives `\"bob\"` and reports source `PROMPT`. WHEN the winning candidate has source `DEFAULT_MAP` or `DEFAULT` (for example the group's value came only from `default=\"world\"`), or nothing is inherited, THEN the subcommand option prompts exactly as it would without `inherit_value`: same prompt text and same offered default (the option's own default_map/default, never the inherited value, so the prompt is `Name: ` and not `Name [world]: `), the typed value is used and the source is `PROMPT`. A value given on the subcommand's own command line always wins, even over a value the parent obtained by prompting: with a prompting group option answered `bob`, `cli greet --name alice` gives `greet` the value `\"alice\"` with source `COMMANDLINE`."
+      },
+      {
+        "id": "R8",
+        "kind": "interaction",
+        "surface": "type conversion and parameter callbacks",
+        "text": "GIVEN the ancestor candidate wins THEN the inherited value (the value stored in the ancestor's `params`, i.e. after the ancestor's own type conversion and callback) is processed by the inheriting option like any other value: it is converted by the option's own `type` and then passed to the option's own `callback(ctx, param, value)`, whose return value is what the command receives. Example: group option `--level` (plain string), subcommand option `--level` declared with `type=int, inherit_value=True, callback=lambda ctx, param, value: value * 2`; `cli --level 3 sub` gives `sub` the integer `6`. WHEN conversion of the inherited value fails THEN the normal usage error for the subcommand's option is raised: `cli --level abc sub` exits with code 2 and prints `Usage: cli sub [OPTIONS]`, then `Try 'cli sub --help' for help.`, an empty line, and `Error: Invalid value for '--level': 'abc' is not a valid integer.`"
+      },
+      {
+        "id": "R9",
+        "kind": "error",
+        "surface": "required check and error messages",
+        "text": "GIVEN a group option `--token` (no default) and a subcommand option `--token` declared with `required=True, inherit_value=True` WHEN `cli --token abc sub` runs THEN the required check is satisfied by the inherited value, `sub` receives `\"abc\"` and the exit code is 0 (any inherited value satisfies `required`, including one whose source is `DEFAULT_MAP` or `DEFAULT`). WHEN `cli sub` runs (the group's stored value is `None`, so nothing is inherited) THEN the command fails with exit code 2 and the output is exactly `Usage: cli sub [OPTIONS]\\nTry 'cli sub --help' for help.\\n\\nError: Missing option '--token'.\\n`."
+      },
+      {
+        "id": "R10",
+        "kind": "interaction",
+        "surface": "deprecated-parameter warning",
+        "text": "GIVEN a subcommand option `--legacy` declared with `deprecated=True, inherit_value=True` WHEN its value is inherited (the ancestor candidate wins, whatever its source) THEN no deprecation warning is written for the subcommand's option: with a non-deprecated group option `--legacy`, the output of `cli --legacy x sub` does not contain `DeprecationWarning`; if the group option is itself `deprecated=True`, the line `DeprecationWarning: The option 'legacy' is deprecated.` appears exactly once in the output of `cli --legacy x sub` (written for the group's option, before the subcommand's output). WHEN the own candidate wins from the subcommand's own command line or environment variable (for example `cli sub --legacy x` with a non-deprecated group option) THEN `DeprecationWarning: The option 'legacy' is deprecated.` is written exactly once, as it is today."
+      },
+      {
+        "id": "R11",
+        "kind": "interaction",
+        "surface": "context inheritance across nested groups and command chaining",
+        "text": "GIVEN nested groups `cli` -> `mid` -> command `leaf`, where `leaf` has `--region` declared with `inherit_value=True` and no default THEN: (1) if only `cli` declares `--region`, `cli --region eu mid leaf` gives `leaf` the value `\"eu\"` with source `COMMANDLINE` (ancestor contexts whose `params` do not hold the name are skipped); (2) if `mid` also declares `--region` with `inherit_value=True`, the same command line gives both `mid`'s callback and `leaf`'s callback `\"eu\"`; (3) if `mid` declares `--region` with `default=\"mid\"` and without `inherit_value`, `cli --region eu mid leaf` gives `leaf` the value `\"mid\"` with source `DEFAULT`, because `mid` is the nearest context holding the name and more distant ancestors are not consulted; (4) if `mid` declares `--region` without a default and without `inherit_value` (its stored value is `None`), `cli --region eu mid leaf` gives `leaf` the value `None`: the lookup stops at the nearest holder even when its value is `None`. GIVEN a group `cli` created with `chain=True` and option `--level` (`type=int`), with subcommands `a` and `b` that each declare `--level` with `type=int, inherit_value=True` THEN `cli --level 2 a b --level 5` gives `a` the value `2` and `b` the value `5`, and `cli a --level 5 b` gives `a` the value `5` and `b` the value `None` (every chained subcommand inherits from the group independently; sibling subcommands are not ancestors)."
+      },
+      {
+        "id": "R12",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN a group option `--token` declared with `expose_value=False` (it is therefore not stored in the group context's `params`) and a subcommand option `--token` declared with `inherit_value=True` WHEN `cli --token abc sub` runs THEN nothing is inherited and `sub` receives `None`. GIVEN an option declared with `inherit_value=True` on a command that has no parent context, or whose ancestors' `params` never hold its name WHEN the command runs THEN the option's value, source, prompt, required check and deprecation warning are exactly what they are without the keyword. GIVEN a subcommand option declared without `inherit_value` WHEN `cli --name alice sub` runs THEN `sub` receives `None` as today (no option inherits unless it opts in). GIVEN any option declared with `inherit_value=True` THEN its `to_info_dict()` result has exactly the same keys and values as the same option declared without the keyword (no `inherit_value` key is added), and its help record is identical too."
+      }
+    ],
+    "slug": "option_inherit_value",
+    "task_kind": "additive",
+    "title": "Add `inherit_value=True` to options so a subcommand option falls back to the same-named value of an ancestor context"
+  },
+  "role": "spec_writer",
+  "task_id": "g2c2"
+}

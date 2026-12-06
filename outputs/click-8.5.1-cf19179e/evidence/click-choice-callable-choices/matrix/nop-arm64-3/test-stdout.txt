@@ -1,0 +1,18 @@
+regression pytest exit: 1
+feature pytest exit: 1
+==> /logs/verifier/regression.log <==
+    assert False
+E   assert False
+---------------- generated xml file: /tmp/tfrun/regression.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_sbb365f1a1bc0.py::test_bbb365f1a1bc0 - assert False
+1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.89s
+
+==> /logs/verifier/feature.log <==
+FAILED tests/test_choice_callable_choices.py::test_examples_error_and_help - ...
+FAILED tests/test_choice_callable_choices.py::test_context_info_dict_resolves_choices
+FAILED tests/test_choice_callable_choices.py::test_group_info_dict_uses_sub_context
+FAILED tests/test_choice_callable_choices.py::test_type_info_dict_and_choices_attribute_follow_active_context
+FAILED tests/test_sbb365f1a1bc0.py::test_bbb365f1a1bc0 - assert False
+50 failed, 1 passed in 0.69s
+{"feature_exit": 1, "feature_passed": 0, "feature_timed_out": false, "feature_total": 49, "privilege_drop": true, "regression_exit": 1, "regression_not_passed_count": 0, "regression_timed_out": false, "regression_total": 2434, "reward": 0.0, "tamper_suspected": false}

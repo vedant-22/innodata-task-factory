@@ -1,0 +1,25 @@
+{
+  "files": [
+    "environment/Dockerfile",
+    "environment/constraints.txt",
+    "instruction.md",
+    "solution/solution.patch",
+    "solution/solve.sh",
+    "task.toml",
+    "tests/fail_to_pass.json",
+    "tests/pass_to_pass.json",
+    "tests/requirements_map.json",
+    "tests/runner/files_of.py",
+    "tests/runner/grade.py",
+    "tests/runner/tf_reporter.py",
+    "tests/test.sh",
+    "tests/test_option_inherit_value.py"
+  ],
+  "hashes": {
+    "patch": "eb0932daf3ab448876bd3f4853247d781f3046dc1dfe2b5a48be1d44aaef4d36",
+    "runner": "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a",
+    "spec": "4a82e2616fbb05b81a5d146e85102fc989ee068e5fdb29da187a0dd5362ea2b1",
+    "tests": "e500b38bedb84160d98311f41c9358df126cb9e9161125a403012ef29c799c31"
+  },
+  "package_sha256": "8f2b6439ea2c1a5116e18929d8b1b60f748830e7a024250996801b56eff73843"
+}

@@ -1,0 +1,10 @@
+.................................F                                       [100%]
+=================================== FAILURES ===================================
+______________________________ test_b91f4a94d9c1d ______________________________
+tests/test_s91f4a94d9c1d.py:6: in test_b91f4a94d9c1d
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_s91f4a94d9c1d.py::test_b91f4a94d9c1d - assert False
+1 failed, 33 passed in 0.06s

@@ -1,0 +1,208 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..53c216c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -340,6 +340,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _inherited_params: set[str]
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -515,6 +516,9 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        # Names of the parameters whose value was taken from an ancestor context
++        # through :attr:`Option.inherit_value`.
++        self._inherited_params = set()
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -2783,7 +2787,11 @@ class Parameter(ABC):
+         existing_default_explicit = ctx._param_default_explicit.get(self.name, False)
+ 
+         with augment_usage_errors(ctx, param=self):
++            ctx._inherited_params.discard(self.name)
+             value, source = self.consume_value(ctx, opts)
++            # A value inherited from an ancestor context was not given to this
++            # parameter by the user, so it does not trigger a deprecation warning.
++            inherited = self.name in ctx._inherited_params
+ 
+             # Record the source before processing so eager callbacks and type
+             # conversion can inspect it. Restored after arbitration if this
+@@ -2793,6 +2801,7 @@ class Parameter(ABC):
+             # Display a deprecation warning if necessary.
+             if (
+                 self.deprecated
++                and not inherited
+                 and value is not UNSET
+                 and source < ParameterSource.DEFAULT_MAP
+             ):
+@@ -2932,8 +2941,19 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param inherit_value: If ``True``, the option also considers the value of the
++        same-named parameter in the nearest ancestor context whose
++        :attr:`Context.params` holds that name. The ancestor's value is used when it
++        is not ``None`` and comes from a more explicit
++        :class:`ParameterSource` than the option's own value (or when both come
++        from defaults and this option has no explicit ``default``). A value given on
++        the option's own command line always wins. An inherited value is processed
++        like any other value: type conversion, callback and required check.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``inherit_value`` parameter.
++
+     .. versionchanged:: 8.4.0
+         Non-basic ``flag_value`` types (not ``str``, ``int``, ``float``, or
+         ``bool``) are passed through unchanged instead of being stringified.
+@@ -2979,6 +2999,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    inherit_value: bool
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3020,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        inherit_value: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3053,6 +3075,7 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.inherit_value = inherit_value
+ 
+         # Phase 5: validate. Raises on illegal kwarg combinations.
+         self._validate(prompt, deprecated)
+@@ -3667,19 +3690,73 @@ class Option(Parameter):
+             ]
+             source = ParameterSource.COMMANDLINE
+ 
+-        # The value wasn't set, or used the param's default, prompt for one to the user
+-        # if prompting is enabled.
+-        elif (
+-            (value is UNSET or source >= ParameterSource.DEFAULT_MAP)
+-            and self.prompt is not None
+-            and (self.required or self.prompt_required)
+-            and not ctx.resilient_parsing
+-        ):
+-            value = self.prompt_for_value(ctx)
+-            source = ParameterSource.PROMPT
++        else:
++            # Let a more explicit value of an ancestor context replace this option's
++            # own value, before deciding whether to prompt.
++            if self.inherit_value:
++                inherited = self._inherit_ancestor_value(ctx, source)
++
++                if inherited is not None:
++                    value, source = inherited
++                    ctx._inherited_params.add(self.name)
++
++            # The value wasn't set, or used the param's default, prompt for one to the
++            # user if prompting is enabled.
++            if (
++                (value is UNSET or source >= ParameterSource.DEFAULT_MAP)
++                and self.prompt is not None
++                and (self.required or self.prompt_required)
++                and not ctx.resilient_parsing
++            ):
++                value = self.prompt_for_value(ctx)
++                source = ParameterSource.PROMPT
++                ctx._inherited_params.discard(self.name)
+ 
+         return value, source
+ 
++    def _inherit_ancestor_value(
++        self, ctx: Context, own_source: ParameterSource
++    ) -> tuple[t.Any, ParameterSource] | None:
++        """Return the value and source of the same-named parameter of the nearest
++        ancestor context if it beats this option's own source, else ``None``.
++
++        The nearest ancestor whose :attr:`Context.params` holds :attr:`name` is the
++        only one consulted. Its value wins if it is not ``None`` and its source is
++        strictly more explicit than ``own_source``, or if both sources are
++        :attr:`ParameterSource.DEFAULT` and this option has no explicit ``default``.
++        A missing ancestor source is ranked as :attr:`ParameterSource.DEFAULT`.
++
++        :meta private:
++        """
++        if not self.name or own_source == ParameterSource.COMMANDLINE:
++            return None
++
++        ancestor = ctx.parent
++
++        while ancestor is not None and self.name not in ancestor.params:
++            ancestor = ancestor.parent
++
++        if ancestor is None:
++            return None
++
++        value = ancestor.params[self.name]
++
++        if value is None or value is UNSET:
++            return None
++
++        source = ancestor.get_parameter_source(self.name)
++
++        if source is None:
++            source = ParameterSource.DEFAULT
++
++        if source < own_source or (
++            source == own_source == ParameterSource.DEFAULT
++            and not self._default_explicit
++        ):
++            return value, source
++
++        return None
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..401e2e4 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -350,7 +350,10 @@ def argument(
+ 
+ 
+ def option(
+-    *param_decls: str, cls: type[Option] | None = None, **attrs: t.Any
++    *param_decls: str,
++    cls: type[Option] | None = None,
++    inherit_value: bool = False,
++    **attrs: t.Any,
+ ) -> t.Callable[[FC], FC]:
+     """Attaches an option to the command.  All positional arguments are
+     passed as parameter declarations to :class:`Option`; all keyword
+@@ -365,11 +368,21 @@ def option(
+                 :class:`Option`.
+     :param param_decls: Passed as positional arguments to the constructor of
+         ``cls``.
++    :param inherit_value: Passed to the constructor of ``cls`` like the other
++        keyword arguments. See :class:`Option`.
+     :param attrs: Passed as keyword arguments to the constructor of ``cls``.
++
++    .. versionchanged:: 8.6.0
++        Added the ``inherit_value`` parameter.
+     """
+     if cls is None:
+         cls = Option
+ 
++    # Only forward the keyword when it is used, so custom option classes that do
++    # not know about it keep working.
++    if inherit_value:
++        attrs["inherit_value"] = inherit_value
++
+     def decorator(f: FC) -> FC:
+         _param_memo(f, cls(param_decls, **attrs))
+         return f

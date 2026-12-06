@@ -1,0 +1,11 @@
+........................................................................ [ 88%]
+........F                                                                [100%]
+=================================== FAILURES ===================================
+______________________________ test_b88b4f8e1c165 ______________________________
+tests/test_s88b4f8e1c165.py:6: in test_b88b4f8e1c165
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_s88b4f8e1c165.py::test_b88b4f8e1c165 - assert False
+1 failed, 80 passed in 1.28s

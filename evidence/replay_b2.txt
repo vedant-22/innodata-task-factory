@@ -1,0 +1,83 @@
+uv run factory --repo adapters/click.yaml replay --set outputs/click-8.5.1-cf19179e/ --only click-choice-callable-choices,click-command-error-handler,click-option-inherit-value,click-param-processing-order-setting,click-strict-default-map
+16:24:01 run click-cf19179e-s43-b2 mode=replay factory=cc79eb0e86-54121d7c51
+16:24:12 S0 ingest  run 1/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  11.28s
+16:24:22 S0 ingest  run 2/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  9.65s
+16:24:26 S0 ingest  run 3/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  3.96s
+16:24:26 S0 ingest  G0 pass  {'passed': 2434, 'xfailed': 1, 'skipped': 24}  identical=True
+16:24:26 S1 map: 74 issues, 16 usable as grounding
+16:24:26 S2 ideate parsing and conversion: 4 candidates
+16:24:26 S2 ideate rendering and introspection: 4 candidates
+16:24:26 S2 ideate value sources and command lifecycle: 4 candidates
+16:24:26 S2 ideate errors and completion: 4 candidates
+16:24:26 S2 ideate I/O and the test runner: 4 candidates
+16:24:30 S3 screen: 12 of 20 passed
+16:24:30 S4 select: ['g1c3', 'g4c2', 'g2c2'] spares ['g2c4', 'g1c4', 'g5c2'] checks {'distinct_mechanisms': 3, 'distinct_phases': 3, 'interface_kinds': 3, 'issue_grounded': 2, 'surface_union': ['CliRunner', 'callbacks', 'chaining', 'completion', 'context inheritance', 'default_map', 'envvar', 'error messages', 'help output', 'info dict', 'parameter source', 'prompt'], 'surfaces': {'g1c3': ['chaining', 'completion', 'context inheritance', 'error messages', 'help output', 'info dict', 'prompt'], 'g4c2': ['CliRunner', 'callbacks', 'chaining', 'context inheritance', 'error messages'], 'g2c2': ['callbacks', 'chaining', 'context inheritance', 'default_map', 'envvar', 'parameter source', 'prompt']}, 'violations': []}
+16:24:30 [g1c3] start: Context-dependent Choice: callable choices resolved per context through Choice.get_choices(ctx)
+16:24:30 [g1c3] S5 spec attempt 1: 12 requirements, G4 pass
+16:24:30 [g1c3] S7 tests attempt 1: 49 cases, G6 pass
+16:24:30 [g1c3] S6 implement attempt 1: 114 changed lines, G5 pass
+16:24:32 [g4c2] start: `Command.error_handler` decorator: dispatch callback exceptions to registered handlers along the context chain
+16:24:32 [g4c2] S5 spec attempt 1: 12 requirements, G4 fail ["hints at files or internal functions: 'def handle('"]
+16:24:32 [g4c2] S5 spec attempt 2: 12 requirements, G4 pass
+16:24:32 [g4c2] S7 tests attempt 1: 79 cases, G6 pass
+16:24:33 [g4c2] S6 implement attempt 1: 148 changed lines, G5 pass
+16:24:34 [g2c2] start: `inherit_value=True`: an option falls back to the same-named value of an ancestor context
+16:24:34 [g2c2] S5 spec attempt 1: 12 requirements, G4 pass
+16:24:34 [g2c2] S7 tests attempt 1: 31 cases, G6 fail ['asserts help output without pinning terminal_width']
+16:24:34 [g2c2] S7 tests attempt 2: 31 cases, G6 pass
+16:24:35 [g2c2] S6 implement attempt 1: 112 changed lines, G5 pass
+16:24:37 [g1c3]     S8 base run 1: 0/49 feature passed, 6.2s
+16:24:43 [g4c2]     S8 base run 1: 0/79 feature passed, 10.68s
+16:24:51 [g2c2]     S8 base run 1: 0/31 feature passed, 15.89s
+16:24:57 [g1c3]     S8 base run 2: 0/49 feature passed, 20.39s
+16:25:03 [g4c2]     S8 base run 2: 0/79 feature passed, 19.78s
+16:25:14 [g2c2]     S8 base run 2: 0/31 feature passed, 22.93s
+16:25:19 [g1c3]     S8 base run 3: 0/49 feature passed, 21.86s
+16:25:24 [g4c2]     S8 base run 3: 0/79 feature passed, 21.43s
+16:25:33 [g2c2]     S8 base run 3: 0/31 feature passed, 19.38s
+16:25:37 [g1c3]     S8 reference run 1: 49/49 feature passed, 18.15s
+16:25:47 [g4c2]     S8 reference run 1: 79/79 feature passed, 22.51s
+16:25:57 [g2c2]     S8 reference run 1: 31/31 feature passed, 23.78s
+16:26:01 [g1c3]     S8 reference run 2: 49/49 feature passed, 23.78s
+16:26:12 [g4c2]     S8 reference run 2: 79/79 feature passed, 24.55s
+16:26:18 [g2c2]     S8 reference run 2: 31/31 feature passed, 21.59s
+16:26:23 [g1c3]     S8 reference run 3: 49/49 feature passed, 21.7s
+16:26:33 [g4c2]     S8 reference run 3: 79/79 feature passed, 21.69s
+16:26:38 [g2c2]     S8 reference run 3: 31/31 feature passed, 19.42s
+16:26:42 [g1c3] S8 round 1: f2p=49 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:26:42 [g1c3] packaged click-choice-callable-choices (8300a5dba06a)
+16:26:42 [g2c4] start: `strict_default_map` context setting: reject unknown keys in `default_map` with suggestions
+16:26:42 [g2c4] S5 spec attempt 1: 10 requirements, G4 pass
+16:26:42 [g2c4] S7 tests attempt 1: 32 cases, G6 pass
+16:26:42 [g4c2] S8 round 1: f2p=79 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:26:43 [g4c2] packaged click-command-error-handler (ca0ae6d9783a)
+16:26:43 [g1c4] start: param_processing_order context setting to process parameters in declaration order
+16:26:43 [g1c4] S5 spec attempt 1: 10 requirements, G4 pass
+16:26:43 [g1c4] S7 tests attempt 1: 19 cases, G6 pass
+16:26:43 [g2c2] S8 round 1: f2p=31 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:26:43 [g2c4] S6 implement attempt 1: 105 changed lines, G5 pass
+16:26:43 [g2c2] packaged click-option-inherit-value (8f2b6439ea2c)
+16:26:44 [g1c4] S6 implement attempt 1: 66 changed lines, G5 pass
+16:26:49 [g2c4]     S8 base run 1: 0/32 feature passed, 5.77s
+16:26:54 [g1c4]     S8 base run 1: 0/19 feature passed, 10.02s
+16:26:58 [g2c4]     S8 base run 2: 0/32 feature passed, 9.33s
+16:27:03 [g1c4]     S8 base run 2: 0/19 feature passed, 9.39s
+16:27:08 [g2c4]     S8 base run 3: 0/32 feature passed, 9.26s
+16:27:12 [g1c4]     S8 base run 3: 0/19 feature passed, 9.37s
+16:27:18 [g2c4]     S8 reference run 1: 32/32 feature passed, 10.88s
+16:27:25 [g1c4]     S8 reference run 1: 19/19 feature passed, 12.11s
+16:27:30 [g2c4]     S8 reference run 2: 32/32 feature passed, 11.13s
+16:27:35 [g1c4]     S8 reference run 2: 19/19 feature passed, 10.02s
+16:27:40 [g2c4]     S8 reference run 3: 32/32 feature passed, 10.0s
+16:27:45 [g1c4]     S8 reference run 3: 19/19 feature passed, 10.43s
+16:27:47 [g2c4] S8 round 1: f2p=32 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:27:48 [g2c4] packaged click-strict-default-map (c1df1bcbd86b)
+16:27:48 [g1c4] S8 round 1: f2p=19 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:27:48 [g1c4] packaged click-param-processing-order-setting (89091e9fa453)
+16:27:48 done: 0 valid of 5; model calls this process 0, drift 0
+  click-choice-callable-choices: identical
+  click-param-processing-order-setting: identical
+  click-option-inherit-value: identical
+  click-strict-default-map: identical
+  click-command-error-handler: identical
+replay: 5 of 5 packages identical, request drift 0

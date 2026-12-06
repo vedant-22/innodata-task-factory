@@ -1,0 +1,10 @@
+................................F                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_bc995e2a87661 ______________________________
+tests/test_sc995e2a87661.py:6: in test_bc995e2a87661
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_sc995e2a87661.py::test_bc995e2a87661 - assert False
+1 failed, 32 passed in 1.03s

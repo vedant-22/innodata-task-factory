@@ -1,0 +1,10 @@
+..................................................F                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_bf80bd4840bf4 ______________________________
+tests/test_sf80bd4840bf4.py:6: in test_bf80bd4840bf4
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_sf80bd4840bf4.py::test_bf80bd4840bf4 - assert False
+1 failed, 50 passed in 0.07s

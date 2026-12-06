@@ -1,0 +1,226 @@
+{
+  "g15": {
+    "nop": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "oracle": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "g8": {
+    "lint": {
+      "clean": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    "passed": true,
+    "runs": [
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-1/2026-12-06__15-44-52/click-strict-default-map__nwN3BSQ/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 79.1
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-2/2026-12-06__15-46-12/click-strict-default-map__KQwxLhv/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 81.2
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-3/2026-12-06__15-47-44/click-strict-default-map__BPArXMC/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 89.4
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 32,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-1/2026-12-06__15-49-04/click-strict-default-map__8c38cSh/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 84.0
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 32,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-2/2026-12-06__15-50-37/click-strict-default-map__xcaydZ6/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 90.0
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 32,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-arm64-3/2026-12-06__15-51-57/click-strict-default-map__MFK86CU/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 78.6
+      },
+      {
+        "agent": "nop",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-amd64-1/2026-12-06__15-53-56/click-strict-default-map__sjeYF5z/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 155.5
+      },
+      {
+        "agent": "oracle",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 32,
+          "feature_total": 32,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/oracle-amd64-1/2026-12-06__15-56-23/click-strict-default-map__GopHkr2/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 145.1
+      }
+    ]
+  },
+  "parity": {
+    "fast": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "harbor": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "ok": true
+  },
+  "runner_sha_ok": true,
+  "valid": true
+}

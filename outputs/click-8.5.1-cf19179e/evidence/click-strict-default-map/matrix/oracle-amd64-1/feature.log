@@ -1,0 +1,10 @@
+.................................F                                       [100%]
+=================================== FAILURES ===================================
+______________________________ test_b55875027fc8b ______________________________
+tests/test_s55875027fc8b.py:6: in test_b55875027fc8b
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_s55875027fc8b.py::test_b55875027fc8b - assert False
+1 failed, 33 passed in 0.70s

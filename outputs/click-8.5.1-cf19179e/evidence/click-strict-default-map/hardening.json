@@ -1,0 +1,382 @@
+{
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 37,
+    "passed": true,
+    "unstated_exit_codes": [],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 0,
+    "passed": false,
+    "private_names_leaked": [],
+    "shared_12grams_tests_vs_examples": 261,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 6
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [
+      "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]"
+    ],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.2670788,
+      "duration_ms": 45289,
+      "input_tokens": 129431,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 13,
+      "output_tokens": 4810,
+      "outside_paths": [],
+      "seconds": 46.3,
+      "tool_calls": 12
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": false,
+    "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..31b0f05 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -280,6 +280,10 @@ class Context:\n         value is not set, it defaults to the value from the parent\n         context. ``Command.show_default`` overrides this default for the\n         specific command.\n+    :param strict_default_map: If enabled, raise a usage error when\n+        :attr:`default_map` contains a key that is not a parameter of the\n+        command or, for a group, a subcommand whose value is a mapping.\n+        If not set, it defaults to the value from the parent context.\n \n     .. versionchanged:: 8.2\n         The ``protected_args`` attribute is deprecated and will be removed in\n@@ -336,6 +340,7 @@ class Context:\n     auto_envvar_prefix: str | None\n     color: bool | None\n     show_default: bool | None\n+    strict_default_map: bool\n     _close_callbacks: list[t.Callable[[], t.Any]]\n     _depth: int\n     _parameter_source: dict[str, ParameterSource]\n@@ -360,6 +365,7 @@ class Context:\n         token_normalize_func: t.Callable[[str], str] | None = None,\n         color: bool | None = None,\n         show_default: bool | None = None,\n+        strict_default_map: bool | None = None,\n     ) -> None:\n         #: the parent context or `None` if none exists.\n         self.parent = parent\n@@ -507,6 +513,17 @@ class Context:\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n+        if strict_default_map is None:\n+            strict_default_map = (\n+                parent.strict_default_map if parent is not None else False\n+            )\n+\n+        #: If enabled, every key of :attr:`default_map` must name a\n+        #: parameter of the command or, for a group, a subcommand whose\n+        #: value is a mapping or ``None``. Otherwise a usage error is\n+        #: raised after parameters are processed.\n+        self.strict_default_map: bool = bool(strict_default_map)\n+\n         self._close_callbacks = []\n         self._depth = 0\n         self._parameter_source = {}\n@@ -1393,10 +1410,77 @@ class Command:\n                 ).format(args=\" \".join(map(str, args)))\n             )\n \n+        if ctx.strict_default_map and not ctx.resilient_parsing:\n+            self._check_strict_default_map(ctx)\n+\n         ctx.args = args\n         ctx._opt_prefixes.update(parser._opt_prefixes)\n         return args\n \n+    def _check_strict_default_map(self, ctx: Context) -> None:\n+        \"\"\"Validate the keys of ``ctx.default_map`` against the command's\n+        parameters and, for groups, its subcommands. Raises a\n+        :exc:`UsageError` for the first offending key.\n+        \"\"\"\n+        default_map = ctx.default_map\n+\n+        if not default_map:\n+            return\n+\n+        params = self.get_params(ctx)\n+        param_names = {p.name for p in params if p.name is not None}\n+        is_group = isinstance(self, Group)\n+\n+        for key, value in list(default_map.items()):\n+            if value is UNSET:\n+                continue\n+\n+            if not isinstance(key, str):\n+                continue\n+\n+            if key in param_names:\n+                continue\n+\n+            if is_group:\n+                cmd = self.get_command(ctx, key)  # type: ignore[attr-defined]\n+\n+                if cmd is not None:\n+                    if value is None or isinstance(value, cabc.Mapping):\n+                        continue\n+\n+                    raise UsageError(\n+                        _(\n+                            \"Invalid default map entry {key!r} for {path!r}:\"\n+                            \" expected a mapping.\"\n+                        ).format(key=key, path=ctx.command_path),\n+                        ctx,\n+                    )\n+\n+            from difflib import get_close_matches\n+\n+            from .exceptions import _format_possibilities\n+\n+            possibilities = [p.name for p in params if p.name is not None]\n+\n+            if is_group:\n+                possibilities.extend(\n+                    self.list_commands(ctx)  # type: ignore[attr-defined]\n+                )\n+\n+            matches = get_close_matches(key, possibilities)\n+            message = _(\"No such default {key!r} for {path!r}.\").format(\n+                key=key, path=ctx.command_path\n+            )\n+            exc = UsageError(message, ctx)\n+\n+            if matches:\n+                full_message = f\"{message} {_format_possibilities(matches)}\"\n+                exc.format_message = (  # type: ignore[method-assign]\n+                    lambda: full_message\n+                )\n+\n+            raise exc\n+\n     def invoke(self, ctx: Context) -> t.Any:\n         \"\"\"Given a context, this invokes the attached callback (if it exists)\n         in the right way.\n",
+    "reward": 0.96875,
+    "similarity_to_reference": 0.296,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 32,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 32,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 32,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
+  "G9": {
+    "interaction_untested": [],
+    "passed": true,
+    "tests_per_requirement": {
+      "R1": 4,
+      "R10": 3,
+      "R2": 5,
+      "R3": 4,
+      "R4": 6,
+      "R5": 5,
+      "R6": 5,
+      "R7": 3,
+      "R8": 2,
+      "R9": 1
+    },
+    "unknown_ids": [],
+    "untagged_tests": [],
+    "untested_requirements": []
+  },
+  "T1": {
+    "graded": 5,
+    "killed": 5,
+    "killed_by_f2p": 5,
+    "mutants": [
+      {
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand",
+          "tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand",
+          "tests/test_strict_default_map.py::test_suggestion_formats[several_matches]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 1,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.8125,
+        "seconds": 45.39,
+        "status": "graded"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 2,
+        "status": "non_behavioural"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 3,
+        "status": "non_behavioural"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape",
+          "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key",
+          "tests/test_strict_default_map.py::test_chain_uninvoked_submap_contents_not_checked",
+          "tests/test_strict_default_map.py::test_context_constructor_and_inheritance",
+          "tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command",
+          "tests/test_strict_default_map.py::test_earlier_parse_errors_take_precedence",
+          "tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry",
+          "tests/test_strict_default_map.py::test_example4_version_with_broken_map",
+          "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand",
+          "tests/test_strict_default_map.py::test_help_with_broken_map[callback]",
+          "tests/test_strict_default_map.py::test_help_with_broken_map[settings]",
+          "tests/test_strict_default_map.py::test_key_matching_group_param_accepted_whatever_value",
+          "tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error",
+          "tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[two_unknown]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[unknown_first]",
+          "tests/test_strict_default_map.py::test_setting_off_ignores_unknown_keys",
+          "tests/test_strict_default_map.py::test_shell_completion_env_vars_skip_check",
+          "tests/test_strict_default_map.py::test_shell_completion_get_completions_skips_check",
+          "tests/test_strict_default_map.py::test_subcommand_can_opt_out",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand",
+          "tests/test_strict_default_map.py::test_suggestion_formats[no_match]",
+          "tests/test_strict_default_map.py::test_suggestion_formats[several_matches]",
+          "tests/test_strict_default_map.py::test_token_normalize_func_not_applied_to_keys",
+          "tests/test_strict_default_map.py::test_unset_values_are_skipped",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[empty]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[mapping_proxy_submap]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[none]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 4,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1321,
+        "reward": 0.0,
+        "seconds": 69.78,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape",
+          "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key",
+          "tests/test_strict_default_map.py::test_chain_uninvoked_submap_contents_not_checked",
+          "tests/test_strict_default_map.py::test_context_constructor_and_inheritance",
+          "tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command",
+          "tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry",
+          "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand",
+          "tests/test_strict_default_map.py::test_key_matching_group_param_accepted_whatever_value",
+          "tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error",
+          "tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[two_unknown]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[unknown_first]",
+          "tests/test_strict_default_map.py::test_setting_off_ignores_unknown_keys",
+          "tests/test_strict_default_map.py::test_shell_completion_env_vars_skip_check",
+          "tests/test_strict_default_map.py::test_shell_completion_get_completions_skips_check",
+          "tests/test_strict_default_map.py::test_subcommand_can_opt_out",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand",
+          "tests/test_strict_default_map.py::test_suggestion_formats[no_match]",
+          "tests/test_strict_default_map.py::test_suggestion_formats[several_matches]",
+          "tests/test_strict_default_map.py::test_token_normalize_func_not_applied_to_keys",
+          "tests/test_strict_default_map.py::test_unset_values_are_skipped",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[empty]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[mapping_proxy_submap]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[none]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 5,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 943,
+        "reward": 0.0,
+        "seconds": 67.21,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape",
+          "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key",
+          "tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command",
+          "tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry",
+          "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand",
+          "tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error",
+          "tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[two_unknown]",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[unknown_first]",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand",
+          "tests/test_strict_default_map.py::test_suggestion_formats[no_match]",
+          "tests/test_strict_default_map.py::test_suggestion_formats[several_matches]",
+          "tests/test_strict_default_map.py::test_token_normalize_func_not_applied_to_keys"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 6,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.5,
+        "seconds": 48.61,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape",
+          "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key",
+          "tests/test_strict_default_map.py::test_chain_uninvoked_submap_contents_not_checked",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry",
+          "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand",
+          "tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked",
+          "tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]",
+          "tests/test_strict_default_map.py::test_subcommand_can_opt_out",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[mapping_proxy_submap]",
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 7,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.625,
+        "seconds": 45.52,
+        "status": "graded"
+      }
+    ],
+    "non_behavioural": 2,
+    "passed": true
+  },
+  "T3": {
+    "invalid_variants": 0,
+    "killed_not_by_linked_test": 0,
+    "meta": {
+      "cost_usd": 0.5080336,
+      "duration_ms": 18605,
+      "input_tokens": 58912,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 2,
+      "output_tokens": 2090,
+      "seconds": 19.6
+    },
+    "passed": true,
+    "survivors": 0,
+    "valid_variants": 6,
+    "variants": [
+      {
+        "description": "The automatic help option is listed under its internal storage name `_click_default_help` instead of `help`, so a valid `help` key in default_map is reported as unknown.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R1",
+        "reward": 0.96875,
+        "seconds": 29.24,
+        "status": "graded",
+        "variant": 1
+      },
+      {
+        "description": "The subcommand check runs before the parameter-name check. A key that names both a group parameter and a subcommand, and holds a non-mapping value, is rejected when it should be accepted.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_key_matching_group_param_accepted_whatever_value"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R3",
+        "reward": 0.96875,
+        "seconds": 43.2,
+        "status": "graded",
+        "variant": 2
+      },
+      {
+        "description": "Keys whose value is the UNSET sentinel are not skipped, so an unknown key holding UNSET raises an error.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_unset_values_are_skipped"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R4",
+        "reward": 0.96875,
+        "seconds": 45.8,
+        "status": "graded",
+        "variant": 3
+      },
+      {
+        "description": "The default-map check runs before parameters are processed. It therefore misses maps assigned by eager callbacks and fires before --help or --version can exit.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command",
+          "tests/test_strict_default_map.py::test_earlier_parse_errors_take_precedence",
+          "tests/test_strict_default_map.py::test_example4_version_with_broken_map",
+          "tests/test_strict_default_map.py::test_help_with_broken_map[settings]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R5",
+        "reward": 0.875,
+        "seconds": 42.45,
+        "status": "graded",
+        "variant": 4
+      },
+      {
+        "description": "strict_default_map is not inherited from the parent context. It always defaults to False, so subcommands never check their own sub-map.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key",
+          "tests/test_strict_default_map.py::test_context_constructor_and_inheritance",
+          "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand",
+          "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R6",
+        "reward": 0.875,
+        "seconds": 8.97,
+        "status": "graded",
+        "variant": 5
+      },
+      {
+        "description": "The check also runs during resilient parsing, so shell completion raises an error when default_map contains bad keys.",
+        "feature_not_passed": [
+          "tests/test_strict_default_map.py::test_shell_completion_env_vars_skip_check",
+          "tests/test_strict_default_map.py::test_shell_completion_get_completions_skips_check"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R8",
+        "reward": 0.9375,
+        "seconds": 9.24,
+        "status": "graded",
+        "variant": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s43-b2/packages/click-command-error-handler -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-command-error-handler/harbor/oracle-amd64-1 --no-delete -y

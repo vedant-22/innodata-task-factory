@@ -1,0 +1,270 @@
+{
+  "attempt": 1,
+  "call": "group2",
+  "meta": {
+    "cost_usd": 3.3814547999999993,
+    "duration_ms": 332527,
+    "input_tokens": 886970,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 28,
+    "output_tokens": 32100,
+    "seconds": 333.4
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the ideator of a coding task factory. The factory turns one pinned release of pallets/click\n(8.5.1) into realistic feature-development tasks for evaluating coding agents. Each task asks an\nagent to add a capability that does not exist yet, from a written requirement. Your ideas decide\nwhether the final set of tasks is genuinely varied, so think like a maintainer planning the next release.\n\nThe repository is checked out read-only in your working directory. Use Read, Glob and Grep to study\nthe code of the phase group below before you propose anything.\n\n## Your phase group: value sources and command lifecycle\nProcessing phases in this group: value sourcing, dispatch and lifecycle.\nFiles and functions in these phases:\n- src/click/decorators.py: def pass_context(f); def pass_obj(f); def make_pass_decorator(object_type, ensure); def pass_meta_key(key, doc_description); def command(name); def command(name, cls); def command(name, cls); def command(name, cls); def command(name, cls); def group(name); def group(name, cls); def group(name, cls); def group(name, cls); def group(name, cls); def argument(cls); def option(cls); def confirmation_option(); def password_option(); def version_option(version, package_name, prog_name, message); def custom_version_option(callback); def help_option()\n- src/click/core.py: def batch(iterable, batch_size); def augment_usage_errors(ctx, param); def iter_params_for_processing(invocation_order, declaration_order); class ParameterSource: ; class Context: protected_args, to_info_dict, scope, meta, make_formatter, with_resource, call_on_close, close, command_path, find_root, find_object, ensure_object, lookup_default, lookup_default, lookup_default, fail, abort, exit, get_usage, get_help, invoke, invoke, invoke, forward, set_parameter_source, get_parameter_source; class Command: to_info_dict, get_usage, get_params, format_usage, collect_usage_pieces, get_help_option_names, get_help_option, make_parser, get_help, get_short_help_str, format_help, format_help_text, format_options, format_arguments, format_epilog, make_context, parse_args, invoke, shell_complete, main, main, main; class Group: to_info_dict, add_command, command, command, command, group, group, group, result_callback, get_command, list_commands, collect_usage_pieces, format_options, format_commands, parse_args, invoke, resolve_command, shell_complete; class CommandCollection: add_source, get_command, list_commands; class Parameter: to_info_dict, human_readable_name, make_metavar, get_default, get_default, get_default, add_to_parser, consume_value, type_cast_value, value_is_missing, process_value, resolve_envvar_value, value_from_envvar, handle_parse_result, get_help_record, get_usage_pieces, get_error_hint, shell_complete; class Option: is_bool_flag, flag_activation_value, to_info_dict, get_default, get_error_hint, add_to_parser, get_help_spec, get_help_record, get_help_extra, prompt_for_value, resolve_envvar_value, value_from_envvar, consume_value, process_value; class Argument: human_readable_name, make_metavar, get_usage_pieces, get_help_record, get_error_hint, add_to_parser\n- src/click/globals.py: def get_current_context(silent); def get_current_context(silent); def get_current_context(silent); def push_context(ctx); def pop_context(); def resolve_color_default(color)\n- src/click/core.py: *.consume_value\n- src/click/core.py: *.resolve_envvar_value\n- src/click/core.py: *.value_from_envvar\n- src/click/core.py: *.get_default\n- src/click/core.py: Context.lookup_default\n- src/click/core.py: Option.prompt_for_value\n\n## Real demand from the issue tracker for this group\nOpen issues where users ask for something in this area, with the maintainers' stance. Ground ideas in\nthem when you can (cite the number in `grounding`). Never pick an issue whose stance is declined or\nsceptical.\n- #2033 [sceptical] [Feature] Basic `async` support: Allow async def functions to be used directly as command callbacks, with Click running the coroutine itself.\n- #2360 [neutral] [Feature] embedding Click inside asyncio-based apps: Support embedding Click in an already running asyncio event loop so that coroutines can be invoked from command functions.\n- #2493 [neutral, has an open PR] Make `click.Context` generic for `obj`: Make click.Context generic over the type of its obj attribute so that ctx.obj can be type checked.\n- #2783 [neutral, has an open PR] Allow attaching dynamic parameters to contexts: Allow parameters to be attached dynamically to a context, so that plugins with configuration can take user input without modifying global state.\n\n## What to return\nPropose 4 feature ideas for this phase group. Each must:\n1. Add a capability that does not exist at this commit, and not on the project's development\n   branches as far as you can tell. Not a bug fix. Not a refactor. Not documentation.\n2. Be additive (new class, new keyword argument, new context setting, new method) or an opt-in change\n   (existing argument gets new behaviour only when the user turns on a new switch). Every existing test\n   must keep passing.\n3. Be grounded: either an open issue from the list above (kind `issue`), or a precedent (kind\n   `precedent`): a mechanism the library already has in one place that the feature extends to another.\n   Describe the precedent precisely.\n4. Interact with at least 2 existing mechanisms of the library (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). These\n   interactions make the task realistic and hard. Name them in `interaction_surfaces`.\n5. Be testable offline and deterministically. Stay away from: pager, progress bars, edit and launch, getchar and tty detection, colour detection, real-shell completion scripts, Windows-only behaviour, async or threads, file permission checks, help-text equality without a pinned width, environment or working-directory leaks.\n6. Fit in 40 to 250 changed lines of library code.\n7. Use a distinct mechanism. Mechanisms: tokenizer rule, value-source precedence, conversion or validation rule, lazy or context-dependent configuration, cross-parameter constraint, dispatch or lifecycle protocol, rendering or template rule, new extension hook, error or exit contract, introspection or serialization, I/O side-effect semantics, test-runner capability, completion logic. Within your answer, use a different\n   mechanism for each idea where you can.\n8. List in `new_names` every new public name the feature would add (keyword arguments, classes,\n   methods, settings), exactly as a user would type them.\n\nNever propose two ideas that differ only in the data they handle (a \"Duration type\" and a \"ByteSize\ntype\" are the same idea with different text). Variation means different behaviour, rules or\ninteractions.\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "candidates": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "grounding": {
+                "additionalProperties": false,
+                "properties": {
+                  "issue": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "kind": {
+                    "enum": [
+                      "issue",
+                      "precedent"
+                    ],
+                    "type": "string"
+                  },
+                  "precedent": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "kind",
+                  "issue",
+                  "precedent"
+                ],
+                "type": "object"
+              },
+              "interaction_surfaces": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "interface_kind": {
+                "enum": [
+                  "new class",
+                  "new kwarg",
+                  "new context setting",
+                  "new method",
+                  "new semantics of an existing argument behind an opt-in",
+                  "changed default behind an opt-in"
+                ],
+                "type": "string"
+              },
+              "mechanism": {
+                "enum": [
+                  "tokenizer rule",
+                  "value-source precedence",
+                  "conversion or validation rule",
+                  "lazy or context-dependent configuration",
+                  "cross-parameter constraint",
+                  "dispatch or lifecycle protocol",
+                  "rendering or template rule",
+                  "new extension hook",
+                  "error or exit contract",
+                  "introspection or serialization",
+                  "I/O side-effect semantics",
+                  "test-runner capability",
+                  "completion logic"
+                ],
+                "type": "string"
+              },
+              "new_names": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "predicted_phase": {
+                "enum": [
+                  "tokenize",
+                  "conversion and validation",
+                  "value sourcing",
+                  "dispatch and lifecycle",
+                  "rendering",
+                  "introspection and serialization",
+                  "error and exit",
+                  "completion logic",
+                  "I/O side effects",
+                  "test-runner utilities"
+                ],
+                "type": "string"
+              },
+              "size": {
+                "enum": [
+                  "S",
+                  "M",
+                  "L"
+                ],
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "why_not_bugfix": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "summary",
+              "mechanism",
+              "interface_kind",
+              "predicted_phase",
+              "interaction_surfaces",
+              "grounding",
+              "new_names",
+              "why_not_bugfix",
+              "size"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "candidates"
+      ],
+      "type": "object"
+    },
+    "system": "You propose realistic, varied feature ideas. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "aa500b0d2c258d472887cb3b73b6a29ab031ea17dc39a18bfd52ff3b16b6bfd5",
+  "response": {
+    "candidates": [
+      {
+        "grounding": {
+          "issue": 2783,
+          "kind": "issue",
+          "precedent": ""
+        },
+        "interaction_surfaces": [
+          "help output (usage line and Options section built from get_params(ctx))",
+          "shell completion of option names (ctx_args forwarded by Command.main to _resolve_context)",
+          "Context.to_info_dict / Command.to_info_dict",
+          "get_parameter_source, envvar and default_map lookup for the extra params",
+          "parameter callbacks and expose_value (values kept out of the command callback kwargs)",
+          "Group chain mode and sub-context creation (Group.invoke, _make_sub_context)",
+          "help option name shadowing in get_help_option_names and the duplicate-name warnings in get_params",
+          "CliRunner.invoke(**extra)"
+        ],
+        "interface_kind": "new context setting",
+        "mechanism": "lazy or context-dependent configuration",
+        "new_names": [
+          "extra_params",
+          "Context.extra_params",
+          "Context.extra_values",
+          "Context.add_subcommand_params"
+        ],
+        "predicted_phase": "dispatch and lifecycle",
+        "size": "L",
+        "summary": "Let parameters be attached to a single `Context` instead of the shared `Command` object, so plugins can contribute options for one invocation only.\n\n- `Context(extra_params=[...])` is a new constructor argument, so it also works through `context_settings`, `Command.main(**extra)`, `make_context(**extra)` and `CliRunner.invoke(**extra)`. It is stored as `ctx.extra_params` and is not inherited by child contexts.\n- `Command.get_params(ctx)` returns the command's own params, then `ctx.extra_params`, then the help option. The parser, usage line, help page, option-name completion and `to_info_dict` all go through `get_params(ctx)`, so they pick the extras up. `get_help_option_names` must also drop names claimed by an extra param.\n- Values of extra params are kept out of `ctx.params` and exposed in a new `ctx.extra_values` dict. The command callback, group result callbacks and `Context.forward` therefore never receive keyword arguments they did not declare. The extra param's own `callback`, type conversion, envvar, default_map lookup and `get_parameter_source` work as usual.\n- `ctx.add_subcommand_params(params, name=None)` lets a group callback, or an eager option callback on the group, register params for the subcommand context created next from this context. `name=None` means every subcommand, including each one in a chain. A child context collects them in `Context.__init__` from its parent, matched by `info_name`.\n- Nothing is written to `Command.params`, so two invocations of the same command object with different extras do not see each other's options.",
+        "title": "Per-context parameters via `extra_params`, without touching `Command.params`",
+        "why_not_bugfix": "At this commit a command's parameter set comes only from `Command.params` plus the cached help option. `Context` has no parameter storage of its own, and `get_params(ctx)` ignores the context apart from help option names. Attaching parameters per invocation is a new capability with new public attributes and a new method; no existing behaviour is wrong."
+      },
+      {
+        "grounding": {
+          "issue": null,
+          "kind": "precedent",
+          "precedent": "`Context.__init__` already inherits state from the parent context: `obj`, the `default_map` sub-mapping keyed by `info_name`, `auto_envvar_prefix`, `color`, `show_default`, `terminal_width`, `help_option_names` and `token_normalize_func`. Separately, `Parameter.handle_parse_result` arbitrates between several options sharing one name inside a single context by comparing `ParameterSource` values (the more explicit source wins). The feature applies that same source-ranked arbitration across the parent chain, so parameter values can be inherited the way context settings already are."
+        },
+        "interaction_surfaces": [
+          "environment variables and auto_envvar_prefix",
+          "default_map nested by info_name",
+          "get_parameter_source / set_parameter_source",
+          "prompts (Option.consume_value prompt condition)",
+          "required check and parameter callbacks in process_value",
+          "deprecated-parameter warning in handle_parse_result",
+          "context inheritance across nested groups and chain mode"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "value-source precedence",
+        "new_names": [
+          "inherit_value"
+        ],
+        "predicted_phase": "value sourcing",
+        "size": "M",
+        "summary": "Add an `inherit_value` keyword to `Option`. A subcommand option declared with it competes with the same-named parameter of its ancestor contexts, so `cli --verbose sub` and `cli sub --verbose` can both reach the subcommand.\n\n- In `consume_value`, candidates are the option's own sources (command line, env var, default_map, default) and the value of the nearest ancestor context whose `params` holds the same name, together with that ancestor's recorded `ParameterSource`.\n- The most explicit source wins, using the existing `ParameterSource` ordering. On a tie the option's own context wins. So an ancestor's command-line value beats the child's default_map entry, a child's env var beats an ancestor's default_map entry, and an ancestor's plain default is used only when the child has no explicit default of its own.\n- `ctx.get_parameter_source(name)` on the child reports the source the winning value really had (for example `COMMANDLINE` when inherited from the parent's command line).\n- The inherited value goes through the child's own type and `callback`, the same way a default does. It satisfies `required=True` and suppresses `prompt` when its source is more explicit than `DEFAULT_MAP`.\n- A `deprecated` option does not warn a second time for a value it only inherited.\n- The lookup walks several levels (nested groups) and applies to every subcommand in chain mode. Ancestor params with `expose_value=False` are not in `ctx.params` and cannot be inherited.\n- `Context.invoke(cmd)` and `forward` are unchanged. Options without the keyword behave exactly as before.",
+        "title": "`inherit_value=True`: an option falls back to the same-named value of an ancestor context",
+        "why_not_bugfix": "`consume_value` only ever looks at the current context's command line, env vars, default_map and default; parent values are reachable only by hand through `ctx.parent.params`. Cross-context value sourcing is new, opt-in behaviour behind a new keyword, and no current output changes without it."
+      },
+      {
+        "grounding": {
+          "issue": null,
+          "kind": "precedent",
+          "precedent": "`iter_params_for_processing` already reorders parameter processing by a declared property: its sort key `(not item.is_eager, invocation index)` moves eager parameters ahead of all others so that `--help` and `--version` run first. The feature adds a third tier to the same sort for options about to prompt, switched on by a context setting that is inherited from the parent exactly like `Context.show_default`."
+        },
+        "interaction_surfaces": [
+          "prompts (Option.prompt_for_value, prompt_required=False flag-needs-value path)",
+          "is_eager and the callback evaluation order from iter_params_for_processing",
+          "MissingParameter / BadParameter error messages for other parameters",
+          "environment variables and default_map deciding whether a prompt is needed",
+          "callable defaults and parameter callbacks reading ctx.params",
+          "get_parameter_source (PROMPT)",
+          "context inheritance of the setting to subcommands",
+          "CliRunner input"
+        ],
+        "interface_kind": "changed default behind an opt-in",
+        "mechanism": "dispatch or lifecycle protocol",
+        "new_names": [
+          "defer_prompts",
+          "Context.defer_prompts"
+        ],
+        "predicted_phase": "dispatch and lifecycle",
+        "size": "M",
+        "summary": "Add a `defer_prompts` context setting, inherited by child contexts the way `show_default` is. When on, options that would have to ask the user are processed last.\n\n- Today `iter_params_for_processing` orders parameters by eagerness, then invocation order, then declaration order. A prompting option declared before a required argument asks for input (a password, say) and only afterwards does the command fail with `Missing argument`.\n- With `defer_prompts=True`, `Command.parse_args` uses three tiers: eager params, then params that resolve without interaction, then non-eager options that will prompt. Relative order inside each tier is unchanged.\n- 'Will prompt' is decided without calling defaults: `prompt` is set, the context is not in `resilient_parsing`, and either the parser produced the flag-needs-value marker (`prompt_required=False` used as a bare flag) or neither the command line nor an env var supplied a value while `required` or `prompt_required` holds. A default_map entry does not prevent the prompt, matching the current rule.\n- Missing-argument errors, bad env var or default_map values, and failing callbacks of non-prompting params are reported before any prompt is shown.\n- A deferred option's `callback` and callable `default` run with `ctx.params` already holding every non-prompting parameter, so a prompt default can be computed from an option declared later.\n- Eager options keep their eager position even if they prompt. `confirmation_option` and `password_option` are deferred like any other prompt. `get_parameter_source` still reports `PROMPT`.\n- With the setting off the processing order is identical to today.",
+        "title": "`defer_prompts` context setting: prompt only after every non-interactive parameter has been processed",
+        "why_not_bugfix": "The current order (eager first, then invocation order, then declaration order) is the documented callback evaluation order and existing tests depend on it. Deferring prompts changes when callbacks run, so it has to be an opt-in setting, not a correction."
+      },
+      {
+        "grounding": {
+          "issue": null,
+          "kind": "precedent",
+          "precedent": "Names typed on the command line are validated: an unknown option raises `NoSuchOption` and an unknown subcommand raises `NoSuchCommand`, both with `difflib.get_close_matches` suggestions rendered by `_format_possibilities`. `default_map` is the other user-supplied name-to-value source, usually a config file, yet `Context.lookup_default` and `Parameter.consume_value` only read the keys they ask for, so a misspelled key is dropped without a word. The feature extends the existing unknown-name check and suggestion format from the command line to `default_map`."
+        },
+        "interaction_surfaces": [
+          "default_map lookup and nesting by info_name (Context.__init__, lookup_default, _default_map_has)",
+          "Group.get_command / list_commands for subcommand keys, including chain mode",
+          "eager callbacks that load a config file into ctx.default_map",
+          "UsageError rendering with usage line and close-match suggestions",
+          "resilient_parsing and shell completion",
+          "context inheritance of the setting"
+        ],
+        "interface_kind": "new context setting",
+        "mechanism": "conversion or validation rule",
+        "new_names": [
+          "strict_default_map",
+          "Context.strict_default_map"
+        ],
+        "predicted_phase": "value sourcing",
+        "size": "M",
+        "summary": "Add a `strict_default_map` context setting, inherited by child contexts. When on, a `default_map` entry that matches nothing is an error instead of being silently ignored.\n\n- After a command has processed its parameters, every key of `ctx.default_map` must be the name of one of `get_params(ctx)` or, for a `Group`, a name that `get_command(ctx, key)` resolves. Entries holding the internal `UNSET` sentinel count as absent.\n- An unknown key raises a `UsageError` attached to the context. The message names the key and the command path and adds close-match suggestions built the same way `NoSuchOption` builds them, for example: `No such default 'verbos' for 'cli sync'. Did you mean 'verbose'?`\n- A key that names a subcommand must hold a mapping. A scalar there is reported as an error too, instead of failing later inside `Context.__init__` or being ignored.\n- The check runs at the end of `parse_args`, so a map assigned to `ctx.default_map` by an eager `--config` callback is validated. Eager exits such as `--help` and `--version` still work with a broken config.\n- Each context on the invoked path validates its own level; in chain mode every invoked subcommand's sub-map is checked.\n- Nothing is checked under `resilient_parsing`, so shell completion never fails on a bad config.\n- With the setting off, unknown keys are ignored as today.",
+        "title": "`strict_default_map` context setting: reject unknown keys in `default_map` with suggestions",
+        "why_not_bugfix": "Ignoring unrecognised `default_map` keys is long-standing behaviour that applications rely on, for example when one config file is shared by several tools. Validation is a new, opt-in rule with a new error path; it does not correct any existing result."
+      }
+    ]
+  },
+  "role": "ideator",
+  "task_id": null
+}

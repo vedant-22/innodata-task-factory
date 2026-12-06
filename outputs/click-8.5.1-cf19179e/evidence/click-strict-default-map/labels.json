@@ -1,0 +1,29 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "default_map lookup and nesting by info_name (Context.__init__, lookup_default, _default_map_has)",
+      "Group.get_command / list_commands for subcommand keys, including chain mode",
+      "eager callbacks that load a config file into ctx.default_map",
+      "UsageError rendering with usage line and close-match suggestions",
+      "resilient_parsing and shell completion",
+      "context inheritance of the setting"
+    ],
+    "interface_kind": "new context setting",
+    "mechanism": "conversion or validation rule",
+    "predicted_phase": "value sourcing"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "context_setting": [
+      "Context.__init__(strict_default_map)"
+    ]
+  },
+  "interface_kind": "new context setting",
+  "mechanism": "conversion or validation rule",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "dispatch and lifecycle": 105
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

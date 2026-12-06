@@ -1,4 +1,73 @@
 {
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 33,
+    "passed": true,
+    "unstated_exit_codes": [],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 0,
+    "passed": true,
+    "private_names_leaked": [],
+    "shared_12grams_tests_vs_examples": 237,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 0
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.5996216000000001,
+      "duration_ms": 77312,
+      "input_tokens": 383050,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 17,
+      "output_tokens": 8612,
+      "outside_paths": [],
+      "seconds": 79.3,
+      "tool_calls": 16
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..fe9214f 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -2206,6 +2206,45 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:\n     return iter(value)\n \n \n+_CONTAINER_TYPES: tuple[type[t.Any], ...] = (tuple, list, set, frozenset)\n+\n+\n+def _infer_set_item_type(\n+    default: set[t.Any] | frozenset[t.Any],\n+) -> types.ParamType[t.Any]:\n+    \"\"\"Infer the item type of a ``set`` or ``frozenset`` default. All items\n+    must share exactly the same class, which must be ``str``, ``int``,\n+    ``float`` or ``bool``. Otherwise fall back to :data:`~click.types.STRING`.\n+    \"\"\"\n+    classes = {type(x) for x in default}\n+\n+    if len(classes) == 1:\n+        (cls,) = classes\n+\n+        if cls is str:\n+            return types.STRING\n+        if cls is int:\n+            return types.INT\n+        if cls is float:\n+            return types.FLOAT\n+        if cls is bool:\n+            return types.BOOL\n+\n+    return types.STRING\n+\n+\n+def _format_set_default(value: set[t.Any] | frozenset[t.Any]) -> str:\n+    \"\"\"Render a set default for the help page as a sorted comma-separated\n+    list.\n+    \"\"\"\n+    try:\n+        items = sorted(value)\n+    except TypeError:\n+        items = sorted(value, key=str)\n+\n+    return \", \".join(str(x) for x in items)\n+\n+\n class Parameter(ABC):\n     r\"\"\"A parameter to a command comes in two versions: they are either\n     :class:`Option`\\s or :class:`Argument`\\s.  Other subclasses are currently\n@@ -2324,6 +2363,13 @@ class Parameter(ABC):\n     )\n     deprecated: bool | str\n     help: str | None\n+    container: (\n+        type[tuple[t.Any, ...]]\n+        | type[list[t.Any]]\n+        | type[set[t.Any]]\n+        | type[frozenset[t.Any]]\n+        | None\n+    )\n \n     def __init__(\n         self,\n@@ -2352,11 +2398,29 @@ class Parameter(ABC):\n         | None = None,\n         deprecated: bool | str = False,\n         help: str | None = None,\n+        container: type[tuple[t.Any, ...]]\n+        | type[list[t.Any]]\n+        | type[set[t.Any]]\n+        | type[frozenset[t.Any]]\n+        | None = None,\n     ) -> None:\n+        if container is not None and not any(\n+            container is c for c in _CONTAINER_TYPES\n+        ):\n+            raise TypeError(\"'container' must be tuple, list, set, or frozenset.\")\n+\n         self.name, self.opts, self.secondary_opts = self._parse_decls(\n             param_decls or (), expose_value\n         )\n-        self.type: types.ParamType[t.Any] = types.convert_type(type, default)\n+\n+        if (\n+            type is None\n+            and container is not None\n+            and isinstance(default, (set, frozenset))\n+        ):\n+            self.type: types.ParamType[t.Any] = _infer_set_item_type(default)\n+        else:\n+            self.type = types.convert_type(type, default)\n \n         # Default nargs to what the type tells us if we have that\n         # information available.\n@@ -2366,6 +2430,12 @@ class Parameter(ABC):\n             else:\n                 nargs = 1\n \n+        if container is not None and not (multiple or nargs == -1):\n+            raise TypeError(\n+                \"'container' is only valid with 'multiple=True' or 'nargs=-1'.\"\n+            )\n+\n+        self.container = container\n         self.required = required\n         self.callback = callback\n         self.nargs = nargs\n@@ -2567,9 +2637,11 @@ class Parameter(ABC):\n         \"\"\"Convert and validate a value against the parameter's\n         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.\n         \"\"\"\n+        container = self.container\n+\n         if value is None:\n             if self.multiple or self.nargs == -1:\n-                return ()\n+                return container() if container is not None else ()\n             else:\n                 return value\n \n@@ -2615,8 +2687,14 @@ class Parameter(ABC):\n                 return tuple(self.type(x, self, ctx) for x in value)\n \n         if self.multiple:\n+            if container is not None:\n+                return container(convert(x) for x in check_iter(value))\n+\n             return tuple(convert(x) for x in check_iter(value))\n \n+        if container is not None and self.nargs == -1:\n+            return container(self.type(x, self, ctx) for x in check_iter(value))\n+\n         return convert(value)\n \n     def value_is_missing(self, value: t.Any) -> bool:\n@@ -2632,8 +2710,18 @@ class Parameter(ABC):\n         if value is UNSET:\n             return True\n \n-        if (self.nargs != 1 or self.multiple) and value == ():\n-            return True\n+        if self.nargs != 1 or self.multiple:\n+            if value == ():\n+                return True\n+\n+            container = self.container\n+\n+            if (\n+                container is not None\n+                and type(value) is container\n+                and len(value) == 0\n+            ):\n+                return True\n \n         return False\n \n@@ -2657,7 +2745,7 @@ class Parameter(ABC):\n         # which `value_is_missing` would not detect.\n         if value is UNSET:\n             if self.multiple or self.nargs == -1:\n-                value = ()\n+                value = self.container() if self.container is not None else ()\n         else:\n             value = self.type_cast_value(ctx, value)\n \n@@ -3466,6 +3554,10 @@ class Option(Parameter):\n         ):\n             if show_default_is_str:\n                 default_string = f\"({self.show_default})\"\n+            elif self.container is not None and isinstance(\n+                default_value, (set, frozenset)\n+            ):\n+                default_string = _format_set_default(default_value)\n             elif isinstance(default_value, (list, tuple)):\n                 default_string = \", \".join(str(d) for d in default_value)\n             elif isinstance(default_value, enum.Enum):\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.339,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 71,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 71,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 71,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
   "G9": {
     "interaction_untested": [],
     "passed": true,

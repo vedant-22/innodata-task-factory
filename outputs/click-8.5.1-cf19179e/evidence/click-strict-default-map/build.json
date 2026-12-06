@@ -1,0 +1,284 @@
+{
+  "active_minutes": 9.7,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 1
+  },
+  "base_failures": {
+    "tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_chain_uninvoked_submap_contents_not_checked": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_context_constructor_and_inheritance": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_earlier_parse_errors_take_precedence": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_example4_version_with_broken_map": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_help_with_broken_map[callback]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_help_with_broken_map[settings]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_key_matching_group_param_accepted_whatever_value": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_only_first_offending_key_reported[two_unknown]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_only_first_offending_key_reported[unknown_first]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_setting_off_ignores_unknown_keys": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert AttributeError(\"'Context' object has no attribute 'strict_default_map'\") is None\n +  where AttributeError(\"'Context' object has no attribute 'strict_default_map'\") = <Result AttributeError(\"'Context' object has no attribute 'strict_default_map'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_shell_completion_env_vars_skip_check": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_shell_completion_get_completions_skips_check": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_subcommand_can_opt_out": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_suggestion_formats[no_match]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_suggestion_formats[several_matches]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_token_normalize_func_not_applied_to_keys": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_unset_values_are_skipped": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[empty]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[mapping_proxy_submap]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[none]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    },
+    "tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'strict_default_map'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'strict",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g2c4",
+  "counts": {
+    "f2p": 32,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such default 'verbos' for 'cli'. Did you mean 'verbose'?\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: No such default 'verbos' for 'cli'. Did you mean 'verbose'?\n"
+      },
+      "title": "Unknown key in default_map is reported with a suggestion"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli sync [OPTIONS]\nTry 'cli sync --help' for help.\n\nError: No such default 'dryrun' for 'cli sync'. Did you mean 'dry_run'?\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli sync [OPTIONS]\nTry 'cli sync --help' for help.\n\nError: No such default 'dryrun' for 'cli sync'. Did you mean 'dry_run'?\n"
+      },
+      "title": "Map loaded by an eager callback is validated at the subcommand level"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Invalid default map entry 'sync' for 'cli': expected a mapping.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Invalid default map entry 'sync' for 'cli': expected a mapping.\n"
+      },
+      "title": "Scalar value under a subcommand key is rejected at the group level"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "cli, version 1.0\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "cli, version 1.0\n"
+      },
+      "title": "--version still works with a broken default_map"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "default_map lookup and nesting by info_name (Context.__init__, lookup_default, _default_map_has)",
+        "Group.get_command / list_commands for subcommand keys, including chain mode",
+        "eager callbacks that load a config file into ctx.default_map",
+        "UsageError rendering with usage line and close-match suggestions",
+        "resilient_parsing and shell completion",
+        "context inheritance of the setting"
+      ],
+      "interface_kind": "new context setting",
+      "mechanism": "conversion or validation rule",
+      "predicted_phase": "value sourcing"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "context_setting": [
+        "Context.__init__(strict_default_map)"
+      ]
+    },
+    "interface_kind": "new context setting",
+    "mechanism": "conversion or validation rule",
+    "phase": "dispatch and lifecycle",
+    "phase_profile": {
+      "dispatch and lifecycle": 105
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "additive"
+  },
+  "package_dir": "runs/click-cf19179e-s43-b2/packages/click-strict-default-map",
+  "quarantined": [],
+  "repair_calls": 0,
+  "routes": [],
+  "task_id": "click-strict-default-map"
+}

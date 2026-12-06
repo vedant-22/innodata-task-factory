@@ -1,0 +1,62 @@
+[
+  [
+    "I/O side effects",
+    "I/O side-effect semantics"
+  ],
+  [
+    "completion logic",
+    "completion logic"
+  ],
+  [
+    "dispatch and lifecycle",
+    "conversion or validation rule"
+  ],
+  [
+    "dispatch and lifecycle",
+    "dispatch or lifecycle protocol"
+  ],
+  [
+    "idea",
+    "Atomic file output that leaves the target untouched when the content did not change"
+  ],
+  [
+    "idea",
+    "Per-position completion for multi-value parameters: `Tuple.shell_complete` and `Context.partial_values`"
+  ],
+  [
+    "idea",
+    "Pluggable help page class through `custom_help` / `custom_help_settings` on commands and groups"
+  ],
+  [
+    "idea",
+    "Scripted prompt responses keyed on prompt text in CliRunner"
+  ],
+  [
+    "idea",
+    "`defer_prompts` context setting: prompt only after every non-interactive parameter has been processed"
+  ],
+  [
+    "idea",
+    "container= for multi-value parameters: collect into list, set or frozenset"
+  ],
+  [
+    "issue",
+    1378
+  ],
+  [
+    "issue",
+    3036
+  ],
+  [
+    "issue",
+    3097
+  ],
+  [
+    "rendering",
+    "new extension hook"
+  ],
+  [
+    "test-runner utilities",
+    "test-runner capability"
+  ]
+]

@@ -28,5 +28,30 @@
     "candidate": "g5c3",
     "run_id": "click-cf19179e-s42-b1",
     "task_id": "click-clirunner-prompt-responses"
+  },
+  {
+    "candidate": "g1c3",
+    "run_id": "click-cf19179e-s43-b2",
+    "task_id": "click-choice-callable-choices"
+  },
+  {
+    "candidate": "g1c4",
+    "run_id": "click-cf19179e-s43-b2",
+    "task_id": "click-param-processing-order-setting"
+  },
+  {
+    "candidate": "g2c2",
+    "run_id": "click-cf19179e-s43-b2",
+    "task_id": "click-option-inherit-value"
+  },
+  {
+    "candidate": "g2c4",
+    "run_id": "click-cf19179e-s43-b2",
+    "task_id": "click-strict-default-map"
+  },
+  {
+    "candidate": "g4c2",
+    "run_id": "click-cf19179e-s43-b2",
+    "task_id": "click-command-error-handler"
   }
 ]

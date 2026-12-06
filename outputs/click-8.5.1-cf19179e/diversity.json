@@ -1,0 +1,994 @@
+{
+  "banner_canary": {
+    "g3_reasons": [
+      "mechanism repeated",
+      "phase repeated",
+      "banner-byte_size and banner-duration share more than half of their surfaces"
+    ],
+    "g3_refuses": true,
+    "jaccard": 1.0
+  },
+  "derived_labels": {
+    "click-atomic-skip-unchanged": {
+      "id": "click-atomic-skip-unchanged",
+      "interaction_surfaces": [
+        "environment variables",
+        "lazy files",
+        "the '-' stdout convention",
+        "to_info_dict"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "I/O side-effect semantics",
+      "predicted_phase": "I/O side effects"
+    },
+    "click-choice-callable-choices": {
+      "id": "click-choice-callable-choices",
+      "interaction_surfaces": [
+        "context inheritance (parent context of a subcommand)",
+        "environment variables, default_map and option defaults",
+        "help output",
+        "parameter processing order and is_eager",
+        "prompts",
+        "shell completion",
+        "to_info_dict"
+      ],
+      "interface_kind": "new method",
+      "mechanism": "lazy or context-dependent configuration",
+      "predicted_phase": "conversion and validation"
+    },
+    "click-clirunner-prompt-responses": {
+      "id": "click-clirunner-prompt-responses",
+      "interaction_surfaces": [
+        "CliRunner `input` stream (positional fallback and abort on end of input)",
+        "environment variables (Option envvar)",
+        "options with hide_input and confirmation_prompt (password_option)",
+        "prompt retry loop after a type conversion error",
+        "prompts written to stderr (err=True) and the separate Result.stdout / Result.stderr streams"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "test-runner capability",
+      "predicted_phase": "test-runner utilities"
+    },
+    "click-command-error-handler": {
+      "id": "click-command-error-handler",
+      "interaction_surfaces": [
+        "Context.invoke / Context.forward",
+        "Group.result_callback",
+        "command chaining",
+        "context inheritance (parent context chain)",
+        "error messages (UsageError context augmentation)",
+        "resource cleanup (Context.call_on_close / Context.with_resource)"
+      ],
+      "interface_kind": "new method",
+      "mechanism": "dispatch or lifecycle protocol",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-defer-prompts-context-setting": {
+      "id": "click-defer-prompts-context-setting",
+      "interaction_surfaces": [
+        "callbacks and callable defaults reading ctx.params",
+        "context inheritance",
+        "default_map",
+        "environment variables"
+      ],
+      "interface_kind": "new context setting",
+      "mechanism": "dispatch or lifecycle protocol",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-multi-value-container": {
+      "id": "click-multi-value-container",
+      "interaction_surfaces": [
+        "default_map",
+        "environment variables",
+        "help output (show_default)",
+        "multi flags with flag_value",
+        "parameter callbacks",
+        "required check and MissingParameter error messages"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "conversion or validation rule",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-option-inherit-value": {
+      "id": "click-option-inherit-value",
+      "interaction_surfaces": [
+        "context inheritance across nested groups and command chaining",
+        "default_map nested by info_name",
+        "deprecated-parameter warning",
+        "environment variables and auto_envvar_prefix",
+        "get_parameter_source / set_parameter_source",
+        "prompts",
+        "type conversion and parameter callbacks"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "value-source precedence",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-param-processing-order-setting": {
+      "id": "click-param-processing-order-setting",
+      "interaction_surfaces": [
+        "automatic --help option and version_option eager callbacks",
+        "context inheritance to subcommands and context_settings override",
+        "ctx.get_parameter_source inside callbacks",
+        "multiple=True options",
+        "prompts via CliRunner input"
+      ],
+      "interface_kind": "new context setting",
+      "mechanism": "dispatch or lifecycle protocol",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-pluggable-help-page": {
+      "id": "click-pluggable-help-page",
+      "interaction_surfaces": [
+        "--help option output",
+        "Context.formatter_class / make_formatter / terminal_width",
+        "context inheritance (group to subcommand through the context chain)",
+        "existing Command subclass format_* overrides",
+        "no_args_is_help",
+        "usage line in usage error messages"
+      ],
+      "interface_kind": "new class",
+      "mechanism": "new extension hook",
+      "predicted_phase": "rendering"
+    },
+    "click-strict-default-map": {
+      "id": "click-strict-default-map",
+      "interaction_surfaces": [
+        "callbacks (eager options loading a config into ctx.default_map)",
+        "command chaining",
+        "context inheritance",
+        "shell completion / resilient_parsing"
+      ],
+      "interface_kind": "new context setting",
+      "mechanism": "conversion or validation rule",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "click-tuple-position-completion": {
+      "id": "click-tuple-position-completion",
+      "interaction_surfaces": [
+        "--opt=value splitting of the incomplete word in shell completion",
+        "Path / File completion markers and shell output formatting",
+        "command-line parsing: interspersed options and the -- marker",
+        "custom shell_complete= callbacks on parameters",
+        "groups and subcommand contexts",
+        "multiple=True options (repeated occurrences)"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "completion logic",
+      "predicted_phase": "completion logic"
+    }
+  },
+  "distinct": {
+    "interface_kinds": 4,
+    "mechanisms": 8,
+    "phases": 6,
+    "surfaces_union": 53
+  },
+  "footprint": {
+    "all_pairs_below_controls": false,
+    "banner_pair_jaccard": 1.0,
+    "core_size": 84,
+    "max_pair": 0.775,
+    "median_pair": 0.45,
+    "pairs": [
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-choice-callable-choices",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.194
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-clirunner-prompt-responses",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.227
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-command-error-handler",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.224
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-defer-prompts-context-setting",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.24
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-multi-value-container",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.222
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.233
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.227
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.185
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.125
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.301
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-clirunner-prompt-responses",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.219
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-command-error-handler",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.45
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-defer-prompts-context-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.542
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-multi-value-container",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.567
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.551
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.682
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.615
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.601
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.452
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-command-error-handler",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.2
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-defer-prompts-context-setting",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.318
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-multi-value-container",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.228
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.293
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.252
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.162
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.161
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.237
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-defer-prompts-context-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.728
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-multi-value-container",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.479
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.597
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.547
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.613
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.451
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.365
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-multi-value-container",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.523
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.775
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.702
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.582
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.449
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.409
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-option-inherit-value",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.489
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.688
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.657
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.497
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.327
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-param-processing-order-setting",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.693
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.545
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.47
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.384
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-pluggable-help-page",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.704
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.627
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.353
+      },
+      {
+        "a": "click-pluggable-help-page",
+        "b": "click-strict-default-map",
+        "below_banner": true,
+        "below_halves": false,
+        "jaccard": 0.612
+      },
+      {
+        "a": "click-pluggable-help-page",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.315
+      },
+      {
+        "a": "click-strict-default-map",
+        "b": "click-tuple-position-completion",
+        "below_banner": true,
+        "below_halves": true,
+        "jaccard": 0.38
+      }
+    ],
+    "phase_profiles": {
+      "click-atomic-skip-unchanged": {
+        "I/O side effects": 0.492,
+        "conversion and validation": 0.098,
+        "dispatch and lifecycle": 0.213,
+        "introspection and serialization": 0.082,
+        "test-runner utilities": 0.049,
+        "tokenize": 0.066
+      },
+      "click-choice-callable-choices": {
+        "I/O side effects": 0.141,
+        "completion logic": 0.106,
+        "conversion and validation": 0.049,
+        "dispatch and lifecycle": 0.225,
+        "error and exit": 0.085,
+        "introspection and serialization": 0.049,
+        "other": 0.014,
+        "rendering": 0.225,
+        "test-runner utilities": 0.035,
+        "tokenize": 0.063,
+        "value sourcing": 0.007
+      },
+      "click-clirunner-prompt-responses": {
+        "I/O side effects": 0.404,
+        "conversion and validation": 0.149,
+        "dispatch and lifecycle": 0.149,
+        "error and exit": 0.064,
+        "test-runner utilities": 0.213,
+        "value sourcing": 0.021
+      },
+      "click-command-error-handler": {
+        "I/O side effects": 0.165,
+        "conversion and validation": 0.039,
+        "dispatch and lifecycle": 0.369,
+        "error and exit": 0.165,
+        "other": 0.01,
+        "rendering": 0.126,
+        "test-runner utilities": 0.029,
+        "tokenize": 0.087,
+        "value sourcing": 0.01
+      },
+      "click-defer-prompts-context-setting": {
+        "I/O side effects": 0.202,
+        "conversion and validation": 0.043,
+        "dispatch and lifecycle": 0.298,
+        "error and exit": 0.128,
+        "other": 0.011,
+        "rendering": 0.128,
+        "test-runner utilities": 0.064,
+        "tokenize": 0.106,
+        "value sourcing": 0.021
+      },
+      "click-multi-value-container": {
+        "I/O side effects": 0.125,
+        "conversion and validation": 0.125,
+        "dispatch and lifecycle": 0.192,
+        "error and exit": 0.115,
+        "other": 0.019,
+        "rendering": 0.298,
+        "test-runner utilities": 0.029,
+        "tokenize": 0.087,
+        "value sourcing": 0.01
+      },
+      "click-option-inherit-value": {
+        "I/O side effects": 0.194,
+        "conversion and validation": 0.058,
+        "dispatch and lifecycle": 0.301,
+        "error and exit": 0.107,
+        "introspection and serialization": 0.039,
+        "other": 0.01,
+        "rendering": 0.136,
+        "test-runner utilities": 0.049,
+        "tokenize": 0.097,
+        "value sourcing": 0.01
+      },
+      "click-param-processing-order-setting": {
+        "I/O side effects": 0.161,
+        "conversion and validation": 0.036,
+        "dispatch and lifecycle": 0.295,
+        "error and exit": 0.098,
+        "other": 0.018,
+        "rendering": 0.25,
+        "test-runner utilities": 0.045,
+        "tokenize": 0.089,
+        "value sourcing": 0.009
+      },
+      "click-pluggable-help-page": {
+        "I/O side effects": 0.127,
+        "conversion and validation": 0.025,
+        "dispatch and lifecycle": 0.263,
+        "error and exit": 0.136,
+        "other": 0.017,
+        "rendering": 0.322,
+        "test-runner utilities": 0.025,
+        "tokenize": 0.076,
+        "value sourcing": 0.008
+      },
+      "click-strict-default-map": {
+        "I/O side effects": 0.134,
+        "completion logic": 0.134,
+        "conversion and validation": 0.025,
+        "dispatch and lifecycle": 0.252,
+        "error and exit": 0.101,
+        "other": 0.017,
+        "rendering": 0.269,
+        "test-runner utilities": 0.025,
+        "tokenize": 0.042
+      },
+      "click-tuple-position-completion": {
+        "I/O side effects": 0.131,
+        "completion logic": 0.202,
+        "conversion and validation": 0.131,
+        "dispatch and lifecycle": 0.263,
+        "error and exit": 0.061,
+        "introspection and serialization": 0.061,
+        "rendering": 0.01,
+        "test-runner utilities": 0.03,
+        "tokenize": 0.101,
+        "value sourcing": 0.01
+      }
+    },
+    "self_halves": {
+      "click-atomic-skip-unchanged": 0.787,
+      "click-choice-callable-choices": 0.782,
+      "click-clirunner-prompt-responses": 0.809,
+      "click-command-error-handler": 0.845,
+      "click-defer-prompts-context-setting": 1.0,
+      "click-multi-value-container": 0.962,
+      "click-option-inherit-value": 0.748,
+      "click-param-processing-order-setting": 0.491,
+      "click-pluggable-help-page": 0.924,
+      "click-strict-default-map": 0.79,
+      "click-tuple-position-completion": 0.727
+    },
+    "sizes": {
+      "click-atomic-skip-unchanged": 61,
+      "click-choice-callable-choices": 142,
+      "click-clirunner-prompt-responses": 47,
+      "click-command-error-handler": 103,
+      "click-defer-prompts-context-setting": 94,
+      "click-multi-value-container": 104,
+      "click-option-inherit-value": 103,
+      "click-param-processing-order-setting": 112,
+      "click-pluggable-help-page": 118,
+      "click-strict-default-map": 119,
+      "click-tuple-position-completion": 99
+    }
+  },
+  "instruction_cosine": {
+    "max": 0.129,
+    "pairs": [
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-choice-callable-choices",
+        "cosine": 0.003
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-clirunner-prompt-responses",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-command-error-handler",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-defer-prompts-context-setting",
+        "cosine": 0.004
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-multi-value-container",
+        "cosine": 0.004
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-option-inherit-value",
+        "cosine": 0.004
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.011
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.008
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-strict-default-map",
+        "cosine": 0.02
+      },
+      {
+        "a": "click-atomic-skip-unchanged",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.046
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-clirunner-prompt-responses",
+        "cosine": 0.03
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-command-error-handler",
+        "cosine": 0.011
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-defer-prompts-context-setting",
+        "cosine": 0.032
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-multi-value-container",
+        "cosine": 0.036
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-option-inherit-value",
+        "cosine": 0.036
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.016
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.013
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-strict-default-map",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-choice-callable-choices",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.049
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-command-error-handler",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-defer-prompts-context-setting",
+        "cosine": 0.129
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-multi-value-container",
+        "cosine": 0.025
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-option-inherit-value",
+        "cosine": 0.054
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.02
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.015
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-strict-default-map",
+        "cosine": 0.029
+      },
+      {
+        "a": "click-clirunner-prompt-responses",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.025
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-defer-prompts-context-setting",
+        "cosine": 0.021
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-multi-value-container",
+        "cosine": 0.011
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-option-inherit-value",
+        "cosine": 0.029
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.022
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.021
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-strict-default-map",
+        "cosine": 0.05
+      },
+      {
+        "a": "click-command-error-handler",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.009
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-multi-value-container",
+        "cosine": 0.012
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-option-inherit-value",
+        "cosine": 0.087
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.062
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.016
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-strict-default-map",
+        "cosine": 0.04
+      },
+      {
+        "a": "click-defer-prompts-context-setting",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.019
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-option-inherit-value",
+        "cosine": 0.019
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.012
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-strict-default-map",
+        "cosine": 0.01
+      },
+      {
+        "a": "click-multi-value-container",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.082
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-param-processing-order-setting",
+        "cosine": 0.036
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.025
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-strict-default-map",
+        "cosine": 0.101
+      },
+      {
+        "a": "click-option-inherit-value",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.026
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-pluggable-help-page",
+        "cosine": 0.012
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-strict-default-map",
+        "cosine": 0.031
+      },
+      {
+        "a": "click-param-processing-order-setting",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.014
+      },
+      {
+        "a": "click-pluggable-help-page",
+        "b": "click-strict-default-map",
+        "cosine": 0.024
+      },
+      {
+        "a": "click-pluggable-help-page",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.011
+      },
+      {
+        "a": "click-strict-default-map",
+        "b": "click-tuple-position-completion",
+        "cosine": 0.027
+      }
+    ],
+    "tripwire_ok": true
+  },
+  "label_violations": [
+    "mechanism repeated",
+    "phase repeated"
+  ],
+  "passed_p0": false
+}

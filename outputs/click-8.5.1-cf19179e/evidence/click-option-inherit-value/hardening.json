@@ -1,0 +1,477 @@
+{
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 44,
+    "passed": true,
+    "unstated_exit_codes": [],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 0,
+    "passed": false,
+    "private_names_leaked": [],
+    "shared_12grams_tests_vs_examples": 309,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 18
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.6827124,
+      "duration_ms": 99614,
+      "input_tokens": 410546,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 20,
+      "output_tokens": 11079,
+      "outside_paths": [],
+      "seconds": 100.4,
+      "tool_calls": 19
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..db73b37 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -340,6 +340,7 @@ class Context:\n     _depth: int\n     _parameter_source: dict[str, ParameterSource]\n     _param_default_explicit: dict[str, bool]\n+    _inherited_params: set[str]\n     _exit_stack: ExitStack\n \n     def __init__(\n@@ -515,6 +516,9 @@ class Context:\n         # tie-break feature-switch groups where multiple options share a parameter name\n         # and both fall back to their default value.\n         self._param_default_explicit = {}\n+        # Names of the parameters whose value was inherited from an ancestor\n+        # context by an option declared with ``inherit_value=True``.\n+        self._inherited_params = set()\n         self._exit_stack = ExitStack()\n \n     @property\n@@ -2795,6 +2799,7 @@ class Parameter(ABC):\n                 self.deprecated\n                 and value is not UNSET\n                 and source < ParameterSource.DEFAULT_MAP\n+                and self.name not in getattr(ctx, \"_inherited_params\", ())\n             ):\n                 message = _(\n                     \"DeprecationWarning: The {param_type} {name!r} is deprecated.\"\n@@ -2932,6 +2937,11 @@ class Option(Parameter):\n                                context.\n     :param help: the help string.\n     :param hidden: hide this option from help outputs.\n+    :param inherit_value: if this is ``True``, the option also considers the\n+        same-named value of its nearest ancestor context (the closest parent\n+        context whose ``params`` hold this option's name) and takes it when\n+        that value comes from a more explicit :class:`ParameterSource` than\n+        the option's own value.\n     :param attrs: Other command arguments described in :class:`Parameter`.\n \n     .. versionchanged:: 8.4.0\n@@ -2979,6 +2989,7 @@ class Option(Parameter):\n     show_default: bool | str | None\n     show_choices: bool\n     show_envvar: bool\n+    inherit_value: bool\n \n     def __init__(\n         self,\n@@ -2999,6 +3010,7 @@ class Option(Parameter):\n         show_choices: bool = True,\n         show_envvar: bool = False,\n         deprecated: bool | str = False,\n+        inherit_value: bool = False,\n         **attrs: t.Any,\n     ) -> None:\n         super().__init__(\n@@ -3010,6 +3022,8 @@ class Option(Parameter):\n             **attrs,\n         )\n \n+        self.inherit_value = inherit_value\n+\n         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``\n         # and ``self.prompt_required`` so this must run first.\n         if prompt is True:\n@@ -3638,6 +3652,16 @@ class Option(Parameter):\n         \"\"\"\n         value, source = super().consume_value(ctx, opts)\n \n+        # Compete with the same-named value of the nearest ancestor context if the\n+        # option opted in. The own candidate is the value resolved above, before any\n+        # prompt. A value from the option's own command line always wins.\n+        inherited = False\n+        if self.inherit_value and source is not ParameterSource.COMMANDLINE:\n+            candidate = self._lookup_inherited_value(ctx, source)\n+            if candidate is not None:\n+                value, source = candidate\n+                inherited = True\n+\n         # The parser emits a sentinel when a flag is allowed to be used without a value.\n         # Resolve it to a prompt or to the activation value depending on the option's\n         # configuration.\n@@ -3655,7 +3679,8 @@ class Option(Parameter):\n         # containing the FLAG_NEEDS_VALUE sentinel, replacing each occurrence with the\n         # activation value.\n         elif (\n-            self.multiple\n+            not inherited\n+            and self.multiple\n             and value is not UNSET\n             and isinstance(value, cabc.Iterable)\n             and source < ParameterSource.DEFAULT_MAP\n@@ -3677,9 +3702,56 @@ class Option(Parameter):\n         ):\n             value = self.prompt_for_value(ctx)\n             source = ParameterSource.PROMPT\n+            inherited = False\n+\n+        inherited_params = getattr(ctx, \"_inherited_params\", None)\n+        if inherited_params is not None and self.name:\n+            if inherited:\n+                inherited_params.add(self.name)\n+            else:\n+                inherited_params.discard(self.name)\n \n         return value, source\n \n+    def _lookup_inherited_value(\n+        self, ctx: Context, own_source: ParameterSource\n+    ) -> tuple[t.Any, ParameterSource] | None:\n+        \"\"\"Return the value and source of the same-named parameter of the nearest\n+        ancestor context if it beats this option's own candidate, else ``None``.\n+\n+        The nearest ancestor is the closest parent context whose :attr:`Context.params`\n+        holds this option's name. Its value wins if it is not ``None`` and its source\n+        is strictly more explicit than ``own_source``, or if both sources are\n+        :attr:`ParameterSource.DEFAULT` and this option has no declared ``default``.\n+\n+        :meta private:\n+        \"\"\"\n+        if not self.name:\n+            return None\n+\n+        ancestor = ctx.parent\n+        while ancestor is not None and self.name not in ancestor.params:\n+            ancestor = ancestor.parent\n+\n+        if ancestor is None:\n+            return None\n+\n+        value = ancestor.params[self.name]\n+        if value is None or value is UNSET:\n+            return None\n+\n+        ancestor_source = ancestor.get_parameter_source(self.name)\n+        if ancestor_source is None:\n+            ancestor_source = ParameterSource.DEFAULT\n+\n+        if ancestor_source < own_source or (\n+            ancestor_source == own_source == ParameterSource.DEFAULT\n+            and not self._default_explicit\n+        ):\n+            return value, ancestor_source\n+\n+        return None\n+\n     def process_value(self, ctx: Context, value: t.Any) -> t.Any:\n         # process_value has to be overridden on Options in order to capture\n         # `value == UNSET` cases before `type_cast_value()` gets called.\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.379,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 31,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 31,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 31,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
+  "G9": {
+    "interaction_untested": [],
+    "passed": true,
+    "tests_per_requirement": {
+      "R1": 5,
+      "R10": 3,
+      "R11": 2,
+      "R12": 4,
+      "R2": 8,
+      "R3": 2,
+      "R4": 6,
+      "R5": 2,
+      "R6": 1,
+      "R7": 4,
+      "R8": 2,
+      "R9": 1
+    },
+    "unknown_ids": [],
+    "untagged_tests": [],
+    "untested_requirements": []
+  },
+  "T1": {
+    "graded": 8,
+    "killed": 8,
+    "killed_by_f2p": 8,
+    "mutants": [
+      {
+        "file": "src/click/core.py",
+        "hunk": 1,
+        "status": "non_behavioural"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback",
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default",
+          "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor",
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value",
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback",
+          "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name",
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder",
+          "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins",
+          "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit",
+          "tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for",
+          "tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited",
+          "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map",
+          "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit",
+          "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 2,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1187,
+        "reward": 0.0,
+        "seconds": 89.14,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 3,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 4,
+        "reward": 0.0,
+        "seconds": 70.74,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 4,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.9354838709677419,
+        "seconds": 57.5,
+        "status": "graded"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 5,
+        "status": "non_behavioural"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 6,
+        "status": "non_behavioural"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback",
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default",
+          "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor",
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value",
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_info_dict_and_help_record_unchanged",
+          "tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator",
+          "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback",
+          "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name",
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder",
+          "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins",
+          "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit",
+          "tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for",
+          "tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited",
+          "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map",
+          "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit",
+          "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]",
+          "tests/test_option_inherit_value.py::test_without_ancestor_holder_behaves_like_without_keyword"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 7,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 2434,
+        "reward": 0.0,
+        "seconds": 30.08,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback",
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default",
+          "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor",
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value",
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_info_dict_and_help_record_unchanged",
+          "tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator",
+          "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback",
+          "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name",
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder",
+          "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins",
+          "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit",
+          "tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for",
+          "tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited",
+          "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map",
+          "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit",
+          "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 8,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1185,
+        "reward": 0.0,
+        "seconds": 35.2,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback",
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default",
+          "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor",
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback",
+          "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name",
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder",
+          "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins",
+          "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit",
+          "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit",
+          "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 9,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.2903225806451613,
+        "seconds": 18.93,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback",
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default",
+          "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor",
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value",
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator",
+          "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback",
+          "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name",
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder",
+          "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins",
+          "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit",
+          "tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for",
+          "tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited",
+          "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map",
+          "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit",
+          "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]",
+          "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]"
+        ],
+        "file": "src/click/decorators.py",
+        "hunk": 1,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 2434,
+        "reward": 0.0,
+        "seconds": 21.06,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source",
+          "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error",
+          "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map",
+          "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once",
+          "tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator",
+          "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value"
+        ],
+        "file": "src/click/decorators.py",
+        "hunk": 2,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.8064516129032258,
+        "seconds": 17.03,
+        "status": "graded"
+      }
+    ],
+    "non_behavioural": 3,
+    "passed": true
+  },
+  "T3": {
+    "invalid_variants": 0,
+    "killed_not_by_linked_test": 0,
+    "meta": {
+      "cost_usd": 0.6108216,
+      "duration_ms": 24099,
+      "input_tokens": 70263,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 2,
+      "output_tokens": 2689,
+      "seconds": 24.9
+    },
+    "passed": true,
+    "survivors": 0,
+    "valid_variants": 6,
+    "variants": [
+      {
+        "description": "Tie-break on both-DEFAULT checks `self.default is UNSET` instead of `_default_explicit`; count options get an auto default of 0, so they are wrongly treated as having an explicit default and don't inherit the group's count default.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R3",
+        "reward": 0.967741935483871,
+        "seconds": 20.35,
+        "status": "graded",
+        "variant": 1
+      },
+      {
+        "description": "Ancestor lookup skips ancestors whose stored value is None instead of stopping at the nearest context holding the name, so a mid group with a None value lets the root's value leak through.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R11",
+        "reward": 0.967741935483871,
+        "seconds": 21.77,
+        "status": "graded",
+        "variant": 2
+      },
+      {
+        "description": "When the ancestor holds the name but has no recorded parameter source, the ancestor candidate is discarded instead of being ranked as DEFAULT.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R4",
+        "reward": 0.967741935483871,
+        "seconds": 13.55,
+        "status": "graded",
+        "variant": 3
+      },
+      {
+        "description": "Deprecation warning ignores whether the value was inherited, so an inherited COMMANDLINE/ENVIRONMENT value triggers a warning for the subcommand's deprecated option.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand",
+          "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R10",
+        "reward": 0.9354838709677419,
+        "seconds": 9.39,
+        "status": "graded",
+        "variant": 4
+      },
+      {
+        "description": "Any inherited value suppresses the prompt, even when the inherited source is only DEFAULT_MAP or DEFAULT, so the subcommand silently takes the parent's default instead of prompting.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R7",
+        "reward": 0.967741935483871,
+        "seconds": 13.54,
+        "status": "graded",
+        "variant": 5
+      },
+      {
+        "description": "Ancestor wins on ties (<= instead of <), so when both group and subcommand read their own environment variables the parent's env value overrides the child's.",
+        "feature_not_passed": [
+          "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default",
+          "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence",
+          "tests/test_option_inherit_value.py::test_default_map_precedence",
+          "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R5",
+        "reward": 0.8709677419354839,
+        "seconds": 8.97,
+        "status": "graded",
+        "variant": 6
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+regression pytest exit: 1
+feature pytest exit: 1
+==> /logs/verifier/regression.log <==
+    assert False
+E   assert False
+---------------- generated xml file: /tmp/tfrun/regression.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_sf2900125bd21.py::test_bf2900125bd21 - assert False
+1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.78s
+
+==> /logs/verifier/feature.log <==
+FAILED tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order
+FAILED tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways
+FAILED tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option
+FAILED tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument
+FAILED tests/test_sf2900125bd21.py::test_bf2900125bd21 - assert False
+20 failed, 1 passed in 0.11s
+{"feature_exit": 1, "feature_passed": 0, "feature_timed_out": false, "feature_total": 19, "privilege_drop": true, "regression_exit": 1, "regression_not_passed_count": 0, "regression_timed_out": false, "regression_total": 2434, "reward": 0.0, "tamper_suspected": false}

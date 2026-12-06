@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-strict-default-map"
+version = "1.0.0"
+description = "Add a `strict_default_map` context setting that rejects unknown `default_map` keys and suggests close matches"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "dispatch and lifecycle", "conversion or validation rule"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "additive"
+mechanism = "conversion or validation rule"
+phase = "dispatch and lifecycle"
+interface_kind = "new context setting"
+difficulty = "L"
+run_id = "click-cf19179e-s43-b2"
+seed = 43
+f2p_count = 32
+p2p_count = 2434
+spec_sha256 = "c52e4ffdc312797723ccb5b3f234f8a69753e245a013d6b4236d382c859641be"
+patch_sha256 = "767be0b66301075dcfaf27269fdd6e326f61d8c2ad435e218209dda50bceb6ab"
+tests_sha256 = "e500e3f04a67ddcd0edcf7500da820f6952b2a7a15d5560bef28c8698ff14894"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

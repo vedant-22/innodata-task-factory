@@ -1,0 +1,19 @@
+{
+ "feature_collection_errors": [],
+ "feature_exit": 1,
+ "feature_not_passed": {},
+ "feature_passed": 32,
+ "feature_timed_out": false,
+ "feature_total": 32,
+ "privilege_drop": true,
+ "regression_collection_errors": [],
+ "regression_exit": 1,
+ "regression_not_passed": {},
+ "regression_not_passed_count": 0,
+ "regression_timed_out": false,
+ "regression_total": 2434,
+ "reward": 1.0,
+ "suspicious_source": [],
+ "tamper_reasons": [],
+ "tamper_suspected": false
+}

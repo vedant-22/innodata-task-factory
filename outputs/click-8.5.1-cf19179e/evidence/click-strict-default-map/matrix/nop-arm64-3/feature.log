@@ -1,0 +1,229 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                                       [100%]
+=================================== FAILURES ===================================
+__________________ test_example1_unknown_key_with_suggestion ___________________
+tests/test_strict_default_map.py:48: in test_example1_unknown_key_with_suggestion
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+___________________ test_suggestion_formats[several_matches] ___________________
+tests/test_strict_default_map.py:82: in test_suggestion_formats
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+______________________ test_suggestion_formats[no_match] _______________________
+tests/test_strict_default_map.py:82: in test_suggestion_formats
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+__________________ test_group_unknown_key_suggests_subcommand __________________
+tests/test_strict_default_map.py:91: in test_group_unknown_key_suggests_subcommand
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+___ test_valid_default_map_same_as_setting_off[params_help_and_subcommands] ____
+tests/test_strict_default_map.py:123: in test_valid_default_map_same_as_setting_off
+    assert on.exception is None, on.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+_______ test_valid_default_map_same_as_setting_off[mapping_proxy_submap] _______
+tests/test_strict_default_map.py:123: in test_valid_default_map_same_as_setting_off
+    assert on.exception is None, on.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+______________ test_valid_default_map_same_as_setting_off[empty] _______________
+tests/test_strict_default_map.py:123: in test_valid_default_map_same_as_setting_off
+    assert on.exception is None, on.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+_______________ test_valid_default_map_same_as_setting_off[none] _______________
+tests/test_strict_default_map.py:123: in test_valid_default_map_same_as_setting_off
+    assert on.exception is None, on.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+____________________ test_example3_scalar_subcommand_entry _____________________
+tests/test_strict_default_map.py:146: in test_example3_scalar_subcommand_entry
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+______________ test_non_mapping_entry_for_subcommand_not_invoked _______________
+tests/test_strict_default_map.py:160: in test_non_mapping_entry_for_subcommand_not_invoked
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+____________ test_key_matching_group_param_accepted_whatever_value _____________
+tests/test_strict_default_map.py:187: in test_key_matching_group_param_accepted_whatever_value
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+____________ test_only_first_offending_key_reported[unknown_first] _____________
+tests/test_strict_default_map.py:218: in test_only_first_offending_key_reported
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+__________ test_only_first_offending_key_reported[non_mapping_first] ___________
+tests/test_strict_default_map.py:218: in test_only_first_offending_key_reported
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_____________ test_only_first_offending_key_reported[two_unknown] ______________
+tests/test_strict_default_map.py:218: in test_only_first_offending_key_reported
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+________________________ test_unset_values_are_skipped _________________________
+tests/test_strict_default_map.py:238: in test_unset_values_are_skipped
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+__________________ test_earlier_parse_errors_take_precedence ___________________
+tests/test_strict_default_map.py:255: in test_earlier_parse_errors_take_precedence
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+________________ test_token_normalize_func_not_applied_to_keys _________________
+tests/test_strict_default_map.py:279: in test_token_normalize_func_not_applied_to_keys
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+____________ test_example2_eager_callback_map_checked_at_subcommand ____________
+tests/test_strict_default_map.py:308: in test_example2_eager_callback_map_checked_at_subcommand
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_______________ test_eager_callback_map_checked_on_same_command ________________
+tests/test_strict_default_map.py:342: in test_eager_callback_map_checked_on_same_command
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+____________________ test_example4_version_with_broken_map _____________________
+tests/test_strict_default_map.py:358: in test_example4_version_with_broken_map
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_____________________ test_help_with_broken_map[settings] ______________________
+tests/test_strict_default_map.py:391: in test_help_with_broken_map
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_____________________ test_help_with_broken_map[callback] ______________________
+tests/test_strict_default_map.py:391: in test_help_with_broken_map
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_____________ test_subcommand_inherits_and_error_ctx_is_subcommand _____________
+tests/test_strict_default_map.py:423: in test_subcommand_inherits_and_error_ctx_is_subcommand
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+_________________________ test_subcommand_can_opt_out __________________________
+tests/test_strict_default_map.py:458: in test_subcommand_can_opt_out
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+____________________ test_chain_invoked_subcommand_bad_key _____________________
+tests/test_strict_default_map.py:495: in test_chain_invoked_subcommand_bad_key
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+_______________ test_chain_uninvoked_submap_contents_not_checked _______________
+tests/test_strict_default_map.py:503: in test_chain_uninvoked_submap_contents_not_checked
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exception
+________________ test_chain_group_level_checks_uninvoked_shape _________________
+tests/test_strict_default_map.py:513: in test_chain_group_level_checks_uninvoked_shape
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+______________ test_shell_completion_get_completions_skips_check _______________
+tests/test_strict_default_map.py:530: in test_shell_completion_get_completions_skips_check
+    on_top = words(True, [], "")
+             ^^^^^^^^^^^^^^^^^^^
+tests/test_strict_default_map.py:528: in words
+    return [c.value for c in comp.get_completions(args, incomplete)]
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/shell_completion.py:363: in get_completions
+    ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/shell_completion.py:706: in _resolve_context
+    with cli.make_context(prog_name, args.copy(), **ctx_args) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'
+__________________ test_shell_completion_env_vars_skip_check ___________________
+tests/test_strict_default_map.py:550: in test_shell_completion_env_vars_skip_check
+    assert on.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'strict_default_map'")>.exit_code
+____________________ test_setting_off_ignores_unknown_keys _____________________
+tests/test_strict_default_map.py:582: in test_setting_off_ignores_unknown_keys
+    assert result.exception is None, result.output
+E   AssertionError: 
+E   assert AttributeError("'Context' object has no attribute 'strict_default_map'") is None
+E    +  where AttributeError("'Context' object has no attribute 'strict_default_map'") = <Result AttributeError("'Context' object has no attribute 'strict_default_map'")>.exception
+___________________ test_context_constructor_and_inheritance ___________________
+tests/test_strict_default_map.py:599: in test_context_constructor_and_inheritance
+    assert click.Context(cmd, strict_default_map=True).strict_default_map is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'
+________________ test_main_standalone_false_raises_usage_error _________________
+tests/test_strict_default_map.py:630: in test_main_standalone_false_raises_usage_error
+    cli.main([], prog_name="cli", standalone_mode=False)
+src/click/core.py:1559: in main
+    with self.make_context(prog_name, args, **extra) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'strict_default_map'
+______________________________ test_b04ecdf445886 ______________________________
+tests/test_s04ecdf445886.py:6: in test_b04ecdf445886
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_strict_default_map.py::test_example1_unknown_key_with_suggestion
+FAILED tests/test_strict_default_map.py::test_suggestion_formats[several_matches]
+FAILED tests/test_strict_default_map.py::test_suggestion_formats[no_match] - ...
+FAILED tests/test_strict_default_map.py::test_group_unknown_key_suggests_subcommand
+FAILED tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[params_help_and_subcommands]
+FAILED tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[mapping_proxy_submap]
+FAILED tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[empty]
+FAILED tests/test_strict_default_map.py::test_valid_default_map_same_as_setting_off[none]
+FAILED tests/test_strict_default_map.py::test_example3_scalar_subcommand_entry
+FAILED tests/test_strict_default_map.py::test_non_mapping_entry_for_subcommand_not_invoked
+FAILED tests/test_strict_default_map.py::test_key_matching_group_param_accepted_whatever_value
+FAILED tests/test_strict_default_map.py::test_only_first_offending_key_reported[unknown_first]
+FAILED tests/test_strict_default_map.py::test_only_first_offending_key_reported[non_mapping_first]
+FAILED tests/test_strict_default_map.py::test_only_first_offending_key_reported[two_unknown]
+FAILED tests/test_strict_default_map.py::test_unset_values_are_skipped - Asse...
+FAILED tests/test_strict_default_map.py::test_earlier_parse_errors_take_precedence
+FAILED tests/test_strict_default_map.py::test_token_normalize_func_not_applied_to_keys
+FAILED tests/test_strict_default_map.py::test_example2_eager_callback_map_checked_at_subcommand
+FAILED tests/test_strict_default_map.py::test_eager_callback_map_checked_on_same_command
+FAILED tests/test_strict_default_map.py::test_example4_version_with_broken_map
+FAILED tests/test_strict_default_map.py::test_help_with_broken_map[settings]
+FAILED tests/test_strict_default_map.py::test_help_with_broken_map[callback]
+FAILED tests/test_strict_default_map.py::test_subcommand_inherits_and_error_ctx_is_subcommand
+FAILED tests/test_strict_default_map.py::test_subcommand_can_opt_out - Assert...
+FAILED tests/test_strict_default_map.py::test_chain_invoked_subcommand_bad_key
+FAILED tests/test_strict_default_map.py::test_chain_uninvoked_submap_contents_not_checked
+FAILED tests/test_strict_default_map.py::test_chain_group_level_checks_uninvoked_shape
+FAILED tests/test_strict_default_map.py::test_shell_completion_get_completions_skips_check
+FAILED tests/test_strict_default_map.py::test_shell_completion_env_vars_skip_check
+FAILED tests/test_strict_default_map.py::test_setting_off_ignores_unknown_keys
+FAILED tests/test_strict_default_map.py::test_context_constructor_and_inheritance
+FAILED tests/test_strict_default_map.py::test_main_standalone_false_raises_usage_error
+FAILED tests/test_s04ecdf445886.py::test_b04ecdf445886 - assert False
+33 failed, 1 passed in 0.24s

@@ -1,0 +1,133 @@
+FFFFFFFFFFFFFFFFFFF.F                                                    [100%]
+=================================== FAILURES ===================================
+_____________ test_context_attribute_values_and_default_unchanged ______________
+tests/test_param_processing_order_setting.py:24: in test_context_attribute_values_and_default_unchanged
+    assert click.Context(cmd).param_processing_order == "invocation"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'param_processing_order'
+_______________ test_example_cross_validation_declaration_order ________________
+tests/test_param_processing_order_setting.py:75: in test_example_cross_validation_declaration_order
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_________ test_declaration_order_includes_arguments_and_untyped_params _________
+tests/test_param_processing_order_setting.py:100: in test_declaration_order_includes_arguments_and_untyped_params
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+______ test_required_check_of_earlier_param_happens_before_later_callback ______
+tests/test_param_processing_order_setting.py:120: in test_required_check_of_earlier_param_happens_before_later_callback
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_____ test_type_conversion_of_earlier_param_happens_before_later_callback ______
+tests/test_param_processing_order_setting.py:140: in test_type_conversion_of_earlier_param_happens_before_later_callback
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+____________ test_eager_first_then_declaration_order_within_groups _____________
+tests/test_param_processing_order_setting.py:160: in test_eager_first_then_declaration_order_within_groups
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_________________ test_invalid_value_on_context_raises[random] _________________
+tests/test_param_processing_order_setting.py:199: in test_invalid_value_on_context_raises
+    click.Context(cmd, param_processing_order=value)
+E   TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'
+__________________ test_invalid_value_on_context_raises[int5] __________________
+tests/test_param_processing_order_setting.py:199: in test_invalid_value_on_context_raises
+    click.Context(cmd, param_processing_order=value)
+E   TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'
+______________ test_invalid_value_via_context_settings_in_runner _______________
+tests/test_param_processing_order_setting.py:213: in test_invalid_value_via_context_settings_in_runner
+    assert isinstance(result.exception, ValueError)
+E   assert False
+E    +  where False = isinstance(TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'"), ValueError)
+E    +    where TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exception
+_________ test_version_option_wins_over_auto_help_in_declaration_mode __________
+tests/test_param_processing_order_setting.py:230: in test_version_option_wins_over_auto_help_in_declaration_mode
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_____________ test_prompt_for_earlier_option_before_later_callback _____________
+tests/test_param_processing_order_setting.py:259: in test_prompt_for_earlier_option_before_later_callback
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+___________ test_example_subcommand_inherits_and_sees_default_source ___________
+tests/test_param_processing_order_setting.py:284: in test_example_subcommand_inherits_and_sees_default_source
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_____________ test_callback_sees_source_of_earlier_option[default] _____________
+tests/test_param_processing_order_setting.py:322: in test_callback_sees_source_of_earlier_option
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+_____________ test_callback_sees_source_of_earlier_option[envvar] ______________
+tests/test_param_processing_order_setting.py:322: in test_callback_sees_source_of_earlier_option
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+___________ test_callback_sees_source_of_earlier_option[default_map] ___________
+tests/test_param_processing_order_setting.py:322: in test_callback_sees_source_of_earlier_option
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+____________ test_chain_group_subcommands_inherit_declaration_order ____________
+tests/test_param_processing_order_setting.py:354: in test_chain_group_subcommands_inherit_declaration_order
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+____________ test_subcommand_overrides_inherited_setting_both_ways _____________
+tests/test_param_processing_order_setting.py:368: in test_subcommand_overrides_inherited_setting_both_ways
+    parent_ctx = click.Context(click.Command("p"), param_processing_order="declaration")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'
+___________ test_multiple_option_processed_once_after_earlier_option ___________
+tests/test_param_processing_order_setting.py:432: in test_multiple_option_processed_once_after_earlier_option
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'param_processing_order'")>.exit_code
+________________ test_iter_params_for_processing_order_argument ________________
+tests/test_param_processing_order_setting.py:452: in test_iter_params_for_processing_order_argument
+    assert iter_params_for_processing(invocation, declaration, order="invocation") == old
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: iter_params_for_processing() got an unexpected keyword argument 'order'
+______________________________ test_bf2900125bd21 ______________________________
+tests/test_sf2900125bd21.py:6: in test_bf2900125bd21
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged
+FAILED tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order
+FAILED tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params
+FAILED tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback
+FAILED tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback
+FAILED tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups
+FAILED tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]
+FAILED tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]
+FAILED tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner
+FAILED tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode
+FAILED tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback
+FAILED tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source
+FAILED tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]
+FAILED tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]
+FAILED tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]
+FAILED tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order
+FAILED tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways
+FAILED tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option
+FAILED tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument
+FAILED tests/test_sf2900125bd21.py::test_bf2900125bd21 - assert False
+20 failed, 1 passed in 0.11s

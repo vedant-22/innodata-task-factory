@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-command-error-handler"
+version = "1.0.0"
+description = "Add `Command.error_handler(*exc_types)` decorator to dispatch command callback exceptions to handlers along the context chain"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "dispatch and lifecycle", "dispatch or lifecycle protocol"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "additive"
+mechanism = "dispatch or lifecycle protocol"
+phase = "dispatch and lifecycle"
+interface_kind = "new method"
+difficulty = "L"
+run_id = "click-cf19179e-s43-b2"
+seed = 43
+f2p_count = 79
+p2p_count = 2434
+spec_sha256 = "a2e4e88b7c2f563052f791b7fefa4255f743fd45b90b85d0b3a24adf99aad084"
+patch_sha256 = "5a13237b68daf5bb53cfacb001d47026aa4489257c9c2d8141b9d0b5880f0a98"
+tests_sha256 = "eed6e06e9f34c6464f1409b504867fb98d2183eebbbd664b14267fdbc5ee8848"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

@@ -1,0 +1,36 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "help metavar from Choice.get_metavar in --help output",
+      "shell completion via Choice.shell_complete under resilient parsing",
+      "invalid-choice BadParameter message and MissingParameter choice list",
+      "prompt show_choices hint in termui",
+      "to_info_dict",
+      "parameter processing order and is_eager (ctx.params visibility)",
+      "parent context params for subcommand options",
+      "case_sensitive and token_normalize_func normalisation"
+    ],
+    "interface_kind": "new semantics of an existing argument behind an opt-in",
+    "mechanism": "lazy or context-dependent configuration",
+    "predicted_phase": "conversion and validation"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "method": [
+      "Choice.choices",
+      "Choice.get_choices"
+    ]
+  },
+  "interface_kind": "new method",
+  "mechanism": "lazy or context-dependent configuration",
+  "phase": "conversion and validation",
+  "phase_profile": {
+    "I/O side effects": 2,
+    "completion logic": 4,
+    "conversion and validation": 100,
+    "introspection and serialization": 2,
+    "rendering": 6
+  },
+  "task_kind": "opt_in_change",
+  "task_kind_declared": "opt_in_change"
+}

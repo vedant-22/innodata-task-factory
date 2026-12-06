@@ -1,0 +1,34 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "is_eager ordering",
+      "automatic --help option and version_option eager callbacks",
+      "parameter callbacks reading ctx.params",
+      "ctx.get_parameter_source inside callbacks",
+      "prompt=True options driven by CliRunner input",
+      "context inheritance to subcommands and context_settings override",
+      "repeated multiple=True options in the invocation order list",
+      "chained groups"
+    ],
+    "interface_kind": "new context setting",
+    "mechanism": "dispatch or lifecycle protocol",
+    "predicted_phase": "conversion and validation"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "context_setting": [
+      "Context.__init__(param_processing_order)"
+    ],
+    "kwarg": [
+      "iter_params_for_processing(order)"
+    ]
+  },
+  "interface_kind": "new context setting",
+  "mechanism": "dispatch or lifecycle protocol",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "dispatch and lifecycle": 66
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

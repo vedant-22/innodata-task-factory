@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-option-inherit-value"
+version = "1.0.0"
+description = "Add `inherit_value=True` to options so a subcommand option falls back to the same-named value of an ancestor context"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "dispatch and lifecycle", "value-source precedence"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "additive"
+mechanism = "value-source precedence"
+phase = "dispatch and lifecycle"
+interface_kind = "new kwarg"
+difficulty = "L"
+run_id = "click-cf19179e-s43-b2"
+seed = 43
+f2p_count = 31
+p2p_count = 2434
+spec_sha256 = "4a82e2616fbb05b81a5d146e85102fc989ee068e5fdb29da187a0dd5362ea2b1"
+patch_sha256 = "eb0932daf3ab448876bd3f4853247d781f3046dc1dfe2b5a48be1d44aaef4d36"
+tests_sha256 = "e500b38bedb84160d98311f41c9358df126cb9e9161125a403012ef29c799c31"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

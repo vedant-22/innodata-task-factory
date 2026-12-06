@@ -1,0 +1,162 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..26f4bde 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -23,6 +23,7 @@ from types import TracebackType
+ from . import types
+ from ._utils import FLAG_NEEDS_VALUE
+ from ._utils import UNSET
++from .exceptions import _format_possibilities
+ from .exceptions import Abort
+ from .exceptions import BadParameter
+ from .exceptions import ClickException
+@@ -280,6 +281,16 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param strict_default_map: Reject keys in :attr:`default_map` that do
++        not name a parameter of the command or, for a group, a subcommand
++        whose value is a mapping or ``None``. The check runs after the
++        command's parameters are processed and raises a
++        :exc:`UsageError` that suggests close matches. If this value is
++        not set, it defaults to the value from the parent context, or
++        ``False`` if there is no parent.
++
++    .. versionchanged:: 8.5.2
++        Added the ``strict_default_map`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +347,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    strict_default_map: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +372,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        strict_default_map: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +520,17 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if strict_default_map is None:
++            strict_default_map = (
++                parent.strict_default_map if parent is not None else False
++            )
++
++        #: Reject unknown keys in :attr:`default_map` after the command's
++        #: parameters are processed.
++        #:
++        #: .. versionadded:: 8.5.2
++        self.strict_default_map = strict_default_map
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1393,10 +1417,85 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if ctx.strict_default_map and not ctx.resilient_parsing:
++            self._check_default_map(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _default_map_param_names(self, ctx: Context) -> list[str]:
++        """Names of the parameters that may be used as keys in
++        :attr:`Context.default_map`. The automatic help option is listed
++        as ``help`` rather than its reserved storage name.
++        """
++        names: list[str] = []
++
++        for param in self.get_params(ctx):
++            if param.name == _HELP_OPTION_STORAGE_NAME:
++                names.append("help")
++            elif param.name is not None:
++                names.append(param.name)
++
++        return names
++
++    def _is_default_map_subcommand(self, ctx: Context, key: str) -> bool:
++        """Whether a :attr:`Context.default_map` key names a subcommand.
++        A plain command has no subcommands.
++        """
++        return False
++
++    def _default_map_possibilities(self, ctx: Context) -> list[str]:
++        """Names suggested for an unknown :attr:`Context.default_map` key."""
++        return self._default_map_param_names(ctx)
++
++    def _check_default_map(self, ctx: Context) -> None:
++        """Validate the keys of ``ctx.default_map`` for
++        :attr:`Context.strict_default_map`. Only the first offending key
++        is reported.
++
++        :raise UsageError: A key is unknown, or names a subcommand but its
++            value is not a mapping.
++        """
++        default_map = ctx.default_map
++
++        if not default_map or not isinstance(default_map, cabc.Mapping):
++            return
++
++        param_names = set(self._default_map_param_names(ctx))
++
++        for key, value in default_map.items():
++            if value is UNSET or not isinstance(key, str) or key in param_names:
++                continue
++
++            if self._is_default_map_subcommand(ctx, key):
++                if value is None or isinstance(value, cabc.Mapping):
++                    continue
++
++                raise UsageError(
++                    _(
++                        "Invalid default map entry {key!r} for {command_path!r}:"
++                        " expected a mapping."
++                    ).format(key=key, command_path=ctx.command_path),
++                    ctx=ctx,
++                )
++
++            from difflib import get_close_matches
++
++            message = _("No such default {key!r} for {command_path!r}.").format(
++                key=key, command_path=ctx.command_path
++            )
++            error = UsageError(message, ctx=ctx)
++            matches = get_close_matches(key, self._default_map_possibilities(ctx))
++
++            if matches:
++                # As with NoSuchOption, the suggestion is part of the
++                # formatted message only, not of str(error).
++                full_message = f"{message} {_format_possibilities(matches)}"
++                setattr(error, "format_message", lambda: full_message)  # noqa: B010
++
++            raise error
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2017,6 +2116,12 @@ class Group(Command):
+ 
+         return ctx.args
+ 
++    def _is_default_map_subcommand(self, ctx: Context, key: str) -> bool:
++        return self.get_command(ctx, key) is not None
++
++    def _default_map_possibilities(self, ctx: Context) -> list[str]:
++        return [*super()._default_map_possibilities(ctx), *self.list_commands(ctx)]
++
+     def invoke(self, ctx: Context) -> t.Any:
+         def _process_result(value: t.Any) -> t.Any:
+             if self._result_callback is not None:

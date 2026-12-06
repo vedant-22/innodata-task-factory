@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-choice-callable-choices"
+version = "1.0.0"
+description = "Let click.Choice take a callable that resolves its choices from the context, exposed through Choice.get_choices(ctx)"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "conversion and validation", "lazy or context-dependent configuration"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "opt_in_change"
+mechanism = "lazy or context-dependent configuration"
+phase = "conversion and validation"
+interface_kind = "new method"
+difficulty = "L"
+run_id = "click-cf19179e-s43-b2"
+seed = 43
+f2p_count = 49
+p2p_count = 2434
+spec_sha256 = "93164d5dfb958cea4514fbecceeb3851a914b7db03c9a8f01c7e38215149824c"
+patch_sha256 = "4fc779bb51a926401447d396d16e1a6ee5a6e28bf45a0781fb2c5e52a7282104"
+tests_sha256 = "79e6cee20d54539b3da39305723ce0c07003d617dd84b449f96ea46427af319f"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

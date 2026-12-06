@@ -1,0 +1,203 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..43ad4d0 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -115,7 +115,7 @@ def _build_prompt(
+ ) -> str:
+     prompt = text
+     if type is not None and show_choices and isinstance(type, Choice):
+-        prompt += f" ({', '.join(map(str, type.choices))})"
++        prompt += f" ({', '.join(map(str, type.get_choices()))})"
+     default_preview = ""
+     if show_default:
+         if isinstance(show_default, str):
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..b24010d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -346,13 +346,26 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+     You may pass any iterable value which will be converted to a tuple
+     and thus will only be iterated once.
+ 
++    Alternatively, you may pass a callable that is not iterable. It is
++    called with the current :class:`~click.Context` (or ``None`` if no
++    context is active) every time the choices are needed, and must return
++    an iterable of the choices that are valid for that context. This
++    allows the valid values to depend on other parameters or on the
++    parent command. See :meth:`get_choices`.
++
+     The resulting value will always be one of the originally passed choices.
+     See :meth:`normalize_choice` for more info on the mapping of strings
+     to choices. See :ref:`choice-opts` for an example.
+ 
++    :param choices: An iterable of choices, or a callable that takes the
++        current context (or ``None``) and returns an iterable of choices.
+     :param case_sensitive: Set to false to make choices case
+         insensitive. Defaults to true.
+ 
++    .. versionchanged:: 8.6.0
++        ``choices`` can be a callable that resolves the choices from the
++        context. Added :meth:`get_choices`.
++
+     .. versionchanged:: 8.4.0
+         Now generic in the choice value type. Parameterize with the type of
+         the choice values (``Choice[HashType]`` for an enum, ``Choice[str]``
+@@ -369,18 +382,78 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+     name: str = "choice"
+ 
+-    choices: tuple[_ValueT_co, ...]
++    _choices: tuple[_ValueT_co, ...]
++    _choices_func: t.Callable[[Context | None], cabc.Iterable[_ValueT_co]] | None = (
++        None
++    )
+     case_sensitive: bool
+ 
+     def __init__(
+-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True
++        self,
++        choices: (
++            cabc.Iterable[_ValueT_co]
++            | t.Callable[[Context | None], cabc.Iterable[_ValueT_co]]
++        ),
++        case_sensitive: bool = True,
+     ) -> None:
+-        self.choices = tuple(choices)
++        # An enum class is callable but also iterable, it is iterated like
++        # any other iterable. Only non-iterable callables are resolved lazily.
++        if callable(choices) and not isinstance(choices, cabc.Iterable):
++            self._choices_func = t.cast(
++                "t.Callable[[Context | None], cabc.Iterable[_ValueT_co]]", choices
++            )
++        else:
++            self.choices = tuple(t.cast("cabc.Iterable[_ValueT_co]", choices))
++
+         self.case_sensitive = case_sensitive
+ 
++    @property
++    def choices(self) -> tuple[_ValueT_co, ...]:
++        """The choices as a tuple. If the choices were given as a callable,
++        this is resolved against the active context, the same as calling
++        :meth:`get_choices` without an argument.
++        """
++        if self._choices_func is not None:
++            return self.get_choices()
++
++        return self._choices
++
++    @choices.setter
++    def choices(self, value: cabc.Iterable[t.Any]) -> None:
++        self._choices_func = None
++        self._choices = tuple(value)
++
++    def get_choices(self, ctx: Context | None = None) -> tuple[_ValueT_co, ...]:
++        """Return the choices that are valid for the given context as a
++        tuple. This is the single place click reads the choices from, for
++        conversion, help, error messages, prompts, shell completion and
++        :meth:`to_info_dict`. Subclasses may override it.
++
++        If the choices were given as an iterable, they are returned
++        regardless of ``ctx``. If they were given as a callable, it is
++        called once per call to this method with ``ctx``, or with the
++        active context (``None`` if there is none) if ``ctx`` is ``None``.
++        The result is not cached.
++
++        :param ctx: The context to resolve the choices against.
++
++        .. versionadded:: 8.6.0
++        """
++        func = self._choices_func
++
++        if func is None:
++            return self.choices
++
++        if ctx is None:
++            from .globals import get_current_context
++
++            ctx = get_current_context(silent=True)
++
++        return tuple(func(ctx))
++
+     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:
+         return {
+-            "choices": self.choices,
++            "choices": self.get_choices(),
+             "case_sensitive": self.case_sensitive,
+             **super().to_info_dict(),
+         }
+@@ -395,12 +468,20 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         This is a simple wrapper around :meth:`normalize_choice`, use that
+         instead which is supported.
+         """
++        return self._normalize_choices(self.get_choices(ctx), ctx)
++
++    def _normalize_choices(
++        self, choices: cabc.Iterable[_ValueT_co], ctx: Context | None
++    ) -> cabc.Mapping[_ValueT_co, str]:
++        """Map each of the given choices to its normalized value. See
++        :meth:`_normalized_mapping`.
++        """
+         return {
+             choice: self.normalize_choice(
+                 choice=choice,
+                 ctx=ctx,
+             )
+-            for choice in self.choices
++            for choice in choices
+         }
+ 
+     def normalize_choice(self, choice: object, ctx: Context | None) -> str:
+@@ -424,14 +505,16 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return normed_value
+ 
+     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        choices = self.get_choices(ctx)
++
+         if param.param_type_name == "option" and not param.show_choices:  # type: ignore[attr-defined]
+             choice_metavars = [
+-                convert_type(type(choice)).name.upper() for choice in self.choices
++                convert_type(type(choice)).name.upper() for choice in choices
+             ]
+             choices_str = "|".join([*dict.fromkeys(choice_metavars)])
+         else:
+             choices_str = "|".join(
+-                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]
++                [str(i) for i in self._normalize_choices(choices, ctx).values()]
+             )
+ 
+         # Use curly braces to indicate a required argument.
+@@ -482,14 +565,21 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+ 
+         .. versionadded:: 8.2
+         """
+-        choices_str = ", ".join(map(repr, self._normalized_mapping(ctx=ctx).values()))
++        choices = self.get_choices(ctx)
++        choices_str = ", ".join(
++            map(repr, self._normalize_choices(choices, ctx).values())
++        )
+         return ngettext(
+             "{value!r} is not {choice}.",
+             "{value!r} is not one of {choices}.",
+-            len(self.choices),
++            len(choices),
+         ).format(value=value, choice=choices_str, choices=choices_str)
+ 
+     def __repr__(self) -> str:
++        if self._choices_func is not None:
++            # Do not call the function, it may depend on a context.
++            return _("Choice({choices})").format(choices=self._choices_func)
++
+         return _("Choice({choices})").format(choices=list(self.choices))
+ 
+     def shell_complete(
+@@ -505,7 +595,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         """
+         from click.shell_completion import CompletionItem
+ 
+-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]
++        str_choices = [
++            self.normalize_choice(choice, ctx) for choice in self.get_choices(ctx)
++        ]
+         if self.case_sensitive:
+             matched = (c for c in str_choices if c.startswith(incomplete))
+         else:

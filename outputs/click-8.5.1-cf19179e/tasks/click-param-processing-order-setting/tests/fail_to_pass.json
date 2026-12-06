@@ -1,0 +1,21 @@
+[
+ "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]",
+ "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]",
+ "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]",
+ "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+ "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged",
+ "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params",
+ "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+ "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order",
+ "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+ "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]",
+ "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]",
+ "tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner",
+ "tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument",
+ "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option",
+ "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback",
+ "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback",
+ "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways",
+ "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback",
+ "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+]

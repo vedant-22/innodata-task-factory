@@ -1,0 +1,190 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..d87b7e2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -104,6 +104,24 @@ def _echo_aborted() -> None:
+     echo(_("Aborted!"), file=sys.stderr)
+ 
+ 
++def _is_error_handler_class(exc_type: object) -> bool:
++    """Check that a function can be registered for ``exc_type`` with
++    :meth:`Command.error_handler`. It must be a subclass of
++    :exc:`Exception` other than the :exc:`~click.exceptions.Exit` and
++    :exc:`Abort` signals, which are never passed to a handler.
++    """
++    try:
++        return (
++            isinstance(exc_type, type)
++            and issubclass(exc_type, Exception)
++            and not issubclass(exc_type, (Exit, Abort))
++        )
++    except TypeError:
++        # ``issubclass`` rejects objects that only look like a class, such
++        # as a parameterized generic.
++        return False
++
++
+ def _format_deprecated_label(deprecated: bool | str) -> str:
+     """Return the parenthesized deprecation label shown in help text."""
+     label = _("deprecated").upper()
+@@ -1032,6 +1050,7 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    _error_handlers: dict[type, t.Callable[..., t.Any]]
+ 
+     def __init__(
+         self,
+@@ -1076,6 +1095,9 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        # The functions registered with the :meth:`error_handler`
++        # decorator, by the exception class they handle.
++        self._error_handlers = {}
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1397,9 +1419,114 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def error_handler(self, *exc_types: type[Exception]) -> t.Callable[[F], F]:
++        """Register a function to handle exceptions raised by command
++        callbacks. The decorated function is called as
++        ``handler(ctx, exc)`` with the :class:`Context` of the command
++        whose callback raised and the exception. The value it returns is
++        used in place of the callback's return value, and the program
++        carries on as if the callback had returned it. The handler runs
++        before that context is closed.
++
++        The handler may also raise, for example a :exc:`ClickException`
++        or by calling :meth:`Context.exit`. That exception is handled the
++        same way as one leaving a callback without a handler. It is not
++        passed to any other handler.
++
++        When a callback raises, a handler is looked up on its command
++        first, then on the command of each parent context up to the root.
++        The first command that has a handler for any class in the MRO of
++        the exception is used, and on that command the most specific class
++        wins. A handler on a group therefore also covers the callbacks of
++        all the commands invoked below it. Registering another function
++        for a class replaces the earlier one on this command.
++
++        Only exceptions raised by the callback of a command that Click
++        invokes are dispatched. Errors raised while parsing the command
++        line, by a parameter callback, or by a group's result callback are
++        not. Neither is an exception raised by a command called with
++        :meth:`Context.invoke` or :meth:`Context.forward`, it propagates
++        into the calling callback like from any other function call.
++        :exc:`~click.exceptions.Exit` and :exc:`Abort` are never passed to
++        a handler.
++
++        Example::
++
++            @click.group()
++            def cli():
++                pass
++
++            @cli.error_handler(LookupError)
++            def not_found(ctx, exc):
++                click.echo(f"{ctx.command_path}: {exc} not found", err=True)
++                ctx.exit(4)
++
++        :param exc_types: The exception classes to handle with the
++            decorated function. At least one is required. Each must be a
++            subclass of :exc:`Exception` other than
++            :exc:`~click.exceptions.Exit` and :exc:`Abort`.
++
++        .. versionadded:: 8.6.0
++        """
++        if not exc_types:
++            raise TypeError("error_handler() requires at least one exception class.")
++
++        for exc_type in exc_types:
++            if not _is_error_handler_class(exc_type):
++                raise TypeError(
++                    "error_handler() only accepts Exception subclasses other than"
++                    " Exit and Abort."
++                )
++
++        def decorator(f: F) -> F:
++            for exc_type in exc_types:
++                self._error_handlers[exc_type] = f
++
++            return f
++
++        return decorator
++
++    def _find_error_handler(
++        self, ctx: Context, exc: Exception
++    ) -> t.Callable[..., t.Any] | None:
++        """Find the function registered with :meth:`error_handler` for an
++        exception raised by this command's callback.
++
++        This command is searched first, then the command of each parent
++        context up to the root. The first command that has a handler for
++        any class in the exception's MRO supplies it, even if a command
++        further up has one for a more specific class.
++
++        :param ctx: The context of the command whose callback raised.
++        :param exc: The exception raised by the callback.
++        :return: The handler, or ``None`` if no command has a match.
++
++        :meta private:
++        """
++        mro = type(exc).__mro__
++        command: Command = self
++        parent = ctx.parent
++
++        while True:
++            handlers = command._error_handlers
++
++            for cls in mro:
++                if cls in handlers:
++                    return handlers[cls]
++
++            if parent is None:
++                return None
++
++            command, parent = parent.command, parent.parent
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
++
++        .. versionchanged:: 8.6.0
++            An exception raised by the callback is passed to the matching
++            function registered with :meth:`error_handler`, if there is
++            one, and the value it returns is returned instead.
+         """
+         if self.deprecated:
+             message = _(
+@@ -1411,7 +1538,26 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
+-            return ctx.invoke(self.callback, **ctx.params)
++            try:
++                return ctx.invoke(self.callback, **ctx.params)
++            except (Exit, Abort):
++                # These signals control the program flow. They are never
++                # passed to an error handler.
++                raise
++            except Exception as exc:
++                handler = self._find_error_handler(ctx, exc)
++
++                if handler is None:
++                    raise
++
++                # Only the callback is guarded, so an exception raised by
++                # the handler leaves this method and reaches no other
++                # handler. The caller has not closed the context yet. Enter
++                # it again so that the handler runs with it as the current
++                # context, and attach it to a usage error raised by the
++                # handler, the same way as for the callback.
++                with augment_usage_errors(ctx), ctx:
++                    return handler(ctx, exc)
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

@@ -1,0 +1,177 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fe9214f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2206,6 +2206,45 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++_CONTAINER_TYPES: tuple[type[t.Any], ...] = (tuple, list, set, frozenset)
++
++
++def _infer_set_item_type(
++    default: set[t.Any] | frozenset[t.Any],
++) -> types.ParamType[t.Any]:
++    """Infer the item type of a ``set`` or ``frozenset`` default. All items
++    must share exactly the same class, which must be ``str``, ``int``,
++    ``float`` or ``bool``. Otherwise fall back to :data:`~click.types.STRING`.
++    """
++    classes = {type(x) for x in default}
++
++    if len(classes) == 1:
++        (cls,) = classes
++
++        if cls is str:
++            return types.STRING
++        if cls is int:
++            return types.INT
++        if cls is float:
++            return types.FLOAT
++        if cls is bool:
++            return types.BOOL
++
++    return types.STRING
++
++
++def _format_set_default(value: set[t.Any] | frozenset[t.Any]) -> str:
++    """Render a set default for the help page as a sorted comma-separated
++    list.
++    """
++    try:
++        items = sorted(value)
++    except TypeError:
++        items = sorted(value, key=str)
++
++    return ", ".join(str(x) for x in items)
++
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2324,6 +2363,13 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    container: (
++        type[tuple[t.Any, ...]]
++        | type[list[t.Any]]
++        | type[set[t.Any]]
++        | type[frozenset[t.Any]]
++        | None
++    )
+ 
+     def __init__(
+         self,
+@@ -2352,11 +2398,29 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        container: type[tuple[t.Any, ...]]
++        | type[list[t.Any]]
++        | type[set[t.Any]]
++        | type[frozenset[t.Any]]
++        | None = None,
+     ) -> None:
++        if container is not None and not any(
++            container is c for c in _CONTAINER_TYPES
++        ):
++            raise TypeError("'container' must be tuple, list, set, or frozenset.")
++
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+-        self.type: types.ParamType[t.Any] = types.convert_type(type, default)
++
++        if (
++            type is None
++            and container is not None
++            and isinstance(default, (set, frozenset))
++        ):
++            self.type: types.ParamType[t.Any] = _infer_set_item_type(default)
++        else:
++            self.type = types.convert_type(type, default)
+ 
+         # Default nargs to what the type tells us if we have that
+         # information available.
+@@ -2366,6 +2430,12 @@ class Parameter(ABC):
+             else:
+                 nargs = 1
+ 
++        if container is not None and not (multiple or nargs == -1):
++            raise TypeError(
++                "'container' is only valid with 'multiple=True' or 'nargs=-1'."
++            )
++
++        self.container = container
+         self.required = required
+         self.callback = callback
+         self.nargs = nargs
+@@ -2567,9 +2637,11 @@ class Parameter(ABC):
+         """Convert and validate a value against the parameter's
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.
+         """
++        container = self.container
++
+         if value is None:
+             if self.multiple or self.nargs == -1:
+-                return ()
++                return container() if container is not None else ()
+             else:
+                 return value
+ 
+@@ -2615,8 +2687,14 @@ class Parameter(ABC):
+                 return tuple(self.type(x, self, ctx) for x in value)
+ 
+         if self.multiple:
++            if container is not None:
++                return container(convert(x) for x in check_iter(value))
++
+             return tuple(convert(x) for x in check_iter(value))
+ 
++        if container is not None and self.nargs == -1:
++            return container(self.type(x, self, ctx) for x in check_iter(value))
++
+         return convert(value)
+ 
+     def value_is_missing(self, value: t.Any) -> bool:
+@@ -2632,8 +2710,18 @@ class Parameter(ABC):
+         if value is UNSET:
+             return True
+ 
+-        if (self.nargs != 1 or self.multiple) and value == ():
+-            return True
++        if self.nargs != 1 or self.multiple:
++            if value == ():
++                return True
++
++            container = self.container
++
++            if (
++                container is not None
++                and type(value) is container
++                and len(value) == 0
++            ):
++                return True
+ 
+         return False
+ 
+@@ -2657,7 +2745,7 @@ class Parameter(ABC):
+         # which `value_is_missing` would not detect.
+         if value is UNSET:
+             if self.multiple or self.nargs == -1:
+-                value = ()
++                value = self.container() if self.container is not None else ()
+         else:
+             value = self.type_cast_value(ctx, value)
+ 
+@@ -3466,6 +3554,10 @@ class Option(Parameter):
+         ):
+             if show_default_is_str:
+                 default_string = f"({self.show_default})"
++            elif self.container is not None and isinstance(
++                default_value, (set, frozenset)
++            ):
++                default_string = _format_set_default(default_value)
+             elif isinstance(default_value, (list, tuple)):
+                 default_string = ", ".join(str(d) for d in default_value)
+             elif isinstance(default_value, enum.Enum):

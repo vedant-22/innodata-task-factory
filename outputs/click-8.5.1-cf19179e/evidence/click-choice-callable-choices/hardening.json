@@ -1,0 +1,368 @@
+{
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 60,
+    "passed": true,
+    "unstated_exit_codes": [],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 0,
+    "passed": false,
+    "private_names_leaked": [
+      "_choices"
+    ],
+    "shared_12grams_tests_vs_examples": 106,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 1
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.47828960000000004,
+      "duration_ms": 80618,
+      "input_tokens": 286246,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 17,
+      "output_tokens": 9420,
+      "outside_paths": [],
+      "seconds": 81.5,
+      "tool_calls": 16
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/termui.py b/src/click/termui.py\nindex 8fe0085..43ad4d0 100644\n--- a/src/click/termui.py\n+++ b/src/click/termui.py\n@@ -115,7 +115,7 @@ def _build_prompt(\n ) -> str:\n     prompt = text\n     if type is not None and show_choices and isinstance(type, Choice):\n-        prompt += f\" ({', '.join(map(str, type.choices))})\"\n+        prompt += f\" ({', '.join(map(str, type.get_choices()))})\"\n     default_preview = \"\"\n     if show_default:\n         if isinstance(show_default, str):\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..2050821 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -369,24 +369,75 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n \n     name: str = \"choice\"\n \n-    choices: tuple[_ValueT_co, ...]\n     case_sensitive: bool\n \n+    _choices: tuple[_ValueT_co, ...]\n+    _choices_callable: t.Callable[[Context | None], cabc.Iterable[_ValueT_co]] | None\n+\n     def __init__(\n-        self, choices: cabc.Iterable[_ValueT_co], case_sensitive: bool = True\n+        self,\n+        choices: cabc.Iterable[_ValueT_co]\n+        | t.Callable[[Context | None], cabc.Iterable[_ValueT_co]],\n+        case_sensitive: bool = True,\n     ) -> None:\n-        self.choices = tuple(choices)\n+        if callable(choices) and not isinstance(choices, cabc.Iterable):\n+            self._choices_callable = choices\n+            self._choices = ()\n+        else:\n+            self._choices_callable = None\n+            self._choices = tuple(t.cast(\"cabc.Iterable[_ValueT_co]\", choices))\n+\n         self.case_sensitive = case_sensitive\n \n+    @property\n+    def choices(self) -> tuple[_ValueT_co, ...]:\n+        \"\"\"The choice values. If the choices were given as a callable, this\n+        resolves them against the active context, see :meth:`get_choices`.\n+        \"\"\"\n+        if self._choices_callable is not None:\n+            return self.get_choices()\n+\n+        return self._choices\n+\n+    @choices.setter\n+    def choices(self, value: cabc.Iterable[_ValueT_co]) -> None:\n+        self._choices_callable = None\n+        self._choices = tuple(value)\n+\n+    def get_choices(self, ctx: Context | None = None) -> tuple[_ValueT_co, ...]:\n+        \"\"\"Return the values that are valid for the given context.\n+\n+        If the choices were given as a callable, it is called with ``ctx``, or\n+        with the active context (or ``None``) if ``ctx`` is not given. The\n+        result is not cached.\n+\n+        :param ctx: The context to resolve the choices against.\n+\n+        .. versionadded:: 8.6.0\n+        \"\"\"\n+        func = self._choices_callable\n+\n+        if func is None:\n+            return self._choices\n+\n+        if ctx is None:\n+            from .globals import get_current_context\n+\n+            ctx = get_current_context(silent=True)\n+\n+        return tuple(func(ctx))\n+\n     def to_info_dict(self) -> ChoiceInfoDict[_ValueT_co]:\n         return {\n-            \"choices\": self.choices,\n+            \"choices\": self.get_choices(),\n             \"case_sensitive\": self.case_sensitive,\n             **super().to_info_dict(),\n         }\n \n     def _normalized_mapping(\n-        self, ctx: Context | None = None\n+        self,\n+        ctx: Context | None = None,\n+        choices: cabc.Iterable[_ValueT_co] | None = None,\n     ) -> cabc.Mapping[_ValueT_co, str]:\n         \"\"\"\n         Returns mapping where keys are the original choices and the values are\n@@ -395,12 +446,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         This is a simple wrapper around :meth:`normalize_choice`, use that\n         instead which is supported.\n         \"\"\"\n+        if choices is None:\n+            choices = self.get_choices(ctx)\n+\n         return {\n             choice: self.normalize_choice(\n                 choice=choice,\n                 ctx=ctx,\n             )\n-            for choice in self.choices\n+            for choice in choices\n         }\n \n     def normalize_choice(self, choice: object, ctx: Context | None) -> str:\n@@ -424,14 +478,21 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         return normed_value\n \n     def get_metavar(self, param: Parameter, ctx: Context) -> str | None:\n+        choices = self.get_choices(ctx)\n+\n         if param.param_type_name == \"option\" and not param.show_choices:  # type: ignore[attr-defined]\n             choice_metavars = [\n-                convert_type(type(choice)).name.upper() for choice in self.choices\n+                convert_type(type(choice)).name.upper() for choice in choices\n             ]\n             choices_str = \"|\".join([*dict.fromkeys(choice_metavars)])\n         else:\n             choices_str = \"|\".join(\n-                [str(i) for i in self._normalized_mapping(ctx=ctx).values()]\n+                [\n+                    str(i)\n+                    for i in self._normalized_mapping(\n+                        ctx=ctx, choices=choices\n+                    ).values()\n+                ]\n             )\n \n         # Use curly braces to indicate a required argument.\n@@ -460,7 +521,8 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         matched \"original\" choice.\n         \"\"\"\n         normed_value = self.normalize_choice(choice=value, ctx=ctx)\n-        normalized_mapping = self._normalized_mapping(ctx=ctx)\n+        choices = self.get_choices(ctx)\n+        normalized_mapping = self._normalized_mapping(ctx=ctx, choices=choices)\n \n         try:\n             return next(\n@@ -469,11 +531,35 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n                 if normalized == normed_value\n             )\n         except StopIteration:\n-            self.fail(\n-                self.get_invalid_choice_message(value=value, ctx=ctx),\n-                param=param,\n-                ctx=ctx,\n-            )\n+            if (\n+                type(self).get_invalid_choice_message\n+                is Choice.get_invalid_choice_message\n+            ):\n+                # Reuse the choices resolved above so the message lists\n+                # exactly the values the input was checked against.\n+                message = self._format_invalid_choice_message(\n+                    value=value, ctx=ctx, choices=choices\n+                )\n+            else:\n+                # Honor subclasses that customize the message.\n+                message = self.get_invalid_choice_message(value=value, ctx=ctx)\n+\n+            self.fail(message, param=param, ctx=ctx)\n+\n+    def _format_invalid_choice_message(\n+        self,\n+        value: t.Any,\n+        ctx: Context | None,\n+        choices: tuple[_ValueT_co, ...],\n+    ) -> str:\n+        choices_str = \", \".join(\n+            map(repr, self._normalized_mapping(ctx=ctx, choices=choices).values())\n+        )\n+        return ngettext(\n+            \"{value!r} is not {choice}.\",\n+            \"{value!r} is not one of {choices}.\",\n+            len(choices),\n+        ).format(value=value, choice=choices_str, choices=choices_str)\n \n     def get_invalid_choice_message(self, value: t.Any, ctx: Context | None) -> str:\n         \"\"\"Get the error message when the given choice is invalid.\n@@ -482,15 +568,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n \n         .. versionadded:: 8.2\n         \"\"\"\n-        choices_str = \", \".join(map(repr, self._normalized_mapping(ctx=ctx).values()))\n-        return ngettext(\n-            \"{value!r} is not {choice}.\",\n-            \"{value!r} is not one of {choices}.\",\n-            len(self.choices),\n-        ).format(value=value, choice=choices_str, choices=choices_str)\n+        return self._format_invalid_choice_message(\n+            value=value, ctx=ctx, choices=self.get_choices(ctx)\n+        )\n \n     def __repr__(self) -> str:\n-        return _(\"Choice({choices})\").format(choices=list(self.choices))\n+        if self._choices_callable is not None:\n+            return f\"Choice({self._choices_callable!r})\"\n+\n+        return _(\"Choice({choices})\").format(choices=list(self._choices))\n \n     def shell_complete(\n         self, ctx: Context, param: Parameter, incomplete: str\n@@ -505,7 +591,9 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):\n         \"\"\"\n         from click.shell_completion import CompletionItem\n \n-        str_choices = [self.normalize_choice(choice, ctx) for choice in self.choices]\n+        str_choices = [\n+            self.normalize_choice(choice, ctx) for choice in self.get_choices(ctx)\n+        ]\n         if self.case_sensitive:\n             matched = (c for c in str_choices if c.startswith(incomplete))\n         else:\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.421,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 49,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 49,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 49,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
+  "G9": {
+    "interaction_untested": [],
+    "passed": true,
+    "tests_per_requirement": {
+      "R1": 7,
+      "R10": 3,
+      "R11": 3,
+      "R12": 3,
+      "R2": 5,
+      "R3": 2,
+      "R4": 4,
+      "R5": 5,
+      "R6": 1,
+      "R7": 2,
+      "R8": 12,
+      "R9": 3
+    },
+    "unknown_ids": [],
+    "untagged_tests": [],
+    "untested_requirements": []
+  },
+  "T1": {
+    "graded": 6,
+    "killed": 5,
+    "killed_by_f2p": 5,
+    "mutants": [
+      {
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_help_and_prompt"
+        ],
+        "file": "src/click/termui.py",
+        "hunk": 1,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.9795918367346939,
+        "seconds": 31.5,
+        "status": "graded"
+      },
+      {
+        "file": "src/click/types.py",
+        "hunk": 1,
+        "status": "non_behavioural"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_argument_metavar_uses_resolved_values",
+          "tests/test_choice_callable_choices.py::test_bash_completion_example",
+          "tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[bound_method]",
+          "tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[callable_instance]",
+          "tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[function]",
+          "tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[lambda]",
+          "tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[partial]",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[argv_eager]",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[argv_not_eager]",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[default_eager]",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[default_not_eager]",
+          "tests/test_choice_callable_choices.py::test_context_info_dict_resolves_choices",
+          "tests/test_choice_callable_choices.py::test_direct_prompt_resolves_against_active_context",
+          "tests/test_choice_callable_choices.py::test_examples_error_and_help",
+          "tests/test_choice_callable_choices.py::test_get_choices_calls_callable_lazily_with_ctx_rules",
+          "tests/test_choice_callable_choices.py::test_get_choices_propagates_callable_exception",
+          "tests/test_choice_callable_choices.py::test_group_info_dict_uses_sub_context",
+          "tests/test_choice_callable_choices.py::test_help_metavar_uses_rendering_context",
+          "tests/test_choice_callable_choices.py::test_invalid_and_missing_messages_list_resolved_values",
+          "tests/test_choice_callable_choices.py::test_invalid_choice_message_singular_and_empty",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[callable_and_iterable]",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[enum_class]",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[generator]",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[list]",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[tuple]",
+          "tests/test_choice_callable_choices.py::test_normalisation_applies_to_resolved_values",
+          "tests/test_choice_callable_choices.py::test_option_prompt_hint_and_validation",
+          "tests/test_choice_callable_choices.py::test_prompt_example",
+          "tests/test_choice_callable_choices.py::test_shell_completion_offers_resolved_values",
+          "tests/test_choice_callable_choices.py::test_shell_completion_subcommand_uses_parent_params",
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_convert_and_messages",
+          "tests/test_choice_callable_choices.py::test_subcommand_callable_sees_parent_params",
+          "tests/test_choice_callable_choices.py::test_type_info_dict_and_choices_attribute_follow_active_context",
+          "tests/test_choice_callable_choices.py::test_value_validated_against_command_context[fruit_leek]",
+          "tests/test_choice_callable_choices.py::test_value_validated_against_command_context[fruit_pear]",
+          "tests/test_choice_callable_choices.py::test_value_validated_against_command_context[veg_leek]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-envvar]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-envvar]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-envvar]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-envvar]"
+        ],
+        "file": "src/click/types.py",
+        "hunk": 2,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 64,
+        "reward": 0.0,
+        "seconds": 88.86,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_argument_metavar_uses_resolved_values",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[argv_not_eager]",
+          "tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[default_not_eager]",
+          "tests/test_choice_callable_choices.py::test_direct_prompt_resolves_against_active_context",
+          "tests/test_choice_callable_choices.py::test_examples_error_and_help",
+          "tests/test_choice_callable_choices.py::test_help_metavar_uses_rendering_context",
+          "tests/test_choice_callable_choices.py::test_invalid_and_missing_messages_list_resolved_values",
+          "tests/test_choice_callable_choices.py::test_invalid_choice_message_singular_and_empty",
+          "tests/test_choice_callable_choices.py::test_normalisation_applies_to_resolved_values",
+          "tests/test_choice_callable_choices.py::test_option_prompt_hint_and_validation",
+          "tests/test_choice_callable_choices.py::test_prompt_example",
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_convert_and_messages",
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_help_and_prompt",
+          "tests/test_choice_callable_choices.py::test_subcommand_callable_sees_parent_params",
+          "tests/test_choice_callable_choices.py::test_value_validated_against_command_context[fruit_leek]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-envvar]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default_map]",
+          "tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-envvar]"
+        ],
+        "file": "src/click/types.py",
+        "hunk": 3,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 45,
+        "reward": 0.0,
+        "seconds": 67.08,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [],
+        "file": "src/click/types.py",
+        "hunk": 4,
+        "killed": false,
+        "killed_by": "none",
+        "regression_not_passed_count": 0,
+        "reward": 1.0,
+        "seconds": 51.54,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_convert_and_messages"
+        ],
+        "file": "src/click/types.py",
+        "hunk": 5,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.9795918367346939,
+        "seconds": 19.03,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_bash_completion_example",
+          "tests/test_choice_callable_choices.py::test_shell_completion_offers_resolved_values",
+          "tests/test_choice_callable_choices.py::test_shell_completion_subcommand_uses_parent_params",
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_convert_and_messages"
+        ],
+        "file": "src/click/types.py",
+        "hunk": 6,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.9183673469387755,
+        "seconds": 34.99,
+        "status": "graded"
+      }
+    ],
+    "non_behavioural": 1,
+    "passed": false
+  },
+  "T3": {
+    "invalid_variants": 0,
+    "killed_not_by_linked_test": 0,
+    "meta": {
+      "cost_usd": 0.4127776,
+      "duration_ms": 35667,
+      "input_tokens": 42830,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 2,
+      "output_tokens": 3760,
+      "seconds": 36.4
+    },
+    "passed": true,
+    "survivors": 0,
+    "valid_variants": 6,
+    "variants": [
+      {
+        "description": "get_choices prefers the active context over an explicitly passed ctx, so a passed Context is ignored whenever another context is active.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_get_choices_calls_callable_lazily_with_ctx_rules"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R1",
+        "reward": 0.9795918367346939,
+        "seconds": 20.15,
+        "status": "graded",
+        "variant": 1
+      },
+      {
+        "description": "Callable detection only excludes lists/tuples, so an Enum class (callable and iterable) is treated as a lazy callable instead of being iterated.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[callable_and_iterable]",
+          "tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[enum_class]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 21,
+        "requirement": "R2",
+        "reward": 0.0,
+        "seconds": 18.1,
+        "status": "graded",
+        "variant": 2
+      },
+      {
+        "description": "get_metavar reads the choices attribute instead of get_choices(ctx), so subclasses overriding get_choices show their original choices in help.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_argument_metavar_uses_resolved_values",
+          "tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_help_and_prompt"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R3",
+        "reward": 0.9591836734693877,
+        "seconds": 22.88,
+        "status": "graded",
+        "variant": 3
+      },
+      {
+        "description": "Plural selection counts entries from the joined string; when no choices are resolved this counts 1 and yields the singular \"'apple' is not .\" wording.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_invalid_choice_message_singular_and_empty"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R7",
+        "reward": 0.9795918367346939,
+        "seconds": 21.43,
+        "status": "graded",
+        "variant": 4
+      },
+      {
+        "description": "shell_complete resolves choices without passing the completion context; during completion no context is active so the callable gets None and always offers the default set.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_bash_completion_example",
+          "tests/test_choice_callable_choices.py::test_shell_completion_offers_resolved_values",
+          "tests/test_choice_callable_choices.py::test_shell_completion_subcommand_uses_parent_params"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R10",
+        "reward": 0.9387755102040817,
+        "seconds": 13.65,
+        "status": "graded",
+        "variant": 5
+      },
+      {
+        "description": "Resolved callable values are coerced to strings, so enum members returned by the callable cannot be selected by name and the callback would not receive the original member.",
+        "feature_not_passed": [
+          "tests/test_choice_callable_choices.py::test_normalisation_applies_to_resolved_values"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R4",
+        "reward": 0.9795918367346939,
+        "seconds": 13.66,
+        "status": "graded",
+        "variant": 6
+      }
+    ]
+  }
+}

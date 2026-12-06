@@ -1,0 +1,343 @@
+{
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 31,
+    "passed": false,
+    "unstated_exit_codes": [
+      1
+    ],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 0,
+    "passed": true,
+    "private_names_leaked": [],
+    "shared_12grams_tests_vs_examples": 300,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 2
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.2201472,
+      "duration_ms": 36920,
+      "input_tokens": 115388,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 14,
+      "output_tokens": 4002,
+      "outside_paths": [],
+      "seconds": 37.8,
+      "tool_calls": 13
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..94486f0 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -144,21 +144,43 @@ def augment_usage_errors(\n         raise\n \n \n+_PARAM_PROCESSING_ORDERS = (\"invocation\", \"declaration\")\n+\n+\n+def _check_param_processing_order(order: t.Any) -> None:\n+    if not isinstance(order, str) or order not in _PARAM_PROCESSING_ORDERS:\n+        raise ValueError(\n+            f\"Invalid param_processing_order {order!r}.\"\n+            \" Expected 'invocation' or 'declaration'.\"\n+        )\n+\n+\n def iter_params_for_processing(\n     invocation_order: cabc.Sequence[Parameter],\n     declaration_order: cabc.Sequence[Parameter],\n+    order: t.Literal[\"invocation\", \"declaration\"] = \"invocation\",\n ) -> list[Parameter]:\n     \"\"\"Returns all declared parameters in the order they should be processed.\n \n-    The declared parameters are re-shuffled depending on the order in which\n-    they were invoked, as well as the eagerness of each parameters.\n+    With the default ``\"invocation\"`` order, the declared parameters are\n+    re-shuffled depending on the order in which they were invoked, as well as\n+    the eagerness of each parameters. The invocation order takes precedence\n+    over the declaration order. I.e. the order in which the user provided them\n+    to the CLI is respected.\n \n-    The invocation order takes precedence over the declaration order. I.e. the\n-    order in which the user provided them to the CLI is respected.\n+    With the ``\"declaration\"`` order, eager parameters come first, and\n+    otherwise the declaration order is kept. ``invocation_order`` is ignored.\n \n     This behavior and its effect on callback evaluation is detailed at:\n     https://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order\n+\n+    .. versionchanged:: 8.6\n+        Added the ``order`` parameter.\n     \"\"\"\n+    _check_param_processing_order(order)\n+\n+    if order == \"declaration\":\n+        return sorted(declaration_order, key=lambda item: not item.is_eager)\n \n     def sort_key(item: Parameter) -> tuple[bool, float]:\n         try:\n@@ -280,6 +302,15 @@ class Context:\n         value is not set, it defaults to the value from the parent\n         context. ``Command.show_default`` overrides this default for the\n         specific command.\n+    :param param_processing_order: The order in which parameters are\n+        processed. ``\"invocation\"`` (the default) processes eager\n+        parameters first, then parameters in the order the user provided\n+        them, then the rest. ``\"declaration\"`` processes eager parameters\n+        first, then the rest, each in declaration order. If not set, it\n+        defaults to the value from the parent context.\n+\n+    .. versionchanged:: 8.6\n+        Added the ``param_processing_order`` parameter.\n \n     .. versionchanged:: 8.2\n         The ``protected_args`` attribute is deprecated and will be removed in\n@@ -336,6 +367,7 @@ class Context:\n     auto_envvar_prefix: str | None\n     color: bool | None\n     show_default: bool | None\n+    param_processing_order: t.Literal[\"invocation\", \"declaration\"]\n     _close_callbacks: list[t.Callable[[], t.Any]]\n     _depth: int\n     _parameter_source: dict[str, ParameterSource]\n@@ -360,6 +392,8 @@ class Context:\n         token_normalize_func: t.Callable[[str], str] | None = None,\n         color: bool | None = None,\n         show_default: bool | None = None,\n+        param_processing_order: t.Literal[\"invocation\", \"declaration\"]\n+        | None = None,\n     ) -> None:\n         #: the parent context or `None` if none exists.\n         self.parent = parent\n@@ -507,6 +541,20 @@ class Context:\n         #: Show option default values when formatting help text.\n         self.show_default = show_default\n \n+        if param_processing_order is None:\n+            if parent is not None:\n+                param_processing_order = parent.param_processing_order\n+            else:\n+                param_processing_order = \"invocation\"\n+        else:\n+            _check_param_processing_order(param_processing_order)\n+\n+        #: The order in which parameters are processed, either\n+        #: ``\"invocation\"`` or ``\"declaration\"``.\n+        #:\n+        #: .. versionadded:: 8.6\n+        self.param_processing_order = param_processing_order\n+\n         self._close_callbacks = []\n         self._depth = 0\n         self._parameter_source = {}\n@@ -1371,7 +1419,9 @@ class Command:\n         parser = self.make_parser(ctx)\n         opts, args, param_order = parser.parse_args(args=args)\n \n-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):\n+        for param in iter_params_for_processing(\n+            param_order, self.get_params(ctx), ctx.param_processing_order\n+        ):\n             _, args = param.handle_parse_result(ctx, opts, args)\n \n         # We now have all parameters' values into `ctx.params`, but the data may contain\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.661,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 19,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 19,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 19,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
+  "G9": {
+    "interaction_untested": [],
+    "passed": true,
+    "tests_per_requirement": {
+      "R1": 2,
+      "R10": 1,
+      "R2": 6,
+      "R3": 1,
+      "R4": 3,
+      "R5": 1,
+      "R6": 1,
+      "R7": 4,
+      "R8": 3,
+      "R9": 1
+    },
+    "unknown_ids": [],
+    "untagged_tests": [],
+    "untested_requirements": []
+  },
+  "T1": {
+    "graded": 4,
+    "killed": 4,
+    "killed_by_f2p": 4,
+    "mutants": [
+      {
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]",
+          "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged",
+          "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params",
+          "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+          "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner",
+          "tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument",
+          "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option",
+          "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways",
+          "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 1,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1187,
+        "reward": 0.0,
+        "seconds": 63.16,
+        "status": "graded"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 2,
+        "status": "non_behavioural"
+      },
+      {
+        "file": "src/click/core.py",
+        "hunk": 3,
+        "status": "non_behavioural"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]",
+          "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged",
+          "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params",
+          "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+          "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner",
+          "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option",
+          "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways",
+          "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 4,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1321,
+        "reward": 0.0,
+        "seconds": 90.9,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]",
+          "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged",
+          "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params",
+          "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+          "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner",
+          "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option",
+          "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways",
+          "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 5,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 1187,
+        "reward": 0.0,
+        "seconds": 58.11,
+        "status": "graded"
+      },
+      {
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]",
+          "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]",
+          "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params",
+          "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+          "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+          "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option",
+          "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways",
+          "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback",
+          "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+        ],
+        "file": "src/click/core.py",
+        "hunk": 6,
+        "killed": true,
+        "killed_by": "f2p",
+        "regression_not_passed_count": 0,
+        "reward": 0.2631578947368421,
+        "seconds": 31.04,
+        "status": "graded"
+      }
+    ],
+    "non_behavioural": 2,
+    "passed": true
+  },
+  "T3": {
+    "invalid_variants": 0,
+    "killed_not_by_linked_test": 0,
+    "meta": {
+      "cost_usd": 0.5049536,
+      "duration_ms": 22847,
+      "input_tokens": 57452,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 2,
+      "output_tokens": 2520,
+      "seconds": 23.9
+    },
+    "passed": true,
+    "survivors": 0,
+    "valid_variants": 6,
+    "variants": [
+      {
+        "description": "A context created without its own setting always falls back to \"invocation\" and never inherits the parent's value. A subcommand under a group set to declaration mode therefore runs in invocation mode.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order",
+          "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R8",
+        "reward": 0.8421052631578947,
+        "seconds": 29.75,
+        "status": "graded",
+        "variant": 1
+      },
+      {
+        "description": "Declaration mode returns parameters strictly in declaration order and ignores is_eager. An eager option declared after a non-eager one now runs second.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups",
+          "tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R3",
+        "reward": 0.8947368421052632,
+        "seconds": 22.78,
+        "status": "graded",
+        "variant": 2
+      },
+      {
+        "description": "The Context constructor no longer checks the value. An invalid value is only caught later, during parsing in iter_params_for_processing. So click.Context(cmd, param_processing_order='random') creates the context instead of raising ValueError.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]",
+          "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R4",
+        "reward": 0.8947368421052632,
+        "seconds": 15.86,
+        "status": "graded",
+        "variant": 3
+      },
+      {
+        "description": "iter_params_for_processing no longer checks the order argument. An unknown value like 'random' silently falls through to the invocation-order sort instead of raising ValueError.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R10",
+        "reward": 0.9473684210526315,
+        "seconds": 21.82,
+        "status": "graded",
+        "variant": 4
+      },
+      {
+        "description": "Declaration mode always moves the automatic help option to the front of the eager group. With --help and --version both given, help is processed before the declared version option and the help page is printed.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R5",
+        "reward": 0.9473684210526315,
+        "seconds": 18.49,
+        "status": "graded",
+        "variant": 5
+      },
+      {
+        "description": "A root context created without the setting stores None instead of \"invocation\". parse_args treats None as invocation order, so parsing behaves the same, but reading ctx.param_processing_order on a default root context returns None.",
+        "feature_not_passed": [
+          "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged",
+          "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R1",
+        "reward": 0.8947368421052632,
+        "seconds": 22.42,
+        "status": "graded",
+        "variant": 6
+      }
+    ]
+  }
+}

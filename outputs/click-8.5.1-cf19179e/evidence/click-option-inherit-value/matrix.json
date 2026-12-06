@@ -1,0 +1,226 @@
+{
+  "g15": {
+    "nop": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "oracle": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "g8": {
+    "lint": {
+      "clean": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    "passed": true,
+    "runs": [
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-1/2026-12-06__15-34-27/click-option-inherit-value__MZRDpeQ/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 73.5
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-2/2026-12-06__15-35-43/click-option-inherit-value__FcaqSZK/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 71.3
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-arm64-3/2026-12-06__15-36-38/click-option-inherit-value__ob9cUNE/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 54.9
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 31,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-1/2026-12-06__15-37-32/click-option-inherit-value__hyC7ubu/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 53.3
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 31,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-2/2026-12-06__15-38-30/click-option-inherit-value__Gd5KPBg/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 58.5
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 31,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-arm64-3/2026-12-06__15-39-29/click-option-inherit-value__TvBSPPu/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 67.2
+      },
+      {
+        "agent": "nop",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/nop-amd64-1/2026-12-06__15-40-34/click-option-inherit-value__SXJCbUm/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 104.1
+      },
+      {
+        "agent": "oracle",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s43-b2/packages/click-option-inherit-value -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 31,
+          "feature_total": 31,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s43-b2/evidence/click-option-inherit-value/harbor/oracle-amd64-1/2026-12-06__15-42-20/click-option-inherit-value__p36XPLB/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 96.9
+      }
+    ]
+  },
+  "parity": {
+    "fast": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "harbor": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "ok": true
+  },
+  "runner_sha_ok": true,
+  "valid": true
+}

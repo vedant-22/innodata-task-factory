@@ -1,0 +1,224 @@
+{
+  "active_minutes": 14.8,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 1
+  },
+  "base_failures": {
+    "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[default_map]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_callback_sees_source_of_earlier_option[envvar]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_chain_group_subcommands_inherit_declaration_order": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_context_attribute_values_and_default_unchanged": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'param_processing_order'",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_declaration_order_includes_arguments_and_untyped_params": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_eager_first_then_declaration_order_within_groups": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_example_cross_validation_declaration_order": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_example_subcommand_inherits_and_sees_default_source": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[int5]": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_invalid_value_on_context_raises[random]": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_invalid_value_via_context_settings_in_runner": {
+      "class": "missing_surface",
+      "message": "assert False\n +  where False = isinstance(TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\"), ValueError)\n +    where TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\") = <Result TypeError(\"Context.__init__() got an un",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_iter_params_for_processing_order_argument": {
+      "class": "missing_surface",
+      "message": "TypeError: iter_params_for_processing() got an unexpected keyword argument 'order'",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_multiple_option_processed_once_after_earlier_option": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_prompt_for_earlier_option_before_later_callback": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_required_check_of_earlier_param_happens_before_later_callback": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_subcommand_overrides_inherited_setting_both_ways": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_type_conversion_of_earlier_param_happens_before_later_callback": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_param_processing_order_setting.py::test_version_option_wins_over_auto_help_in_declaration_mode": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'param_processing_order'\")>.exit_code",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g1c4",
+  "counts": {
+    "f2p": 19,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--high': must be at least 5.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--high': must be at least 5.\n"
+      },
+      "title": "Cross-parameter validation independent of typed order"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "cli, version 1.0\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "cli, version 1.0\n"
+      },
+      "title": "Declared version option wins over automatic help"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "Low: 2\nlow seen by --high: 2\n2..9\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Low: 2\nlow seen by --high: 2\n2..9\n"
+      },
+      "title": "Prompt for an earlier option happens before a later callback"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'param_processing_order'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "order: declaration\nfirst source: DEFAULT\na x\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "order: declaration\nfirst source: DEFAULT\na x\n"
+      },
+      "title": "Subcommand inherits the setting and sees parameter sources"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "is_eager ordering",
+        "automatic --help option and version_option eager callbacks",
+        "parameter callbacks reading ctx.params",
+        "ctx.get_parameter_source inside callbacks",
+        "prompt=True options driven by CliRunner input",
+        "context inheritance to subcommands and context_settings override",
+        "repeated multiple=True options in the invocation order list",
+        "chained groups"
+      ],
+      "interface_kind": "new context setting",
+      "mechanism": "dispatch or lifecycle protocol",
+      "predicted_phase": "conversion and validation"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "context_setting": [
+        "Context.__init__(param_processing_order)"
+      ],
+      "kwarg": [
+        "iter_params_for_processing(order)"
+      ]
+    },
+    "interface_kind": "new context setting",
+    "mechanism": "dispatch or lifecycle protocol",
+    "phase": "dispatch and lifecycle",
+    "phase_profile": {
+      "dispatch and lifecycle": 66
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "additive"
+  },
+  "package_dir": "runs/click-cf19179e-s43-b2/packages/click-param-processing-order-setting",
+  "quarantined": [],
+  "repair_calls": 0,
+  "routes": [],
+  "task_id": "click-param-processing-order-setting"
+}

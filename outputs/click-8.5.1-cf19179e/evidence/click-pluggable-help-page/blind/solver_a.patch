@@ -1,0 +1,176 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..d5de2a4 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -12,6 +12,7 @@ from .core import Command as Command
+ from .core import CommandCollection as CommandCollection
+ from .core import Context as Context
+ from .core import Group as Group
++from .core import HelpPage as HelpPage
+ from .core import Option as Option
+ from .core import Parameter as Parameter
+ from .core import ParameterSource as ParameterSource
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..c66bd10 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -957,6 +957,58 @@ class Context:
+         return self._parameter_source.get(name)
+ 
+ 
++class HelpPage:
++    """The help page of one command in one context. Owns the layout of the
++    page; each section delegates to the corresponding ``format_*`` method of
++    the command by default, so the base class renders Click's default help.
++
++    Select a page class with the ``custom_help`` parameter of a command or
++    group, and pass keyword settings to it with ``custom_help_settings``.
++
++    :param command: The command being rendered.
++    :param ctx: The context of the command.
++    :param settings: Keyword settings for the page.
++    """
++
++    def __init__(self, command: Command, ctx: Context, **settings: t.Any) -> None:
++        #: The command being rendered.
++        self.command = command
++        #: The context of the command.
++        self.ctx = ctx
++        #: The keyword settings passed to the page.
++        self.settings: dict[str, t.Any] = dict(settings)
++
++    def format_help(self, formatter: HelpFormatter) -> None:
++        """Writes the whole help page into the formatter."""
++        self.format_usage(formatter)
++        self.format_help_text(formatter)
++        self.format_arguments(formatter)
++        self.format_options(formatter)
++        self.format_epilog(formatter)
++
++    def format_usage(self, formatter: HelpFormatter) -> None:
++        """Writes the usage line into the formatter."""
++        self.command.format_usage(self.ctx, formatter)
++
++    def format_help_text(self, formatter: HelpFormatter) -> None:
++        """Writes the command's help text into the formatter."""
++        self.command.format_help_text(self.ctx, formatter)
++
++    def format_arguments(self, formatter: HelpFormatter) -> None:
++        """Writes the positional arguments section into the formatter."""
++        self.command.format_arguments(self.ctx, formatter)
++
++    def format_options(self, formatter: HelpFormatter) -> None:
++        """Writes the options section into the formatter. For a group this
++        also writes the commands listing.
++        """
++        self.command.format_options(self.ctx, formatter)
++
++    def format_epilog(self, formatter: HelpFormatter) -> None:
++        """Writes the epilog into the formatter."""
++        self.command.format_epilog(self.ctx, formatter)
++
++
+ class Command:
+     """Commands are the basic building block of command line interfaces in
+     Click.  A basic command handles command line parsing and might dispatch
+@@ -1032,6 +1084,8 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    custom_help: type[HelpPage] | None
++    custom_help_settings: cabc.Mapping[str, t.Any]
+ 
+     def __init__(
+         self,
+@@ -1047,7 +1101,14 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        custom_help: type[HelpPage] | None = None,
++        custom_help_settings: cabc.Mapping[str, t.Any] | None = None,
+     ) -> None:
++        if custom_help is not None and not (
++            isinstance(custom_help, type) and issubclass(custom_help, HelpPage)
++        ):
++            raise TypeError("'custom_help' must be a subclass of 'HelpPage'.")
++
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+         #: with this information.  You should instead use the
+@@ -1076,6 +1137,13 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: The help page class used to render help for this command and,
++        #: through the context chain, for subcommands that don't set one.
++        self.custom_help = custom_help
++        #: Keyword settings passed to the help page class.
++        self.custom_help_settings = (
++            custom_help_settings if custom_help_settings is not None else {}
++        )
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1097,9 +1165,46 @@ class Command:
+         Calls :meth:`format_usage` internally.
+         """
+         formatter = ctx.make_formatter()
+-        self.format_usage(ctx, formatter)
++        page = self._make_help_page(ctx)
++
++        if page is not None:
++            page.format_usage(formatter)
++        else:
++            self.format_usage(ctx, formatter)
++
+         return formatter.getvalue().rstrip("\n")
+ 
++    def _make_help_page(self, ctx: Context) -> HelpPage | None:
++        """Build the help page for this command in the given context, using
++        the nearest ``custom_help`` on the context chain. Returns ``None`` if
++        no command on the chain sets one.
++        """
++        # Commands from this command up to the root, nearest first.
++        commands: list[Command] = [self]
++        parent = ctx.parent
++
++        while parent is not None:
++            commands.append(parent.command)
++            parent = parent.parent
++
++        for index, command in enumerate(commands):
++            page_class = getattr(command, "custom_help", None)
++
++            if page_class is not None:
++                break
++        else:
++            return None
++
++        settings: dict[str, t.Any] = {}
++
++        for command in reversed(commands[: index + 1]):
++            command_settings = getattr(command, "custom_help_settings", None)
++
++            if command_settings:
++                settings.update(command_settings)
++
++        return page_class(self, ctx, **settings)
++
+     def get_params(self, ctx: Context) -> list[Parameter]:
+         params = self.params
+         help_option = self.get_help_option(ctx)
+@@ -1237,7 +1342,13 @@ class Command:
+         Calls :meth:`format_help` internally.
+         """
+         formatter = ctx.make_formatter()
+-        self.format_help(ctx, formatter)
++        page = self._make_help_page(ctx)
++
++        if page is not None:
++            page.format_help(formatter)
++        else:
++            self.format_help(ctx, formatter)
++
+         return formatter.getvalue().rstrip("\n")
+ 
+     def get_short_help_str(self, limit: int = 45) -> str:

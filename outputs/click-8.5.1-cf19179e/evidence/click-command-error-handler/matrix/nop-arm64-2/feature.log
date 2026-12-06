@@ -1,0 +1,536 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF [ 88%]
+FFFFFFF.F                                                                [100%]
+=================================== FAILURES ===================================
+_________ test_handler_called_once_with_failing_context_and_exception __________
+tests/test_command_error_handler.py:27: in test_handler_called_once_with_failing_context_and_exception
+    assert cli.error_handler(ValueError)(on_error) is on_error
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_decorator_returns_plain_function_for_stacking_and_reuse _________
+tests/test_command_error_handler.py:76: in test_decorator_returns_plain_function_for_stacking_and_reuse
+    assert two.error_handler(ValueError)(shared) is shared
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+____ test_most_specific_class_in_mro_wins[KeyError-KeyError-generic_first] _____
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+____ test_most_specific_class_in_mro_wins[KeyError-KeyError-specific_first] ____
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__ test_most_specific_class_in_mro_wins[IndexError-LookupError-generic_first] __
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_ test_most_specific_class_in_mro_wins[IndexError-LookupError-specific_first] __
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+___ test_most_specific_class_in_mro_wins[ValueError-Exception-generic_first] ___
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__ test_most_specific_class_in_mro_wins[ValueError-Exception-specific_first] ___
+tests/test_command_error_handler.py:136: in test_most_specific_class_in_mro_wins
+    cli.error_handler(cls)(make_handler(cls.__name__))
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+______________ test_example_most_specific_handler_sets_exit_code _______________
+tests/test_command_error_handler.py:157: in test_example_most_specific_handler_sets_exit_code
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________________ test_multiple_classes_and_replacement _____________________
+tests/test_command_error_handler.py:197: in test_multiple_classes_and_replacement
+    @cli.error_handler(KeyError, ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+____________ test_group_handler_receives_failing_subcommand_context ____________
+tests/test_command_error_handler.py:240: in test_group_handler_receives_failing_subcommand_context
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________________ test_nearest_command_with_a_match_wins ____________________
+tests/test_command_error_handler.py:270: in test_nearest_command_with_a_match_wins
+    @sub.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_______________ test_lookup_walks_parent_contexts_up_to_the_root _______________
+tests/test_command_error_handler.py:308: in test_lookup_walks_parent_contexts_up_to_the_root
+    leaf.error_handler(TypeError)(make_handler("leaf"))
+    ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_______ test_subcommand_handler_not_used_for_sibling_or_parent_callback ________
+tests/test_command_error_handler.py:352: in test_subcommand_handler_not_used_for_sibling_or_parent_callback
+    @sub.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+___________ test_result_callback_receives_handler_value[subcommand] ____________
+tests/test_command_error_handler.py:389: in test_result_callback_receives_handler_value
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+______________ test_result_callback_receives_handler_value[group] ______________
+tests/test_command_error_handler.py:389: in test_result_callback_receives_handler_value
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_______ test_group_callback_failure_is_handled_and_subcommand_still_runs _______
+tests/test_command_error_handler.py:411: in test_group_callback_failure_is_handled_and_subcommand_still_runs
+    @sub.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_______ test_invoke_without_command_uses_handler_value[result_callback] ________
+tests/test_command_error_handler.py:448: in test_invoke_without_command_uses_handler_value
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+______ test_invoke_without_command_uses_handler_value[no_result_callback] ______
+tests/test_command_error_handler.py:448: in test_invoke_without_command_uses_handler_value
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_______________ test_result_callback_exception_is_not_dispatched _______________
+tests/test_command_error_handler.py:487: in test_result_callback_exception_is_not_dispatched
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________ test_chain_example_handler_value_lands_in_result_list _____________
+tests/test_command_error_handler.py:510: in test_chain_example_handler_value_lands_in_result_list
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_____________________ test_chain_stops_when_handler_raises _____________________
+tests/test_command_error_handler.py:559: in test_chain_stops_when_handler_raises
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________________ test_handler_raising_click_exception_is_shown _________________
+tests/test_command_error_handler.py:597: in test_handler_raising_click_exception_is_shown
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________________ test_handler_calling_ctx_exit_sets_exit_code _________________
+tests/test_command_error_handler.py:619: in test_handler_calling_ctx_exit_sets_exit_code
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+___________ test_exception_raised_by_handler_is_not_dispatched_again ___________
+tests/test_command_error_handler.py:643: in test_exception_raised_by_handler_is_not_dispatched_again
+    @sub.error_handler(KeyError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_reraising_handler_behaves_like_no_handler[value_error] __________
+tests/test_command_error_handler.py:709: in test_reraising_handler_behaves_like_no_handler
+    cli, raised, calls = build(with_handler=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:699: in build
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_______ test_reraising_handler_behaves_like_no_handler[click_exception] ________
+tests/test_command_error_handler.py:709: in test_reraising_handler_behaves_like_no_handler
+    cli, raised, calls = build(with_handler=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:699: in build
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_________ test_reraising_handler_behaves_like_no_handler[usage_error] __________
+tests/test_command_error_handler.py:709: in test_reraising_handler_behaves_like_no_handler
+    cli, raised, calls = build(with_handler=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:699: in build
+    @cli.error_handler(Exception)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________ test_usage_error_from_handler_gets_failing_context[subcommand] ________
+tests/test_command_error_handler.py:741: in test_usage_error_from_handler_gets_failing_context
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__________ test_usage_error_from_handler_gets_failing_context[group] ___________
+tests/test_command_error_handler.py:741: in test_usage_error_from_handler_gets_failing_context
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________ test_exit_abort_and_base_exceptions_bypass_handlers[ctx_exit] _________
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+______ test_exit_abort_and_base_exceptions_bypass_handlers[exit_subclass] ______
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_______ test_exit_abort_and_base_exceptions_bypass_handlers[raise_abort] _______
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________ test_exit_abort_and_base_exceptions_bypass_handlers[ctx_abort] ________
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_____ test_exit_abort_and_base_exceptions_bypass_handlers[abort_subclass] ______
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+___ test_exit_abort_and_base_exceptions_bypass_handlers[keyboard_interrupt] ____
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_______ test_exit_abort_and_base_exceptions_bypass_handlers[system_exit] _______
+tests/test_command_error_handler.py:814: in test_exit_abort_and_base_exceptions_bypass_handlers
+    cli, calls = build(with_handlers=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:806: in build
+    command.error_handler(Exception)(record)
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________________ test_unmatched_exception_propagates_unchanged _________________
+tests/test_command_error_handler.py:842: in test_unmatched_exception_propagates_unchanged
+    @sub.error_handler(KeyError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____________ test_parse_errors_are_not_dispatched[unknown_option] _____________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+___________ test_parse_errors_are_not_dispatched[unknown_sub_option] ___________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________ test_parse_errors_are_not_dispatched[missing_argument] ____________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________________ test_parse_errors_are_not_dispatched[bad_int] _________________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_____________ test_parse_errors_are_not_dispatched[param_callback] _____________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________ test_parse_errors_are_not_dispatched[unknown_command] _____________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________ test_parse_errors_are_not_dispatched[missing_command] _____________
+tests/test_command_error_handler.py:932: in test_parse_errors_are_not_dispatched
+    cli, calls, raised = build(with_handlers=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_command_error_handler.py:924: in build
+    command.error_handler(Exception)(make_handler("Exception"))
+    ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+____________ test_example_usage_error_carries_context_and_reraises _____________
+tests/test_command_error_handler.py:954: in test_example_usage_error_carries_context_and_reraises
+    @cli.error_handler(click.UsageError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[reraise-UsageError] _
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[reraise-ClickException] _
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[reraise-Exception] _
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[return-UsageError] _
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[return-ClickException] _
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_ test_usage_error_from_callback_has_context_before_handler[return-Exception] __
+tests/test_command_error_handler.py:998: in test_usage_error_from_callback_has_context_before_handler
+    @cli.error_handler(classes[handled_class])
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+______________ test_example_handler_runs_before_context_is_closed ______________
+tests/test_command_error_handler.py:1032: in test_example_handler_runs_before_context_is_closed
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+________ test_cleanup_runs_after_handler_returns[subcommand-standalone] ________
+tests/test_command_error_handler.py:1071: in test_cleanup_runs_after_handler_returns
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+______ test_cleanup_runs_after_handler_returns[subcommand-not_standalone] ______
+tests/test_command_error_handler.py:1071: in test_cleanup_runs_after_handler_returns
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__________ test_cleanup_runs_after_handler_returns[group-standalone] ___________
+tests/test_command_error_handler.py:1071: in test_cleanup_runs_after_handler_returns
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+________ test_cleanup_runs_after_handler_returns[group-not_standalone] _________
+tests/test_command_error_handler.py:1071: in test_cleanup_runs_after_handler_returns
+    @target.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_________ test_cleanup_runs_once_when_handler_raises[click_exception] __________
+tests/test_command_error_handler.py:1115: in test_cleanup_runs_once_when_handler_raises
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_____________ test_cleanup_runs_once_when_handler_raises[ctx_exit] _____________
+tests/test_command_error_handler.py:1115: in test_cleanup_runs_once_when_handler_raises
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_________ test_cleanup_runs_once_when_handler_raises[other_exception] __________
+tests/test_command_error_handler.py:1115: in test_cleanup_runs_once_when_handler_raises
+    @cli.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+_____ test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-invoke] ______
+tests/test_command_error_handler.py:1142: in test_failure_inside_ctx_invoke_belongs_to_the_caller
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____ test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-forward] _____
+tests/test_command_error_handler.py:1142: in test_failure_inside_ctx_invoke_belongs_to_the_caller
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____ test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-invoke] ______
+tests/test_command_error_handler.py:1142: in test_failure_inside_ctx_invoke_belongs_to_the_caller
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____ test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-forward] _____
+tests/test_command_error_handler.py:1142: in test_failure_inside_ctx_invoke_belongs_to_the_caller
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+___________ test_failure_caught_by_caller_reaches_no_handler[invoke] ___________
+tests/test_command_error_handler.py:1185: in test_failure_caught_by_caller_reaches_no_handler
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__________ test_failure_caught_by_caller_reaches_no_handler[forward] ___________
+tests/test_command_error_handler.py:1185: in test_failure_caught_by_caller_reaches_no_handler
+    @b.error_handler(ValueError)
+     ^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+__________ test_error_handler_rejects_invalid_arguments[no_arguments] __________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+______________ test_error_handler_rejects_invalid_arguments[int] _______________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____________ test_error_handler_rejects_invalid_arguments[string] _____________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_______ test_error_handler_rejects_invalid_arguments[keyboard_interrupt] _______
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_error_handler_rejects_invalid_arguments[base_exception] _________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_______ test_error_handler_rejects_invalid_arguments[exception_instance] _______
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____ test_error_handler_rejects_invalid_arguments[value_error_and_abort] ______
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+______________ test_error_handler_rejects_invalid_arguments[exit] ______________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_____________ test_error_handler_rejects_invalid_arguments[abort] ______________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_error_handler_rejects_invalid_arguments[exit_subclass] __________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_error_handler_rejects_invalid_arguments[abort_subclass] _________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+_________ test_error_handler_rejects_invalid_arguments[bare_decorator] _________
+tests/test_command_error_handler.py:1271: in test_error_handler_rejects_invalid_arguments
+    cli.error_handler(*cases[case])
+    ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Command' object has no attribute 'error_handler'
+___________ test_registration_has_no_effect_until_a_callback_raises ____________
+tests/test_command_error_handler.py:1295: in test_registration_has_no_effect_until_a_callback_raises
+    assert cli.error_handler(Exception)(unusual) is unusual
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Group' object has no attribute 'error_handler'
+______________________________ test_b8a79272c4792 ______________________________
+tests/test_s8a79272c4792.py:6: in test_b8a79272c4792
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_command_error_handler.py::test_handler_called_once_with_failing_context_and_exception
+FAILED tests/test_command_error_handler.py::test_decorator_returns_plain_function_for_stacking_and_reuse
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[KeyError-KeyError-generic_first]
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[KeyError-KeyError-specific_first]
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[IndexError-LookupError-generic_first]
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[IndexError-LookupError-specific_first]
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[ValueError-Exception-generic_first]
+FAILED tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[ValueError-Exception-specific_first]
+FAILED tests/test_command_error_handler.py::test_example_most_specific_handler_sets_exit_code
+FAILED tests/test_command_error_handler.py::test_multiple_classes_and_replacement
+FAILED tests/test_command_error_handler.py::test_group_handler_receives_failing_subcommand_context
+FAILED tests/test_command_error_handler.py::test_nearest_command_with_a_match_wins
+FAILED tests/test_command_error_handler.py::test_lookup_walks_parent_contexts_up_to_the_root
+FAILED tests/test_command_error_handler.py::test_subcommand_handler_not_used_for_sibling_or_parent_callback
+FAILED tests/test_command_error_handler.py::test_result_callback_receives_handler_value[subcommand]
+FAILED tests/test_command_error_handler.py::test_result_callback_receives_handler_value[group]
+FAILED tests/test_command_error_handler.py::test_group_callback_failure_is_handled_and_subcommand_still_runs
+FAILED tests/test_command_error_handler.py::test_invoke_without_command_uses_handler_value[result_callback]
+FAILED tests/test_command_error_handler.py::test_invoke_without_command_uses_handler_value[no_result_callback]
+FAILED tests/test_command_error_handler.py::test_result_callback_exception_is_not_dispatched
+FAILED tests/test_command_error_handler.py::test_chain_example_handler_value_lands_in_result_list
+FAILED tests/test_command_error_handler.py::test_chain_stops_when_handler_raises
+FAILED tests/test_command_error_handler.py::test_handler_raising_click_exception_is_shown
+FAILED tests/test_command_error_handler.py::test_handler_calling_ctx_exit_sets_exit_code
+FAILED tests/test_command_error_handler.py::test_exception_raised_by_handler_is_not_dispatched_again
+FAILED tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[value_error]
+FAILED tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[click_exception]
+FAILED tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[usage_error]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_handler_gets_failing_context[subcommand]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_handler_gets_failing_context[group]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[ctx_exit]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[exit_subclass]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[raise_abort]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[ctx_abort]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[abort_subclass]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[keyboard_interrupt]
+FAILED tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[system_exit]
+FAILED tests/test_command_error_handler.py::test_unmatched_exception_propagates_unchanged
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_option]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_sub_option]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[missing_argument]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[bad_int]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[param_callback]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_command]
+FAILED tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[missing_command]
+FAILED tests/test_command_error_handler.py::test_example_usage_error_carries_context_and_reraises
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-UsageError]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-ClickException]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-Exception]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-UsageError]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-ClickException]
+FAILED tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-Exception]
+FAILED tests/test_command_error_handler.py::test_example_handler_runs_before_context_is_closed
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[subcommand-standalone]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[subcommand-not_standalone]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[group-standalone]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[group-not_standalone]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[click_exception]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[ctx_exit]
+FAILED tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[other_exception]
+FAILED tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-invoke]
+FAILED tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-forward]
+FAILED tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-invoke]
+FAILED tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-forward]
+FAILED tests/test_command_error_handler.py::test_failure_caught_by_caller_reaches_no_handler[invoke]
+FAILED tests/test_command_error_handler.py::test_failure_caught_by_caller_reaches_no_handler[forward]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[no_arguments]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[int]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[string]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[keyboard_interrupt]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[base_exception]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exception_instance]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[value_error_and_abort]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exit]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[abort]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exit_subclass]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[abort_subclass]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[bare_decorator]
+FAILED tests/test_command_error_handler.py::test_registration_has_no_effect_until_a_callback_raises
+FAILED tests/test_s8a79272c4792.py::test_b8a79272c4792 - assert False
+80 failed, 1 passed in 0.89s

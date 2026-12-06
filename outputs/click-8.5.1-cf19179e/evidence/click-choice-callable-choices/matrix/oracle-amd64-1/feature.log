@@ -1,0 +1,10 @@
+..................................................F                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_be19b4ecc4ba4 ______________________________
+tests/test_se19b4ecc4ba4.py:6: in test_be19b4ecc4ba4
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_se19b4ecc4ba4.py::test_be19b4ecc4ba4 - assert False
+1 failed, 50 passed in 0.84s

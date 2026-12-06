@@ -1,0 +1,1 @@
+harbor run -p runs/click-cf19179e-s43-b2/packages/click-strict-default-map -a nop -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-strict-default-map/harbor/nop-arm64-2 --no-delete -y

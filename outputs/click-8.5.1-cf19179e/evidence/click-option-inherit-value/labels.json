@@ -1,0 +1,33 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "environment variables and auto_envvar_prefix",
+      "default_map nested by info_name",
+      "get_parameter_source / set_parameter_source",
+      "prompts (Option.consume_value prompt condition)",
+      "required check and parameter callbacks in process_value",
+      "deprecated-parameter warning in handle_parse_result",
+      "context inheritance across nested groups and chain mode"
+    ],
+    "interface_kind": "new kwarg",
+    "mechanism": "value-source precedence",
+    "predicted_phase": "value sourcing"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "kwarg": [
+      "Option.__init__(inherit_value)",
+      "option(inherit_value)"
+    ]
+  },
+  "interface_kind": "new kwarg",
+  "mechanism": "value-source precedence",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "conversion and validation": 5,
+    "dispatch and lifecycle": 76,
+    "value sourcing": 31
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

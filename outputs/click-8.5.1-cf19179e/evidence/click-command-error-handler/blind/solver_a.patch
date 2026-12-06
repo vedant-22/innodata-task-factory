@@ -1,0 +1,112 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..ef7c2b5 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1076,6 +1076,82 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        self._error_handlers: dict[
++            type[Exception], t.Callable[[Context, Exception], t.Any]
++        ] = {}
++
++    def error_handler(self, *exc_types: type[Exception]) -> t.Callable[[F], F]:
++        """Register a function that handles exceptions of the given
++        classes raised by command callbacks.
++
++        The handler is called as ``handler(ctx, exc)`` with the context of
++        the command whose callback raised and the exception. Its return
++        value is used in place of the callback's return value. It may also
++        raise an exception, which then propagates normally.
++
++        When a callback raises, the handler is looked up on the failing
++        command first and then on the commands of the parent contexts. On
++        each command, the classes of ``type(exc).__mro__`` are checked in
++        order, and the first match is used.
++
++        :param exc_types: One or more :class:`Exception` subclasses. ``Exit``
++            and ``Abort`` are not allowed.
++        """
++        if not exc_types:
++            raise TypeError("error_handler() requires at least one exception class.")
++
++        for exc_type in exc_types:
++            if (
++                not isinstance(exc_type, type)
++                or not issubclass(exc_type, Exception)
++                or issubclass(exc_type, (Exit, Abort))
++            ):
++                raise TypeError(
++                    "error_handler() only accepts Exception subclasses other"
++                    " than Exit and Abort."
++                )
++
++        def decorator(f: F) -> F:
++            if getattr(self, "_error_handlers", None) is None:
++                self._error_handlers = {}
++
++            for exc_type in exc_types:
++                self._error_handlers[exc_type] = f
++
++            return f
++
++        return decorator
++
++    def _find_error_handler(
++        self, ctx: Context, exc: Exception
++    ) -> t.Callable[[Context, Exception], t.Any] | None:
++        """Find the handler for an exception raised by this command's
++        callback, looking at this command and then the commands of the
++        parent contexts.
++        """
++        if isinstance(exc, (Exit, Abort)):
++            return None
++
++        mro = type(exc).__mro__
++        command: t.Any = self
++        node: Context | None = ctx
++
++        while True:
++            handlers = getattr(command, "_error_handlers", None)
++
++            if handlers:
++                for cls in mro:
++                    if cls in handlers:
++                        return t.cast(
++                            "t.Callable[[Context, Exception], t.Any]", handlers[cls]
++                        )
++
++            node = node.parent if node is not None else None
++
++            if node is None:
++                return None
++
++            command = node.command
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1411,7 +1487,23 @@ class Command:
+             echo(style(message, fg="red"), err=True)
+ 
+         if self.callback is not None:
+-            return ctx.invoke(self.callback, **ctx.params)
++            try:
++                return ctx.invoke(self.callback, **ctx.params)
++            except Exception as e:
++                handler = self._find_error_handler(ctx, e)
++
++                if handler is None:
++                    raise
++
++                exc = e
++
++            # Call the handler outside the ``except`` block, with the failing
++            # context pushed but not closed, and attach the context to usage
++            # errors the handler raises, like for callbacks.
++            with augment_usage_errors(ctx), ctx.scope(cleanup=False):
++                return handler(ctx, exc)
++
++        return None
+ 
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks

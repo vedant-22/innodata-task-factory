@@ -1,0 +1,111 @@
+{
+  "R1": [
+    "tests/test_command_error_handler.py::test_decorator_returns_plain_function_for_stacking_and_reuse",
+    "tests/test_command_error_handler.py::test_example_handler_runs_before_context_is_closed",
+    "tests/test_command_error_handler.py::test_handler_called_once_with_failing_context_and_exception"
+  ],
+  "R10": [
+    "tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[group-not_standalone]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[group-standalone]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[subcommand-not_standalone]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_after_handler_returns[subcommand-standalone]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[click_exception]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[ctx_exit]",
+    "tests/test_command_error_handler.py::test_cleanup_runs_once_when_handler_raises[other_exception]",
+    "tests/test_command_error_handler.py::test_example_handler_runs_before_context_is_closed"
+  ],
+  "R11": [
+    "tests/test_command_error_handler.py::test_failure_caught_by_caller_reaches_no_handler[forward]",
+    "tests/test_command_error_handler.py::test_failure_caught_by_caller_reaches_no_handler[invoke]",
+    "tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-forward]",
+    "tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[caller-invoke]",
+    "tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-forward]",
+    "tests/test_command_error_handler.py::test_failure_inside_ctx_invoke_belongs_to_the_caller[parent-invoke]"
+  ],
+  "R12": [
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[abort]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[abort_subclass]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[bare_decorator]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[base_exception]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exception_instance]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exit]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exit_subclass]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[int]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[keyboard_interrupt]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[no_arguments]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[string]",
+    "tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[value_error_and_abort]",
+    "tests/test_command_error_handler.py::test_registration_has_no_effect_until_a_callback_raises"
+  ],
+  "R2": [
+    "tests/test_command_error_handler.py::test_decorator_returns_plain_function_for_stacking_and_reuse",
+    "tests/test_command_error_handler.py::test_example_most_specific_handler_sets_exit_code",
+    "tests/test_command_error_handler.py::test_lookup_walks_parent_contexts_up_to_the_root",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[IndexError-LookupError-generic_first]",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[IndexError-LookupError-specific_first]",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[KeyError-KeyError-generic_first]",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[KeyError-KeyError-specific_first]",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[ValueError-Exception-generic_first]",
+    "tests/test_command_error_handler.py::test_most_specific_class_in_mro_wins[ValueError-Exception-specific_first]",
+    "tests/test_command_error_handler.py::test_multiple_classes_and_replacement"
+  ],
+  "R3": [
+    "tests/test_command_error_handler.py::test_group_callback_failure_is_handled_and_subcommand_still_runs",
+    "tests/test_command_error_handler.py::test_group_handler_receives_failing_subcommand_context",
+    "tests/test_command_error_handler.py::test_lookup_walks_parent_contexts_up_to_the_root",
+    "tests/test_command_error_handler.py::test_nearest_command_with_a_match_wins",
+    "tests/test_command_error_handler.py::test_subcommand_handler_not_used_for_sibling_or_parent_callback"
+  ],
+  "R4": [
+    "tests/test_command_error_handler.py::test_group_callback_failure_is_handled_and_subcommand_still_runs",
+    "tests/test_command_error_handler.py::test_invoke_without_command_uses_handler_value[no_result_callback]",
+    "tests/test_command_error_handler.py::test_invoke_without_command_uses_handler_value[result_callback]",
+    "tests/test_command_error_handler.py::test_result_callback_exception_is_not_dispatched",
+    "tests/test_command_error_handler.py::test_result_callback_receives_handler_value[group]",
+    "tests/test_command_error_handler.py::test_result_callback_receives_handler_value[subcommand]"
+  ],
+  "R5": [
+    "tests/test_command_error_handler.py::test_chain_example_handler_value_lands_in_result_list",
+    "tests/test_command_error_handler.py::test_chain_stops_when_handler_raises"
+  ],
+  "R6": [
+    "tests/test_command_error_handler.py::test_chain_stops_when_handler_raises",
+    "tests/test_command_error_handler.py::test_example_most_specific_handler_sets_exit_code",
+    "tests/test_command_error_handler.py::test_exception_raised_by_handler_is_not_dispatched_again",
+    "tests/test_command_error_handler.py::test_handler_calling_ctx_exit_sets_exit_code",
+    "tests/test_command_error_handler.py::test_handler_raising_click_exception_is_shown",
+    "tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[click_exception]",
+    "tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[usage_error]",
+    "tests/test_command_error_handler.py::test_reraising_handler_behaves_like_no_handler[value_error]",
+    "tests/test_command_error_handler.py::test_usage_error_from_handler_gets_failing_context[group]",
+    "tests/test_command_error_handler.py::test_usage_error_from_handler_gets_failing_context[subcommand]"
+  ],
+  "R7": [
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[abort_subclass]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[ctx_abort]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[ctx_exit]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[exit_subclass]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[keyboard_interrupt]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[raise_abort]",
+    "tests/test_command_error_handler.py::test_exit_abort_and_base_exceptions_bypass_handlers[system_exit]",
+    "tests/test_command_error_handler.py::test_unmatched_exception_propagates_unchanged"
+  ],
+  "R8": [
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[bad_int]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[missing_argument]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[missing_command]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[param_callback]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_command]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_option]",
+    "tests/test_command_error_handler.py::test_parse_errors_are_not_dispatched[unknown_sub_option]"
+  ],
+  "R9": [
+    "tests/test_command_error_handler.py::test_example_usage_error_carries_context_and_reraises",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-ClickException]",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-Exception]",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[reraise-UsageError]",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-ClickException]",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-Exception]",
+    "tests/test_command_error_handler.py::test_usage_error_from_callback_has_context_before_handler[return-UsageError]"
+  ]
+}

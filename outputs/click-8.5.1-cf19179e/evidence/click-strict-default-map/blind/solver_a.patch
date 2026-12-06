@@ -1,0 +1,127 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..31b0f05 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -280,6 +280,10 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param strict_default_map: If enabled, raise a usage error when
++        :attr:`default_map` contains a key that is not a parameter of the
++        command or, for a group, a subcommand whose value is a mapping.
++        If not set, it defaults to the value from the parent context.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +340,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    strict_default_map: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +365,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        strict_default_map: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +513,17 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if strict_default_map is None:
++            strict_default_map = (
++                parent.strict_default_map if parent is not None else False
++            )
++
++        #: If enabled, every key of :attr:`default_map` must name a
++        #: parameter of the command or, for a group, a subcommand whose
++        #: value is a mapping or ``None``. Otherwise a usage error is
++        #: raised after parameters are processed.
++        self.strict_default_map: bool = bool(strict_default_map)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1393,10 +1410,77 @@ class Command:
+                 ).format(args=" ".join(map(str, args)))
+             )
+ 
++        if ctx.strict_default_map and not ctx.resilient_parsing:
++            self._check_strict_default_map(ctx)
++
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_strict_default_map(self, ctx: Context) -> None:
++        """Validate the keys of ``ctx.default_map`` against the command's
++        parameters and, for groups, its subcommands. Raises a
++        :exc:`UsageError` for the first offending key.
++        """
++        default_map = ctx.default_map
++
++        if not default_map:
++            return
++
++        params = self.get_params(ctx)
++        param_names = {p.name for p in params if p.name is not None}
++        is_group = isinstance(self, Group)
++
++        for key, value in list(default_map.items()):
++            if value is UNSET:
++                continue
++
++            if not isinstance(key, str):
++                continue
++
++            if key in param_names:
++                continue
++
++            if is_group:
++                cmd = self.get_command(ctx, key)  # type: ignore[attr-defined]
++
++                if cmd is not None:
++                    if value is None or isinstance(value, cabc.Mapping):
++                        continue
++
++                    raise UsageError(
++                        _(
++                            "Invalid default map entry {key!r} for {path!r}:"
++                            " expected a mapping."
++                        ).format(key=key, path=ctx.command_path),
++                        ctx,
++                    )
++
++            from difflib import get_close_matches
++
++            from .exceptions import _format_possibilities
++
++            possibilities = [p.name for p in params if p.name is not None]
++
++            if is_group:
++                possibilities.extend(
++                    self.list_commands(ctx)  # type: ignore[attr-defined]
++                )
++
++            matches = get_close_matches(key, possibilities)
++            message = _("No such default {key!r} for {path!r}.").format(
++                key=key, path=ctx.command_path
++            )
++            exc = UsageError(message, ctx)
++
++            if matches:
++                full_message = f"{message} {_format_possibilities(matches)}"
++                exc.format_message = (  # type: ignore[method-assign]
++                    lambda: full_message
++                )
++
++            raise exc
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.

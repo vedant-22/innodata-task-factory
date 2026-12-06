@@ -1,0 +1,518 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                      [100%]
+=================================== FAILURES ===================================
+____________ test_get_choices_calls_callable_lazily_with_ctx_rules _____________
+tests/test_choice_callable_choices.py:107: in test_get_choices_calls_callable_lazily_with_ctx_rules
+    choice = click.Choice(fn)
+             ^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________________ test_get_choices_propagates_callable_exception ________________
+tests/test_choice_callable_choices.py:149: in test_get_choices_propagates_callable_exception
+    choice = click.Choice(fn)
+             ^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+______________ test_callable_kinds_are_called_with_ctx[function] _______________
+tests/test_choice_callable_choices.py:209: in test_callable_kinds_are_called_with_ctx
+    choice = click.Choice(factory(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______________ test_callable_kinds_are_called_with_ctx[lambda] ________________
+tests/test_choice_callable_choices.py:209: in test_callable_kinds_are_called_with_ctx
+    choice = click.Choice(factory(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+____________ test_callable_kinds_are_called_with_ctx[bound_method] _____________
+tests/test_choice_callable_choices.py:209: in test_callable_kinds_are_called_with_ctx
+    choice = click.Choice(factory(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'method' object is not iterable
+_______________ test_callable_kinds_are_called_with_ctx[partial] _______________
+tests/test_choice_callable_choices.py:209: in test_callable_kinds_are_called_with_ctx
+    choice = click.Choice(factory(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'functools.partial' object is not iterable
+__________ test_callable_kinds_are_called_with_ctx[callable_instance] __________
+tests/test_choice_callable_choices.py:209: in test_callable_kinds_are_called_with_ctx
+    choice = click.Choice(factory(record))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'Caller' object is not iterable
+______________ test_iterable_choices_keep_static_behaviour[list] _______________
+tests/test_choice_callable_choices.py:250: in test_iterable_choices_keep_static_behaviour
+    assert choice.get_choices(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'get_choices'
+______________ test_iterable_choices_keep_static_behaviour[tuple] ______________
+tests/test_choice_callable_choices.py:250: in test_iterable_choices_keep_static_behaviour
+    assert choice.get_choices(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'get_choices'
+____________ test_iterable_choices_keep_static_behaviour[generator] ____________
+tests/test_choice_callable_choices.py:250: in test_iterable_choices_keep_static_behaviour
+    assert choice.get_choices(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'get_choices'
+___________ test_iterable_choices_keep_static_behaviour[enum_class] ____________
+tests/test_choice_callable_choices.py:250: in test_iterable_choices_keep_static_behaviour
+    assert choice.get_choices(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'get_choices'
+______ test_iterable_choices_keep_static_behaviour[callable_and_iterable] ______
+tests/test_choice_callable_choices.py:250: in test_iterable_choices_keep_static_behaviour
+    assert choice.get_choices(ctx) == expected
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Choice' object has no attribute 'get_choices'
+___________ test_subclass_get_choices_used_for_convert_and_messages ____________
+src/click/types.py:466: in convert
+    return next(
+E   StopIteration
+
+During handling of the above exception, another exception occurred:
+tests/test_choice_callable_choices.py:277: in test_subclass_get_choices_used_for_convert_and_messages
+    assert t.convert("x", None, None) == "x"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:472: in convert
+    self.fail(
+src/click/types.py:222: in fail
+    raise BadParameter(message, ctx=ctx, param=param)
+E   click.exceptions.BadParameter: 'x' is not 'a'.
+______________ test_subclass_get_choices_used_for_help_and_prompt ______________
+tests/test_choice_callable_choices.py:301: in test_subclass_get_choices_used_for_help_and_prompt
+    assert "  --opt [x|y]" in result.output.splitlines()
+E   AssertionError: assert '  --opt [x|y]' in ['Usage: cli [OPTIONS]', '', 'Options:', '  --opt [a]', '  --help     Show this message and exit.']
+E    +  where ['Usage: cli [OPTIONS]', '', 'Options:', '  --opt [a]', '  --help     Show this message and exit.'] = <built-in method splitlines of str object at 0xf38a5428b6b0>()
+E    +    where <built-in method splitlines of str object at 0xf38a5428b6b0> = 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt [a]\n  --help     Show this message and exit.\n'.splitlines
+E    +      where 'Usage: cli [OPTIONS]\n\nOptions:\n  --opt [a]\n  --help     Show this message and exit.\n' = <Result okay>.output
+____________ test_value_validated_against_command_context[veg_leek] ____________
+tests/test_choice_callable_choices.py:331: in test_value_validated_against_command_context
+    cli = make_kind_item_cli(store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+___________ test_value_validated_against_command_context[fruit_pear] ___________
+tests/test_choice_callable_choices.py:331: in test_value_validated_against_command_context
+    cli = make_kind_item_cli(store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+___________ test_value_validated_against_command_context[fruit_leek] ___________
+tests/test_choice_callable_choices.py:331: in test_value_validated_against_command_context
+    cli = make_kind_item_cli(store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________________ test_normalisation_applies_to_resolved_values _________________
+tests/test_choice_callable_choices.py:347: in test_normalisation_applies_to_resolved_values
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_callable_sees_only_already_processed_params[argv_not_eager] _______
+tests/test_choice_callable_choices.py:399: in test_callable_sees_only_already_processed_params
+    cli = make_kind_item_cli(kind_kwargs=kind_kwargs, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_________ test_callable_sees_only_already_processed_params[argv_eager] _________
+tests/test_choice_callable_choices.py:399: in test_callable_sees_only_already_processed_params
+    cli = make_kind_item_cli(kind_kwargs=kind_kwargs, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_____ test_callable_sees_only_already_processed_params[default_not_eager] ______
+tests/test_choice_callable_choices.py:399: in test_callable_sees_only_already_processed_params
+    cli = make_kind_item_cli(kind_kwargs=kind_kwargs, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_callable_sees_only_already_processed_params[default_eager] ________
+tests/test_choice_callable_choices.py:399: in test_callable_sees_only_already_processed_params
+    cli = make_kind_item_cli(kind_kwargs=kind_kwargs, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_________________ test_subcommand_callable_sees_parent_params __________________
+tests/test_choice_callable_choices.py:421: in test_subcommand_callable_sees_parent_params
+    cli = make_env_group(seen=seen, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:63: in make_env_group
+    @click.option("--region", type=click.Choice(region_fn))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+____________ test_invalid_and_missing_messages_list_resolved_values ____________
+tests/test_choice_callable_choices.py:453: in test_invalid_and_missing_messages_list_resolved_values
+    cli = make_kind_item_cli(item_kwargs={"required": True})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________________ test_invalid_choice_message_singular_and_empty ________________
+tests/test_choice_callable_choices.py:474: in test_invalid_choice_message_singular_and_empty
+    one = click.Choice(lambda ctx: ["leek"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________ test_values_from_other_sources_are_validated[veg_apple-envvar] ________
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_____ test_values_from_other_sources_are_validated[veg_apple-default_map] ______
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_values_from_other_sources_are_validated[veg_apple-default] ________
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________ test_values_from_other_sources_are_validated[veg_leek-envvar] _________
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+______ test_values_from_other_sources_are_validated[veg_leek-default_map] ______
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+________ test_values_from_other_sources_are_validated[veg_leek-default] ________
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_values_from_other_sources_are_validated[empty_apple-envvar] _______
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+____ test_values_from_other_sources_are_validated[empty_apple-default_map] _____
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+______ test_values_from_other_sources_are_validated[empty_apple-default] _______
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_values_from_other_sources_are_validated[empty_leek-envvar] ________
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_____ test_values_from_other_sources_are_validated[empty_leek-default_map] _____
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_values_from_other_sources_are_validated[empty_leek-default] _______
+tests/test_choice_callable_choices.py:511: in test_values_from_other_sources_are_validated
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+___________________ test_help_metavar_uses_rendering_context ___________________
+tests/test_choice_callable_choices.py:532: in test_help_metavar_uses_rendering_context
+    cli = make_kind_item_cli(
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+__________________ test_argument_metavar_uses_resolved_values __________________
+tests/test_choice_callable_choices.py:559: in test_argument_metavar_uses_resolved_values
+    @click.argument("item", type=click.Choice(kind_item_fn))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_________________ test_shell_completion_offers_resolved_values _________________
+tests/test_choice_callable_choices.py:588: in test_shell_completion_offers_resolved_values
+    cli = make_kind_item_cli(item_fn=fn)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_____________ test_shell_completion_subcommand_uses_parent_params ______________
+tests/test_choice_callable_choices.py:607: in test_shell_completion_subcommand_uses_parent_params
+    cli = make_env_group()
+          ^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:63: in make_env_group
+    @click.option("--region", type=click.Choice(region_fn))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_________________________ test_bash_completion_example _________________________
+tests/test_choice_callable_choices.py:621: in test_bash_completion_example
+    make_example_cli(),
+    ^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:87: in make_example_cli
+    @click.option("--item", type=click.Choice(ex_item_choices), **item_kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+____________________ test_option_prompt_hint_and_validation ____________________
+tests/test_choice_callable_choices.py:641: in test_option_prompt_hint_and_validation
+    cli = make_kind_item_cli(item_kwargs={"prompt": True}, store=store)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+______________ test_direct_prompt_resolves_against_active_context ______________
+tests/test_choice_callable_choices.py:674: in test_direct_prompt_resolves_against_active_context
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("'function' object is not iterable")>.exit_code
+_____________________________ test_prompt_example ______________________________
+tests/test_choice_callable_choices.py:690: in test_prompt_example
+    make_example_cli(prompt=True), ["--kind", "veg"], input="apple\nleek\n"
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:87: in make_example_cli
+    @click.option("--item", type=click.Choice(ex_item_choices), **item_kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_________________________ test_examples_error_and_help _________________________
+tests/test_choice_callable_choices.py:708: in test_examples_error_and_help
+    cli = make_example_cli()
+          ^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:87: in make_example_cli
+    @click.option("--item", type=click.Choice(ex_item_choices), **item_kwargs)
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+___________________ test_context_info_dict_resolves_choices ____________________
+tests/test_choice_callable_choices.py:742: in test_context_info_dict_resolves_choices
+    cli = make_kind_item_cli(item_fn=fn)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:35: in make_kind_item_cli
+    "--item", type=click.Choice(item_fn, **(choice_kwargs or {})), **(item_kwargs or {})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+____________________ test_group_info_dict_uses_sub_context _____________________
+tests/test_choice_callable_choices.py:759: in test_group_info_dict_uses_sub_context
+    cli = make_env_group(seen=seen)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_choice_callable_choices.py:63: in make_env_group
+    @click.option("--region", type=click.Choice(region_fn))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+_______ test_type_info_dict_and_choices_attribute_follow_active_context ________
+tests/test_choice_callable_choices.py:780: in test_type_info_dict_and_choices_attribute_follow_active_context
+    choice = click.Choice(kind_item_fn)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/types.py:378: in __init__
+    self.choices = tuple(choices)
+                   ^^^^^^^^^^^^^^
+E   TypeError: 'function' object is not iterable
+______________________________ test_bbb365f1a1bc0 ______________________________
+tests/test_sbb365f1a1bc0.py:6: in test_bbb365f1a1bc0
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_choice_callable_choices.py::test_get_choices_calls_callable_lazily_with_ctx_rules
+FAILED tests/test_choice_callable_choices.py::test_get_choices_propagates_callable_exception
+FAILED tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[function]
+FAILED tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[lambda]
+FAILED tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[bound_method]
+FAILED tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[partial]
+FAILED tests/test_choice_callable_choices.py::test_callable_kinds_are_called_with_ctx[callable_instance]
+FAILED tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[list]
+FAILED tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[tuple]
+FAILED tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[generator]
+FAILED tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[enum_class]
+FAILED tests/test_choice_callable_choices.py::test_iterable_choices_keep_static_behaviour[callable_and_iterable]
+FAILED tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_convert_and_messages
+FAILED tests/test_choice_callable_choices.py::test_subclass_get_choices_used_for_help_and_prompt
+FAILED tests/test_choice_callable_choices.py::test_value_validated_against_command_context[veg_leek]
+FAILED tests/test_choice_callable_choices.py::test_value_validated_against_command_context[fruit_pear]
+FAILED tests/test_choice_callable_choices.py::test_value_validated_against_command_context[fruit_leek]
+FAILED tests/test_choice_callable_choices.py::test_normalisation_applies_to_resolved_values
+FAILED tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[argv_not_eager]
+FAILED tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[argv_eager]
+FAILED tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[default_not_eager]
+FAILED tests/test_choice_callable_choices.py::test_callable_sees_only_already_processed_params[default_eager]
+FAILED tests/test_choice_callable_choices.py::test_subcommand_callable_sees_parent_params
+FAILED tests/test_choice_callable_choices.py::test_invalid_and_missing_messages_list_resolved_values
+FAILED tests/test_choice_callable_choices.py::test_invalid_choice_message_singular_and_empty
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-envvar]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default_map]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_apple-default]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-envvar]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-default_map]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[veg_leek-default]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-envvar]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-default_map]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_apple-default]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-envvar]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default_map]
+FAILED tests/test_choice_callable_choices.py::test_values_from_other_sources_are_validated[empty_leek-default]
+FAILED tests/test_choice_callable_choices.py::test_help_metavar_uses_rendering_context
+FAILED tests/test_choice_callable_choices.py::test_argument_metavar_uses_resolved_values
+FAILED tests/test_choice_callable_choices.py::test_shell_completion_offers_resolved_values
+FAILED tests/test_choice_callable_choices.py::test_shell_completion_subcommand_uses_parent_params
+FAILED tests/test_choice_callable_choices.py::test_bash_completion_example - ...
+FAILED tests/test_choice_callable_choices.py::test_option_prompt_hint_and_validation
+FAILED tests/test_choice_callable_choices.py::test_direct_prompt_resolves_against_active_context
+FAILED tests/test_choice_callable_choices.py::test_prompt_example - TypeError...
+FAILED tests/test_choice_callable_choices.py::test_examples_error_and_help - ...
+FAILED tests/test_choice_callable_choices.py::test_context_info_dict_resolves_choices
+FAILED tests/test_choice_callable_choices.py::test_group_info_dict_uses_sub_context
+FAILED tests/test_choice_callable_choices.py::test_type_info_dict_and_choices_attribute_follow_active_context
+FAILED tests/test_sbb365f1a1bc0.py::test_bbb365f1a1bc0 - assert False
+50 failed, 1 passed in 0.69s

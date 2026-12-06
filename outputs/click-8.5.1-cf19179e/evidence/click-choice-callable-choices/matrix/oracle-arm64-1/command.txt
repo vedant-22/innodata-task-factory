@@ -1,0 +1,1 @@
+harbor run -p runs/click-cf19179e-s43-b2/packages/click-choice-callable-choices -a oracle -k 1 -o runs/click-cf19179e-s43-b2/evidence/click-choice-callable-choices/harbor/oracle-arm64-1 --no-delete -y

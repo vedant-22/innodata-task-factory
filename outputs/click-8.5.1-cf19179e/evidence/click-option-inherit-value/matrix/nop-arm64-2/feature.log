@@ -1,0 +1,283 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                                        [100%]
+=================================== FAILURES ===================================
+__________________ test_inherit_value_attribute_and_decorator __________________
+tests/test_option_inherit_value.py:51: in test_inherit_value_attribute_and_decorator
+    assert click.Option(["--name"], inherit_value=True).inherit_value is True
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+______________ test_value_before_or_after_subcommand[parent-only] ______________
+tests/test_option_inherit_value.py:81: in test_value_before_or_after_subcommand
+    [click.Option(["--name"], inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_______________ test_value_before_or_after_subcommand[sub-only] ________________
+tests/test_option_inherit_value.py:81: in test_value_before_or_after_subcommand
+    [click.Option(["--name"], inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________________ test_value_before_or_after_subcommand[both] __________________
+tests/test_option_inherit_value.py:81: in test_value_before_or_after_subcommand
+    [click.Option(["--name"], inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________ test_example_flag_before_subcommand_keeps_commandline_source _________
+tests/test_option_inherit_value.py:100: in test_example_flag_before_subcommand_keeps_commandline_source
+    @click.option("--verbose", is_flag=True, inherit_value=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+___________________ test_matches_ancestor_by_parameter_name ____________________
+tests/test_option_inherit_value.py:116: in test_matches_ancestor_by_parameter_name
+    [click.Option(["--verbose"], is_flag=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+______________ test_one_candidate_wins_whole_and_none_never_wins _______________
+tests/test_option_inherit_value.py:138: in test_one_candidate_wins_whole_and_none_never_wins
+    [click.Option(["-v"], count=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+___________ test_default_tie_prefers_declared_default_else_ancestor ____________
+tests/test_option_inherit_value.py:171: in test_default_tie_prefers_declared_default_else_ancestor
+    [click.Option(["--mode"], inherit_value=True, **sub_kwargs)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_______________ test_automatic_default_is_not_a_declared_default _______________
+tests/test_option_inherit_value.py:184: in test_automatic_default_is_not_a_declared_default
+    [click.Option(["--color/--no-color"], inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________________ test_reported_source_is_the_ancestor_source __________________
+tests/test_option_inherit_value.py:232: in test_reported_source_is_the_ancestor_source
+    [click.Option(["--name"], inherit_value=True, callback=record)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+______________ test_ancestor_source_is_read_after_group_callback _______________
+tests/test_option_inherit_value.py:258: in test_ancestor_source_is_read_after_group_callback
+    [click.Option(["--region"], envvar="REGION", inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________ test_ancestor_value_without_recorded_source_ranks_as_default _________
+tests/test_option_inherit_value.py:277: in test_ancestor_value_without_recorded_source_ranks_as_default
+    [click.Option(["--extra"], inherit_value=True, **sub_kwargs)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+______________________ test_auto_envvar_prefix_precedence ______________________
+tests/test_option_inherit_value.py:330: in test_auto_envvar_prefix_precedence
+    [click.Option(["--region"], default="d", inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_______________ test_example_parent_envvar_beats_own_default_map _______________
+tests/test_option_inherit_value.py:354: in test_example_parent_envvar_beats_own_default_map
+    @click.option("--region", inherit_value=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________________________ test_default_map_precedence __________________________
+tests/test_option_inherit_value.py:402: in test_default_map_precedence
+    [click.Option(["--region"], default="d", inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_____________ test_prompt_skipped_when_inherited_value_is_explicit _____________
+tests/test_option_inherit_value.py:434: in test_prompt_skipped_when_inherited_value_is_explicit
+    [click.Option(["--name"], prompt=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+__________________ test_example_prompted_value_is_asked_once ___________________
+tests/test_option_inherit_value.py:457: in test_example_prompted_value_is_asked_once
+    @click.option("--name", prompt=True, inherit_value=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+____________ test_prompt_kept_when_winner_is_default_or_default_map ____________
+tests/test_option_inherit_value.py:480: in test_prompt_kept_when_winner_is_default_or_default_map
+    [click.Option(["--name"], prompt=True, **extra)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_____________ test_own_commandline_beats_value_parent_prompted_for _____________
+tests/test_option_inherit_value.py:499: in test_own_commandline_beats_value_parent_prompted_for
+    [click.Option(["--name"], prompt=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+___________ test_inherited_value_goes_through_own_type_and_callback ____________
+tests/test_option_inherit_value.py:517: in test_inherited_value_goes_through_own_type_and_callback
+    [click.Option(["--level"], type=int, inherit_value=True, callback=double)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+________________ test_example_inherited_value_conversion_error _________________
+tests/test_option_inherit_value.py:549: in test_example_inherited_value_conversion_error
+    @click.option("--level", type=int, inherit_value=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+___________________ test_required_check_uses_inherited_value ___________________
+tests/test_option_inherit_value.py:574: in test_required_check_uses_inherited_value
+    @click.option("--token", required=True, inherit_value=True)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+________ test_deprecated_inheriting_option_silent_when_value_inherited _________
+tests/test_option_inherit_value.py:617: in test_deprecated_inheriting_option_silent_when_value_inherited
+    [click.Option(["--legacy"], deprecated=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+__________ test_deprecated_group_option_warns_once_before_subcommand ___________
+tests/test_option_inherit_value.py:629: in test_deprecated_group_option_warns_once_before_subcommand
+    [click.Option(["--legacy"], deprecated=True, inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+____________ test_deprecated_inheriting_option_warns_for_own_value _____________
+tests/test_option_inherit_value.py:648: in test_deprecated_inheriting_option_warns_for_own_value
+    click.Option(
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+____________________ test_nested_groups_use_nearest_holder _____________________
+tests/test_option_inherit_value.py:694: in test_nested_groups_use_nearest_holder
+    cli, seen = build([])
+                ^^^^^^^^^
+tests/test_option_inherit_value.py:678: in build
+    params=[click.Option(["--region"], inherit_value=True)],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+__________ test_chained_subcommands_inherit_from_group_independently ___________
+tests/test_option_inherit_value.py:744: in test_chained_subcommands_inherit_from_group_independently
+    cli, seen = build()
+                ^^^^^^^
+tests/test_option_inherit_value.py:740: in build
+    commands=[make("a"), make("b")],
+              ^^^^^^^^^
+tests/test_option_inherit_value.py:731: in make
+    params=[click.Option(["--level"], type=int, inherit_value=True)],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________ test_parent_option_with_expose_value_false_is_not_inherited __________
+tests/test_option_inherit_value.py:759: in test_parent_option_with_expose_value_false_is_not_inherited
+    [click.Option(["--token"], inherit_value=True)],
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+_________________ test_options_without_keyword_do_not_inherit __________________
+tests/test_option_inherit_value.py:771: in test_options_without_keyword_do_not_inherit
+    [click.Option(["--name"]), click.Option(["--region"], inherit_value=True)],
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+__________ test_without_ancestor_holder_behaves_like_without_keyword ___________
+tests/test_option_inherit_value.py:819: in test_without_ancestor_holder_behaves_like_without_keyword
+    actual = run(
+tests/test_option_inherit_value.py:797: in run
+    params=[click.Option(["--name"], **kwargs, **extra)],
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+___________________ test_info_dict_and_help_record_unchanged ___________________
+tests/test_option_inherit_value.py:841: in test_info_dict_and_help_record_unchanged
+    inheriting = click.Option(["--name"], inherit_value=True, **kwargs)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'
+______________________________ test_bf4c47215610c ______________________________
+tests/test_sf4c47215610c.py:6: in test_bf4c47215610c
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator
+FAILED tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]
+FAILED tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]
+FAILED tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]
+FAILED tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source
+FAILED tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name
+FAILED tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins
+FAILED tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor
+FAILED tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default
+FAILED tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source
+FAILED tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback
+FAILED tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default
+FAILED tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence
+FAILED tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map
+FAILED tests/test_option_inherit_value.py::test_default_map_precedence - Type...
+FAILED tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit
+FAILED tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once
+FAILED tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map
+FAILED tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for
+FAILED tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback
+FAILED tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error
+FAILED tests/test_option_inherit_value.py::test_required_check_uses_inherited_value
+FAILED tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited
+FAILED tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand
+FAILED tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value
+FAILED tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder
+FAILED tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently
+FAILED tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited
+FAILED tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit
+FAILED tests/test_option_inherit_value.py::test_without_ancestor_holder_behaves_like_without_keyword
+FAILED tests/test_option_inherit_value.py::test_info_dict_and_help_record_unchanged
+FAILED tests/test_sf4c47215610c.py::test_bf4c47215610c - assert False
+32 failed, 1 passed in 0.91s

@@ -1,0 +1,18 @@
+regression pytest exit: 1
+feature pytest exit: 1
+==> /logs/verifier/regression.log <==
+    assert False
+E   assert False
+---------------- generated xml file: /tmp/tfrun/regression.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_se502350517a1.py::test_be502350517a1 - assert False
+1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 3.54s
+
+==> /logs/verifier/feature.log <==
+FAILED tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited
+FAILED tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit
+FAILED tests/test_option_inherit_value.py::test_without_ancestor_holder_behaves_like_without_keyword
+FAILED tests/test_option_inherit_value.py::test_info_dict_and_help_record_unchanged
+FAILED tests/test_se502350517a1.py::test_be502350517a1 - assert False
+32 failed, 1 passed in 0.91s
+{"feature_exit": 1, "feature_passed": 0, "feature_timed_out": false, "feature_total": 31, "privilege_drop": true, "regression_exit": 1, "regression_not_passed_count": 0, "regression_timed_out": false, "regression_total": 2434, "reward": 0.0, "tamper_suspected": false}

@@ -1,4 +1,73 @@
 {
+  "G10": {
+    "limits": "lexical: unstated semantics and ordering are not detected",
+    "literals_checked": 66,
+    "passed": true,
+    "unstated_exit_codes": [],
+    "unstated_literals": [],
+    "unstated_names": []
+  },
+  "G11": {
+    "limits": "paraphrased leaks are not detected",
+    "max_consecutive_patch_lines": 4,
+    "passed": false,
+    "private_names_leaked": [],
+    "shared_12grams_tests_vs_examples": 450,
+    "shared_8grams_issue_code": 0,
+    "shared_8grams_patch": 48
+  },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.34413479999999996,
+      "duration_ms": 50043,
+      "input_tokens": 195250,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 17,
+      "output_tokens": 5541,
+      "outside_paths": [],
+      "seconds": 51.9,
+      "tool_calls": 16
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/__init__.py b/src/click/__init__.py\nindex a34ab02..d5de2a4 100644\n--- a/src/click/__init__.py\n+++ b/src/click/__init__.py\n@@ -12,6 +12,7 @@ from .core import Command as Command\n from .core import CommandCollection as CommandCollection\n from .core import Context as Context\n from .core import Group as Group\n+from .core import HelpPage as HelpPage\n from .core import Option as Option\n from .core import Parameter as Parameter\n from .core import ParameterSource as ParameterSource\ndiff --git a/src/click/core.py b/src/click/core.py\nindex e4b6b57..c66bd10 100644\n--- a/src/click/core.py\n+++ b/src/click/core.py\n@@ -957,6 +957,58 @@ class Context:\n         return self._parameter_source.get(name)\n \n \n+class HelpPage:\n+    \"\"\"The help page of one command in one context. Owns the layout of the\n+    page; each section delegates to the corresponding ``format_*`` method of\n+    the command by default, so the base class renders Click's default help.\n+\n+    Select a page class with the ``custom_help`` parameter of a command or\n+    group, and pass keyword settings to it with ``custom_help_settings``.\n+\n+    :param command: The command being rendered.\n+    :param ctx: The context of the command.\n+    :param settings: Keyword settings for the page.\n+    \"\"\"\n+\n+    def __init__(self, command: Command, ctx: Context, **settings: t.Any) -> None:\n+        #: The command being rendered.\n+        self.command = command\n+        #: The context of the command.\n+        self.ctx = ctx\n+        #: The keyword settings passed to the page.\n+        self.settings: dict[str, t.Any] = dict(settings)\n+\n+    def format_help(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the whole help page into the formatter.\"\"\"\n+        self.format_usage(formatter)\n+        self.format_help_text(formatter)\n+        self.format_arguments(formatter)\n+        self.format_options(formatter)\n+        self.format_epilog(formatter)\n+\n+    def format_usage(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the usage line into the formatter.\"\"\"\n+        self.command.format_usage(self.ctx, formatter)\n+\n+    def format_help_text(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the command's help text into the formatter.\"\"\"\n+        self.command.format_help_text(self.ctx, formatter)\n+\n+    def format_arguments(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the positional arguments section into the formatter.\"\"\"\n+        self.command.format_arguments(self.ctx, formatter)\n+\n+    def format_options(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the options section into the formatter. For a group this\n+        also writes the commands listing.\n+        \"\"\"\n+        self.command.format_options(self.ctx, formatter)\n+\n+    def format_epilog(self, formatter: HelpFormatter) -> None:\n+        \"\"\"Writes the epilog into the formatter.\"\"\"\n+        self.command.format_epilog(self.ctx, formatter)\n+\n+\n class Command:\n     \"\"\"Commands are the basic building block of command line interfaces in\n     Click.  A basic command handles command line parsing and might dispatch\n@@ -1032,6 +1084,8 @@ class Command:\n     no_args_is_help: bool\n     hidden: bool\n     deprecated: bool | str\n+    custom_help: type[HelpPage] | None\n+    custom_help_settings: cabc.Mapping[str, t.Any]\n \n     def __init__(\n         self,\n@@ -1047,7 +1101,14 @@ class Command:\n         no_args_is_help: bool = False,\n         hidden: bool = False,\n         deprecated: bool | str = False,\n+        custom_help: type[HelpPage] | None = None,\n+        custom_help_settings: cabc.Mapping[str, t.Any] | None = None,\n     ) -> None:\n+        if custom_help is not None and not (\n+            isinstance(custom_help, type) and issubclass(custom_help, HelpPage)\n+        ):\n+            raise TypeError(\"'custom_help' must be a subclass of 'HelpPage'.\")\n+\n         #: the name the command thinks it has.  Upon registering a command\n         #: on a :class:`Group` the group will default the command name\n         #: with this information.  You should instead use the\n@@ -1076,6 +1137,13 @@ class Command:\n         self.no_args_is_help = no_args_is_help\n         self.hidden = hidden\n         self.deprecated = deprecated\n+        #: The help page class used to render help for this command and,\n+        #: through the context chain, for subcommands that don't set one.\n+        self.custom_help = custom_help\n+        #: Keyword settings passed to the help page class.\n+        self.custom_help_settings = (\n+            custom_help_settings if custom_help_settings is not None else {}\n+        )\n \n     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:\n         return {\n@@ -1097,9 +1165,46 @@ class Command:\n         Calls :meth:`format_usage` internally.\n         \"\"\"\n         formatter = ctx.make_formatter()\n-        self.format_usage(ctx, formatter)\n+        page = self._make_help_page(ctx)\n+\n+        if page is not None:\n+            page.format_usage(formatter)\n+        else:\n+            self.format_usage(ctx, formatter)\n+\n         return formatter.getvalue().rstrip(\"\\n\")\n \n+    def _make_help_page(self, ctx: Context) -> HelpPage | None:\n+        \"\"\"Build the help page for this command in the given context, using\n+        the nearest ``custom_help`` on the context chain. Returns ``None`` if\n+        no command on the chain sets one.\n+        \"\"\"\n+        # Commands from this command up to the root, nearest first.\n+        commands: list[Command] = [self]\n+        parent = ctx.parent\n+\n+        while parent is not None:\n+            commands.append(parent.command)\n+            parent = parent.parent\n+\n+        for index, command in enumerate(commands):\n+            page_class = getattr(command, \"custom_help\", None)\n+\n+            if page_class is not None:\n+                break\n+        else:\n+            return None\n+\n+        settings: dict[str, t.Any] = {}\n+\n+        for command in reversed(commands[: index + 1]):\n+            command_settings = getattr(command, \"custom_help_settings\", None)\n+\n+            if command_settings:\n+                settings.update(command_settings)\n+\n+        return page_class(self, ctx, **settings)\n+\n     def get_params(self, ctx: Context) -> list[Parameter]:\n         params = self.params\n         help_option = self.get_help_option(ctx)\n@@ -1237,7 +1342,13 @@ class Command:\n         Calls :meth:`format_help` internally.\n         \"\"\"\n         formatter = ctx.make_formatter()\n-        self.format_help(ctx, formatter)\n+        page = self._make_help_page(ctx)\n+\n+        if page is not None:\n+            page.format_help(formatter)\n+        else:\n+            self.format_help(ctx, formatter)\n+\n         return formatter.getvalue().rstrip(\"\\n\")\n \n     def get_short_help_str(self, limit: int = 45) -> str:\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.08,
+    "solver": "blind_solver_a"
+  },
+  "G14": {
+    "heads": {
+      "main": {
+        "feature_passed": 0,
+        "feature_total": 28,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+      },
+      "parser-rewrite-1": {
+        "feature_passed": 0,
+        "feature_total": 28,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "72f2aae97660ac2bd66893bed6c53857cee0f112"
+      },
+      "stable": {
+        "feature_passed": 0,
+        "feature_total": 28,
+        "import_ok": true,
+        "reward": 0.0,
+        "sha": "25b998df062b240c95e3686c93c729f28ab11a3d"
+      }
+    },
+    "passed": true,
+    "rule": "0 F2P tests pass on every upstream head"
+  },
   "G9": {
     "interaction_untested": [],
     "passed": true,

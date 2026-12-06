@@ -1,0 +1,147 @@
+{
+  "context": "Today Click handles a command's parameters in the order the user typed them on the command line: eager parameters first, then parameters that were typed, then the rest. Because of this, a callback cannot count on parameters declared above it already being in ctx.params, or on their source being known. For example, a check that `--high` is not less than `--low` breaks when the user types `--high` first. Authors who want a fixed, predictable order have to work around this by hand. This feature adds an opt-in context setting, `param_processing_order`, that switches parameter handling to declaration order. Eager parameters still run before non-eager ones. The default stays exactly as it is today.",
+  "examples": [
+    {
+      "argv": [
+        "--high",
+        "3",
+        "--low",
+        "5"
+      ],
+      "code": "import click\n\n\ndef check_high(ctx, param, value):\n    low = ctx.params[\"low\"]\n    if value < low:\n        raise click.BadParameter(f\"must be at least {low}.\")\n    return value\n\n\n@click.command(context_settings={\"param_processing_order\": \"declaration\"})\n@click.option(\"--low\", type=int, default=0)\n@click.option(\"--high\", type=int, default=10, callback=check_high)\ndef cli(low, high):\n    click.echo(f\"{low}..{high}\")\n",
+      "env": {},
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--high': must be at least 5.\n",
+      "input": null,
+      "title": "Cross-parameter validation independent of typed order"
+    },
+    {
+      "argv": [
+        "--help",
+        "--version"
+      ],
+      "code": "import click\n\n\n@click.command(context_settings={\"param_processing_order\": \"declaration\"})\n@click.version_option(\"1.0\", prog_name=\"cli\")\ndef cli():\n    click.echo(\"ran\")\n",
+      "env": {},
+      "expected_exit_code": 0,
+      "expected_output": "cli, version 1.0\n",
+      "input": null,
+      "title": "Declared version option wins over automatic help"
+    },
+    {
+      "argv": [
+        "--high",
+        "9"
+      ],
+      "code": "import click\n\n\ndef check_high(ctx, param, value):\n    click.echo(f\"low seen by --high: {ctx.params.get('low')}\")\n    return value\n\n\n@click.command(context_settings={\"param_processing_order\": \"declaration\"})\n@click.option(\"--low\", type=int, prompt=True)\n@click.option(\"--high\", type=int, callback=check_high)\ndef cli(low, high):\n    click.echo(f\"{low}..{high}\")\n",
+      "env": {},
+      "expected_exit_code": 0,
+      "expected_output": "Low: 2\nlow seen by --high: 2\n2..9\n",
+      "input": "2\n",
+      "title": "Prompt for an earlier option happens before a later callback"
+    },
+    {
+      "argv": [
+        "sub",
+        "--second",
+        "x"
+      ],
+      "code": "import click\n\n\n@click.group(context_settings={\"param_processing_order\": \"declaration\"})\ndef cli():\n    pass\n\n\ndef report(ctx, param, value):\n    src = ctx.get_parameter_source(\"first\")\n    click.echo(f\"order: {ctx.param_processing_order}\")\n    click.echo(f\"first source: {src.name if src is not None else None}\")\n    return value\n\n\n@cli.command()\n@click.option(\"--first\", default=\"a\")\n@click.option(\"--second\", callback=report)\ndef sub(first, second):\n    click.echo(f\"{first} {second}\")\n",
+      "env": {},
+      "expected_exit_code": 0,
+      "expected_output": "order: declaration\nfirst source: DEFAULT\na x\n",
+      "input": null,
+      "title": "Subcommand inherits the setting and sees parameter sources"
+    }
+  ],
+  "out_of_scope": [
+    "Changing the default processing order: \"invocation\" stays the default, and existing behaviour is unchanged when the setting is not used.",
+    "Adding the setting to Context.to_info_dict() or showing it in help output.",
+    "A per-command or per-parameter attribute for processing order; the setting is only a Context argument / context_settings key.",
+    "Any order beyond \"invocation\" and \"declaration\" (for example custom sort keys or callables).",
+    "Changing how the parser consumes tokens, how multiple=True values are collected, or how options sharing a name (feature switches) decide which value wins.",
+    "Changing the order in which parameters are listed in help, usage or shell completion.",
+    "Exporting iter_params_for_processing from the top-level click package."
+  ],
+  "public_interface": [
+    {
+      "description": "New keyword-only-in-practice argument added after the existing `show_default` argument, usable through `Command(context_settings={...})`. None means inherit from the parent context, or \"invocation\" for a root context. Any other value except \"invocation\" or \"declaration\" raises ValueError(\"Invalid param_processing_order {value!r}. Expected 'invocation' or 'declaration'.\").",
+      "name": "Context (new keyword argument)",
+      "signature": "click.Context(command, parent=None, ..., show_default=None, param_processing_order: Literal['invocation', 'declaration'] | None = None)"
+    },
+    {
+      "description": "Instance attribute holding the resolved order, always either \"invocation\" or \"declaration\".",
+      "name": "Context.param_processing_order",
+      "signature": "click.Context.param_processing_order: str"
+    },
+    {
+      "description": "Gains an optional `order` argument. \"invocation\" keeps the existing behaviour. \"declaration\" sorts eager parameters first and otherwise keeps declaration order. Any other value raises the same ValueError message as Context.",
+      "name": "iter_params_for_processing",
+      "signature": "click.core.iter_params_for_processing(invocation_order: Sequence[Parameter], declaration_order: Sequence[Parameter], order: Literal['invocation', 'declaration'] = 'invocation') -> list[Parameter]"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "kind": "happy",
+      "surface": "",
+      "text": "GIVEN `click.Context(cmd)` created with no parent and without `param_processing_order` (or with `param_processing_order=None`) WHEN `ctx.param_processing_order` is read THEN it is the string \"invocation\". Parameter processing is exactly the same as before this feature: eager parameters first, then the other parameters in the order the user typed them, then parameters the user did not type, in declaration order. GIVEN `click.Context(cmd, param_processing_order=\"declaration\")` THEN `ctx.param_processing_order == \"declaration\"`, and `\"invocation\"` can also be passed explicitly."
+    },
+    {
+      "id": "R2",
+      "kind": "happy",
+      "surface": "",
+      "text": "GIVEN a command whose context has `param_processing_order=\"declaration\"` (for example through `context_settings={\"param_processing_order\": \"declaration\"}`) WHEN it is invoked THEN each parameter is fully processed one at a time, in declaration order, no matter where or whether the user typed it. Declaration order is the order of `Command.get_params(ctx)`: with decorators that is top-to-bottom decorator order, followed by the automatically added help option. Full processing means value source lookup, prompting, type conversion, the required check and the callback. So with options `--low` (declared first, `type=int`, default 0) and `--high` (declared second, `type=int`, default 10, with a callback that raises `click.BadParameter(f\"must be at least {low}.\")` when the value is less than `ctx.params[\"low\"]`), invoking with `[\"--high\", \"3\", \"--low\", \"5\"]` exits with code 2. The output ends with the line \"Error: Invalid value for '--high': must be at least 5.\""
+    },
+    {
+      "id": "R3",
+      "kind": "edge",
+      "surface": "",
+      "text": "GIVEN declaration mode and a non-eager option `-a` declared before an `is_eager=True` option `-b`, each with a callback that echoes its own name WHEN invoked with `[\"-a\", \"-b\"]` THEN `-b`'s callback runs before `-a`'s, so the output is \"b\\na\\n\" before the command body runs. Eager parameters still all run before non-eager ones. Within each group (eager or non-eager), parameters are ordered by declaration only."
+    },
+    {
+      "id": "R4",
+      "kind": "error",
+      "surface": "",
+      "text": "GIVEN any value other than None, \"invocation\" or \"declaration\" (for example \"random\") WHEN it is passed as `param_processing_order` to `click.Context(...)` (directly or via `context_settings`) THEN `ValueError` is raised with exactly the message \"Invalid param_processing_order 'random'. Expected 'invocation' or 'declaration'.\" The value inside the quotes is the repr of the value, so `5` gives \"Invalid param_processing_order 5. Expected 'invocation' or 'declaration'.\" When this happens through `CliRunner.invoke`, the result has `exit_code == 1` and `result.exception` is that `ValueError`."
+    },
+    {
+      "id": "R5",
+      "kind": "interaction",
+      "surface": "automatic --help option and version_option eager callbacks",
+      "text": "GIVEN a command decorated with `@click.version_option(\"1.0\", prog_name=\"cli\")` and with `context_settings={\"param_processing_order\": \"declaration\"}` WHEN invoked with `[\"--help\", \"--version\"]` THEN the version option, which is declared before the automatically added help option, is processed first. The output is exactly \"cli, version 1.0\\n\" and the exit code is 0. In the default invocation mode the same argv still prints the help page, as before."
+    },
+    {
+      "id": "R6",
+      "kind": "interaction",
+      "surface": "prompts via CliRunner input",
+      "text": "GIVEN declaration mode, an option `--low` (`type=int`, `prompt=True`) declared first and an option `--high` (`type=int`) declared second with a callback that echoes `f\"low seen by --high: {ctx.params.get('low')}\"` WHEN invoked with argv `[\"--high\", \"9\"]` and input \"2\\n\" THEN the prompt for `--low` is shown and answered before `--high`'s callback runs. The output is exactly \"Low: 2\\nlow seen by --high: 2\\n2..9\\n\" when the command body echoes `f\"{low}..{high}\"`."
+    },
+    {
+      "id": "R7",
+      "kind": "interaction",
+      "surface": "ctx.get_parameter_source inside callbacks",
+      "text": "GIVEN declaration mode, an option `--first` (default \"a\") declared before an option `--second` whose callback reads `ctx.get_parameter_source(\"first\")` WHEN invoked with only `--second x` THEN inside the callback the source is `click.core.ParameterSource.DEFAULT`, not None, because `--first` has already been processed. If `--first` came from an environment variable or `default_map`, the callback sees `ENVIRONMENT` or `DEFAULT_MAP` in the same way."
+    },
+    {
+      "id": "R8",
+      "kind": "interaction",
+      "surface": "context inheritance to subcommands and context_settings override",
+      "text": "GIVEN a group with `context_settings={\"param_processing_order\": \"declaration\"}` WHEN a subcommand's context is created without its own value for the setting THEN `ctx.param_processing_order` in the subcommand is \"declaration\" and its parameters are processed in declaration order. This also holds for every subcommand of a `chain=True` group. GIVEN a subcommand that sets `context_settings={\"param_processing_order\": \"invocation\"}` under such a group THEN that subcommand uses \"invocation\". The reverse also works: a subcommand can opt into \"declaration\" under a group that uses the default."
+    },
+    {
+      "id": "R9",
+      "kind": "interaction",
+      "surface": "multiple=True options",
+      "text": "GIVEN declaration mode and an option `--tag` with `multiple=True` declared after an option `--name` WHEN invoked with `[\"--tag\", \"x\", \"--name\", \"n\", \"--tag\", \"y\"]` THEN `--tag` is processed exactly once, after `--name`. Its value keeps command-line order: `(\"x\", \"y\")`."
+    },
+    {
+      "id": "R10",
+      "kind": "happy",
+      "surface": "",
+      "text": "GIVEN `click.core.iter_params_for_processing(invocation_order, declaration_order)` called with two arguments THEN it returns exactly what it returned before this feature, and passing `order=\"invocation\"` gives the same result. WHEN called with `order=\"declaration\"` THEN it returns a new list of the parameters in `declaration_order`: all `is_eager` parameters first, then the rest, each group keeping its relative order in `declaration_order`. `invocation_order` is ignored. WHEN called with any other `order` value, for example \"random\", THEN `ValueError` is raised with exactly \"Invalid param_processing_order 'random'. Expected 'invocation' or 'declaration'.\""
+    }
+  ],
+  "slug": "param_processing_order_setting",
+  "task_kind": "additive",
+  "title": "Add a param_processing_order context setting to process parameters in declaration order"
+}

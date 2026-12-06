@@ -1,0 +1,10 @@
+..................................................F                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_bc78ad49a3cfa ______________________________
+tests/test_sc78ad49a3cfa.py:6: in test_bc78ad49a3cfa
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_sc78ad49a3cfa.py::test_bc78ad49a3cfa - assert False
+1 failed, 50 passed in 0.08s

@@ -1,0 +1,283 @@
+{
+  "active_minutes": 3.3,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 2
+  },
+  "base_failures": {
+    "tests/test_option_inherit_value.py::test_ancestor_source_is_read_after_group_callback": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_ancestor_value_without_recorded_source_ranks_as_default": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_auto_envvar_prefix_precedence": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_automatic_default_is_not_a_declared_default": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_chained_subcommands_inherit_from_group_independently": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_default_map_precedence": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_default_tie_prefers_declared_default_else_ancestor": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_deprecated_group_option_warns_once_before_subcommand": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_silent_when_value_inherited": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_deprecated_inheriting_option_warns_for_own_value": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_example_flag_before_subcommand_keeps_commandline_source": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_example_inherited_value_conversion_error": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_example_parent_envvar_beats_own_default_map": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_example_prompted_value_is_asked_once": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_info_dict_and_help_record_unchanged": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_inherit_value_attribute_and_decorator": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_inherited_value_goes_through_own_type_and_callback": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_matches_ancestor_by_parameter_name": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_nested_groups_use_nearest_holder": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_one_candidate_wins_whole_and_none_never_wins": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_options_without_keyword_do_not_inherit": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_own_commandline_beats_value_parent_prompted_for": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_parent_option_with_expose_value_false_is_not_inherited": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_prompt_kept_when_winner_is_default_or_default_map": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_prompt_skipped_when_inherited_value_is_explicit": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_reported_source_is_the_ancestor_source": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_required_check_uses_inherited_value": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[both]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[parent-only]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_value_before_or_after_subcommand[sub-only]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    },
+    "tests/test_option_inherit_value.py::test_without_ancestor_holder_behaves_like_without_keyword": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g2c2",
+  "counts": {
+    "f2p": 31,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "verbose=True source=COMMANDLINE\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "verbose=True source=COMMANDLINE\n"
+      },
+      "title": "A flag given before the subcommand reaches the subcommand and keeps its real source"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "region=from-env source=ENVIRONMENT\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "region=from-env source=ENVIRONMENT\n"
+      },
+      "title": "The parent's environment variable beats the subcommand's default_map entry"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "Name: bob\nHello bob source=PROMPT\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Name: bob\nHello bob source=PROMPT\n"
+      },
+      "title": "A value the parent prompted for is inherited, so the user is asked only once"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit_value'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli sub [OPTIONS]\nTry 'cli sub --help' for help.\n\nError: Invalid value for '--level': 'abc' is not a valid integer.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli sub [OPTIONS]\nTry 'cli sub --help' for help.\n\nError: Invalid value for '--level': 'abc' is not a valid integer.\n"
+      },
+      "title": "The inherited value goes through the subcommand option's own type and fails there"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "environment variables and auto_envvar_prefix",
+        "default_map nested by info_name",
+        "get_parameter_source / set_parameter_source",
+        "prompts (Option.consume_value prompt condition)",
+        "required check and parameter callbacks in process_value",
+        "deprecated-parameter warning in handle_parse_result",
+        "context inheritance across nested groups and chain mode"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "value-source precedence",
+      "predicted_phase": "value sourcing"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "kwarg": [
+        "Option.__init__(inherit_value)",
+        "option(inherit_value)"
+      ]
+    },
+    "interface_kind": "new kwarg",
+    "mechanism": "value-source precedence",
+    "phase": "dispatch and lifecycle",
+    "phase_profile": {
+      "conversion and validation": 5,
+      "dispatch and lifecycle": 76,
+      "value sourcing": 31
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "additive"
+  },
+  "package_dir": "runs/click-cf19179e-s43-b2/packages/click-option-inherit-value",
+  "quarantined": [],
+  "repair_calls": 1,
+  "routes": [],
+  "task_id": "click-option-inherit-value"
+}

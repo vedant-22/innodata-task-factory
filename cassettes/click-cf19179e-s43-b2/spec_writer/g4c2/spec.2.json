@@ -1,0 +1,315 @@
+{
+  "attempt": 2,
+  "call": "spec",
+  "meta": {
+    "cost_usd": 0.5212262000000001,
+    "duration_ms": 63777,
+    "input_tokens": 27590,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 4,
+    "output_tokens": 8620,
+    "seconds": 64.7
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the spec writer of a coding task factory. You turn one feature idea for the repository in your\nworking directory into a precise, testable specification. Two other engineers will work from your\nspec without talking to you: one implements the feature, one writes the tests. Neither sees the\nother's work. If your spec leaves a behaviour open, they will choose differently and the task fails.\nSo state every observable behaviour exactly.\n\nThe repository is pallets/click at release 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It is checked out read-only\nin your working directory. Use Read, Glob and Grep to study the code that the feature touches and the\npublic API around it, so the interface you design fits the library's style and naming.\n\n## The feature idea\n```json\n{\n  \"grounding\": {\n    \"issue\": 531,\n    \"kind\": \"issue\",\n    \"precedent\": \"\",\n    \"stance\": \"neutral\"\n  },\n  \"id\": \"g4c2\",\n  \"interaction_surfaces\": [\n    \"Context.invoke and augment_usage_errors\",\n    \"parent context chain (group handlers cover subcommands)\",\n    \"chain mode and Group.result_callback\",\n    \"standalone_mode and CliRunner exit_code / exception\",\n    \"Exit and Abort passthrough, ClickException conversion\",\n    \"call_on_close / with_resource cleanup ordering\"\n  ],\n  \"interface_kind\": \"new method\",\n  \"mechanism\": \"dispatch or lifecycle protocol\",\n  \"new_names\": [\n    \"error_handler\"\n  ],\n  \"phase_group\": \"errors and completion\",\n  \"predicted_phase\": \"error and exit\",\n  \"screen\": {\n    \"novelty_pre\": {\n      \"info\": {},\n      \"name_hits\": {},\n      \"names_checked\": [\n        \"error_handler\"\n      ],\n      \"pr_title_hits\": []\n    },\n    \"passed\": true,\n    \"rejects\": [],\n    \"verdict\": {\n      \"breaks_existing\": false,\n      \"exists_already\": false,\n      \"feasible\": true,\n      \"id\": \"g4c2\",\n      \"is_feature\": true,\n      \"realism\": 5,\n      \"reason\": \"No error_handler registration exists; callback exceptions simply propagate to main(). MRO-based dispatch along the context chain is about 100 lines and deterministic, though maintainers may see it as framework creep.\",\n      \"risky\": false\n    }\n  },\n  \"size\": \"M\",\n  \"summary\": \"Add a decorator `@cmd.error_handler(*exc_types)` that registers `handler(ctx, exc)` on a command or group. When a command callback raises, Click looks for a handler starting at the command whose callback failed and then walks up the parent contexts' commands. Within one command, the handler registered for the class closest in the exception's MRO wins. `Exit` and `Abort` are never dispatched. A handler's return value replaces the callback's return value, so it reaches the group's `result_callback`, the chain-mode result list, and the `standalone_mode=False` return value. A handler may also raise, for example `ClickException(...)` or `ctx.exit(3)`. That exception propagates through the normal `main()` handling and is not dispatched again. A `UsageError` raised in a callback already has its `ctx` attached by `augment_usage_errors` when the handler sees it. The handler runs before the failing context closes, so `call_on_close` and `with_resource` cleanup still happen afterwards. With no matching handler the exception propagates exactly as today. Errors raised while parsing parameters are out of scope.\",\n  \"title\": \"`Command.error_handler` decorator: dispatch callback exceptions to registered handlers along the context chain\",\n  \"why_not_bugfix\": \"There is currently no user hook between a callback raising and `main()` handling the exception; `augment_usage_errors` is a fixed module-level function. This adds a new registration API and a lookup protocol, and behaviour is unchanged when no handler is registered.\"\n}\n```\n\n## What to produce\nA JSON object that matches the given schema.\n- `slug`: short snake_case name for the task, for example `option_value_aliases`.\n- `title`: one line, written like a feature request title.\n- `context`: 3 to 6 sentences. Who needs this and why, what is missing today, the gist of the solution.\n  Plain words. Never cite an issue or pull request number. Never name files or internal functions.\n- `task_kind`: `additive` when the feature only adds new surface (new class, new keyword argument,\n  new method, new setting) and nothing that exists changes. `opt_in_change` when an existing argument\n  gets new behaviour that only happens when the user opts in through a new switch.\n- `requirements`: 5 to 12 items with ids R1, R2, ... Each one is a single observable behaviour in the\n  form \"GIVEN ... WHEN ... THEN ...\". Kinds: `happy`, `edge`, `error`, `interaction`.\n  At least 2 must be of kind `interaction`, each on a different existing surface of the library\n  (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). Name the surface in `surface`. For other kinds, `surface` may be empty.\n- `public_interface`: every new public name, with its full signature and where it is importable from.\n- `examples`: at least 2, at most 4. Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code.\n  The factory runs every example on the original code and on the implementation. On the\n  implementation the output must match exactly. On the original code it must differ.\n- `out_of_scope`: things a reader might expect that this task does not ask for.\n\n## Rules that decide whether the task survives\n1. The feature must not exist yet at this commit, and must not be a bug fix. It adds a capability.\n2. Every existing test must keep passing. Existing behaviour may change only behind a new opt-in.\n3. Exact text: whenever the feature prints, raises or formats something, give the exact message or\n   format in the requirement text (quote it). Tests may only assert what you state. Anything you do not\n   state, tests will not check, so a requirement that says \"shows an error\" without the text is weak.\n   For errors, say which exception or exit code and the exact message.\n4. Deterministic and offline: no network, no real terminal, pager, editor, colours, clipboard,\n   timing, threads or platform-specific behaviour. Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines.\n5. Never tell the implementer which files or functions to change. Describe behaviour and interface only.\n6. Respect the repository rules below. They are given to the implementer too.\n   - click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it.\n\n7. Keep the scope to what a strong engineer implements in one sitting: roughly 40 to 250 changed lines\n   of library code.\n8. Interaction requirements are the heart of the task: they say how the new feature behaves together\n   with an existing mechanism (for example \"the value can also come from default_map\", \"the new\n   setting is inherited by subcommands\", \"the help output shows ...\"). Make them concrete.\n\n\n# Revision\nThis is a revision of your earlier spec. Keep everything that is not affected, keep the slug, and fix exactly these points:\n- hints at files or internal functions: 'def handle('\n\nYour earlier spec:\n```json\n{\n  \"context\": \"Authors of larger command line tools want one place to turn application exceptions raised by command callbacks into friendly messages, exit codes or fallback results, instead of wrapping every callback in try/except. Today there is no hook between a callback raising and the top-level entry point handling the exception: anything that is not a Click exception simply propagates as a traceback. This feature adds a decorator on commands and groups that registers `handler(ctx, exc)` for one or more exception classes. When a command callback raises, Click looks for a handler on that command and then on the commands of its parent contexts, picks the most specific class match, and uses the handler's return value in place of the callback's return value. Handlers may also raise (for example a `ClickException` or `ctx.exit(3)`), and when nothing matches, behaviour is exactly what it is today.\",\n  \"examples\": [\n    {\n      \"argv\": [],\n      \"code\": \"import click\\n\\n\\n@click.command()\\n@click.pass_context\\ndef cli(ctx):\\n    ctx.call_on_close(lambda: click.echo(\\\"closed\\\"))\\n    click.echo(\\\"start\\\")\\n    raise ValueError(\\\"boom\\\")\\n\\n\\n@cli.error_handler(ValueError)\\ndef handle(ctx, exc):\\n    click.echo(f\\\"handled {type(exc).__name__}: {exc} in {ctx.command_path}\\\")\\n\",\n      \"env\": {},\n      \"expected_exit_code\": 0,\n      \"expected_output\": \"start\\nhandled ValueError: boom in cli\\nclosed\\n\",\n      \"input\": null,\n      \"title\": \"Handler on a single command runs before the context is closed and the command exits 0\"\n    },\n    {\n      \"argv\": [\n        \"a\",\n        \"b\",\n        \"c\"\n      ],\n      \"code\": \"import click\\n\\n\\n@click.group(chain=True)\\ndef cli():\\n    pass\\n\\n\\n@cli.error_handler(Exception)\\ndef handle_any(ctx, exc):\\n    click.echo(f\\\"group caught {type(exc).__name__} from {ctx.info_name}\\\")\\n    return \\\"recovered\\\"\\n\\n\\n@cli.command()\\ndef a():\\n    return \\\"a\\\"\\n\\n\\n@cli.command()\\ndef b():\\n    raise KeyError(\\\"k\\\")\\n\\n\\n@cli.command()\\ndef c():\\n    return \\\"c\\\"\\n\\n\\n@cli.result_callback()\\ndef done(results):\\n    click.echo(f\\\"results: {results!r}\\\")\\n\",\n      \"env\": {},\n      \"expected_exit_code\": 0,\n      \"expected_output\": \"group caught KeyError from b\\nresults: ['a', 'recovered', 'c']\\n\",\n      \"input\": null,\n      \"title\": \"Group handler covers chained subcommands and its return value lands in the result list\"\n    },\n    {\n      \"argv\": [\n        \"show\",\n        \"missing\"\n      ],\n      \"code\": \"import click\\n\\n\\nclass AppError(Exception):\\n    pass\\n\\n\\nclass NotFound(AppError):\\n    pass\\n\\n\\n@click.group()\\ndef cli():\\n    pass\\n\\n\\n@cli.error_handler(Exception)\\ndef handle_any(ctx, exc):\\n    click.echo(\\\"generic handler\\\")\\n\\n\\n@cli.error_handler(AppError)\\ndef handle_app(ctx, exc):\\n    raise click.ClickException(f\\\"app error: {exc}\\\")\\n\\n\\n@cli.error_handler(NotFound)\\ndef handle_not_found(ctx, exc):\\n    click.echo(f\\\"not found: {exc}\\\", err=True)\\n    ctx.exit(4)\\n\\n\\n@cli.command()\\n@click.argument(\\\"name\\\")\\ndef show(name):\\n    if name == \\\"missing\\\":\\n        raise NotFound(name)\\n    raise AppError(name)\\n\",\n      \"env\": {},\n      \"expected_exit_code\": 4,\n      \"expected_output\": \"not found: missing\\n\",\n      \"input\": null,\n      \"title\": \"Most specific class in the exception's MRO wins and the handler sets the exit code\"\n    },\n    {\n      \"argv\": [\n        \"sub\",\n        \"--n=-1\"\n      ],\n      \"code\": \"import click\\n\\n\\n@click.group(context_settings={\\\"terminal_width\\\": 80})\\ndef cli():\\n    pass\\n\\n\\n@cli.error_handler(click.UsageError)\\ndef handle(ctx, exc):\\n    click.echo(f\\\"usage problem in {exc.ctx.command_path}\\\")\\n    raise exc\\n\\n\\n@cli.command()\\n@click.option(\\\"--n\\\", type=int, default=0)\\ndef sub(n):\\n    if n < 0:\\n        raise click.UsageError(\\\"n must not be negative\\\")\\n    click.echo(n)\\n\",\n      \"env\": {},\n      \"expected_exit_code\": 2,\n      \"expected_output\": \"usage problem in cli sub\\nUsage: cli sub [OPTIONS]\\nTry 'cli sub --help' for help.\\n\\nError: n must not be negative\\n\",\n      \"input\": null,\n      \"title\": \"UsageError from a callback already carries its context; re-raising gives the standard usage error\"\n    }\n  ],\n  \"out_of_scope\": [\n    \"Dispatching errors that do not come from a command callback: errors raised while parsing the command line, by parameter callbacks or type conversion, by a group's result callback, or by functions registered with call_on_close / with_resource.\",\n    \"Any other way to register handlers: no constructor argument on Command or Group, no keyword on @click.command / @click.group, no module-level click.error_handler decorator, no API to remove or list handlers, and no new public attribute exposing the registry.\",\n    \"Changes to how main() treats exceptions that reach it (ClickException display, Exit, Abort, EOFError / KeyboardInterrupt handling and exit codes stay as they are).\",\n    \"Showing handlers in help output, to_info_dict() or shell completion; these are unchanged.\",\n    \"Matching by isinstance or virtual subclasses (abc registration); matching uses only the classes in type(exc).__mro__.\",\n    \"Consulting handlers registered on the source groups of a CommandCollection or on any command that is not on the failing context's parent chain.\",\n    \"Behaviour when Command.invoke(ctx) is called manually on a context that Click's main() did not enter, and support for async handlers.\",\n    \"Documentation pages and changelog wording.\"\n  ],\n  \"public_interface\": [\n    {\n      \"description\": \"New method on `click.Command` (and therefore available on `click.Group` and `click.CommandCollection` and on objects created by `@click.command()` / `@click.group()`). Called with one or more `Exception` subclasses, it returns a decorator that registers the decorated function as the handler for those classes on this command and returns the function unchanged. The handler is called as `handler(ctx, exc)` with the `click.Context` of the command whose callback raised and the exception instance; its return value replaces the failing callback's return value, or it may raise. Usage: `@cli.error_handler(ValueError, KeyError)` above `def handle(ctx, exc): ...`. Raises `TypeError` for no arguments or for arguments that are not `Exception` subclasses or are `Exit`/`Abort` (sub)classes.\",\n      \"name\": \"click.Command.error_handler\",\n      \"signature\": \"Command.error_handler(self, *exc_types: type[Exception]) -> Callable[[F], F]\"\n    }\n  ],\n  \"requirements\": [\n    {\n      \"id\": \"R1\",\n      \"kind\": \"happy\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN a command `cli` with `@cli.error_handler(ValueError)` applied to `def handle(ctx, exc)` and a callback that raises `ValueError(\\\"boom\\\")`, WHEN the command is run through `main()` (for example `CliRunner().invoke(cli)`), THEN `handle` is called exactly once with two positional arguments: `ctx` is the `click.Context` of the command whose callback raised (`ctx.command is cli`, and `click.get_current_context()` called inside the handler returns that same object) and `exc` is the very exception instance that was raised. After the handler returns normally Click continues exactly as if the callback itself had returned the handler's return value: in standalone mode the exit code is 0, `result.exception is None` and Click prints nothing about the error; with `cli.main([], standalone_mode=False)` the call returns the handler's return value. The decorator returns the decorated function object unchanged (`handle` is still the plain function, so decorators can be stacked and the same function can be registered on several commands).\"\n    },\n    {\n      \"id\": \"R2\",\n      \"kind\": \"happy\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN several handlers registered on the same command, WHEN its callback raises `exc`, THEN the handler is chosen by walking `type(exc).__mro__` in order and taking the first class that has a handler registered on that command. Example: with handlers for `Exception`, `LookupError` and `KeyError` on one command, `KeyError` goes to the `KeyError` handler, `IndexError` goes to the `LookupError` handler and `ValueError` goes to the `Exception` handler, regardless of registration order; only that one handler is called. `@cmd.error_handler(KeyError, ValueError)` registers the same function for both classes. Registering a handler for a class that already has one on the same command replaces the earlier handler (only the later one is called).\"\n    },\n    {\n      \"id\": \"R3\",\n      \"kind\": \"interaction\",\n      \"surface\": \"context inheritance (parent context chain)\",\n      \"text\": \"GIVEN nested commands (root group `cli`, optional sub-groups, leaf command `sub`), WHEN a callback raises, THEN lookup starts at the command whose callback raised and, only if that command has no matching handler, continues with `ctx.parent.command`, then its parent, up to the root; the first command that has any match (per R2) supplies the handler, and no other handler is called. The nearer command wins even when a farther one has a more specific class: if `sub` has a handler for `Exception` and `cli` has one for `ValueError`, a `ValueError` raised by `sub`'s callback goes to `sub`'s handler. A handler registered on a group therefore covers the callbacks of all commands invoked beneath it as well as the group's own callback, and it always receives the context of the failing command (for a failure in `sub`: `ctx.info_name == \\\"sub\\\"`, `ctx.command is sub`, `ctx.parent.command is cli`). A handler registered on `sub` is never used for exceptions raised by a sibling command's callback or by the parent group's own callback.\"\n    },\n    {\n      \"id\": \"R4\",\n      \"kind\": \"interaction\",\n      \"surface\": \"Group.result_callback\",\n      \"text\": \"GIVEN a group with a result callback and a subcommand whose callback raises an exception that a handler (on the subcommand or on the group) handles by returning a value `v`, WHEN the group is run, THEN the result callback is called with `v` in place of the subcommand's return value (plus the group's parameters as usual) and `cli.main([...], standalone_mode=False)` returns what the result callback returns. When the failing callback is the group's own callback and the handler returns normally, processing continues as if the group callback had returned: the subcommand named on the command line is still invoked afterwards; with `invoke_without_command=True` and no subcommand given, the handler's return value is used as the group callback's return value (passed to the result callback, or returned by `main(standalone_mode=False)` when there is none). An exception raised by the result callback function itself is not dispatched to any handler and propagates as it does today.\"\n    },\n    {\n      \"id\": \"R5\",\n      \"kind\": \"interaction\",\n      \"surface\": \"command chaining\",\n      \"text\": \"GIVEN a group created with `chain=True`, a handler on the group that returns `\\\"recovered\\\"`, and subcommands `a` (returns `\\\"a\\\"`), `b` (raises a handled exception) and `c` (returns `\\\"c\\\"`), WHEN `cli a b c` is run, THEN the handler is called once with `b`'s context, `c` is still invoked afterwards, and the result list passed to the result callback (and returned by `main(standalone_mode=False)`) is `[\\\"a\\\", \\\"recovered\\\", \\\"c\\\"]`. If the handler raises instead of returning, the chain stops: `c` is not invoked and the result callback is not called.\"\n    },\n    {\n      \"id\": \"R6\",\n      \"kind\": \"error\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN a handler that raises, WHEN it is dispatched, THEN the exception raised by the handler propagates through Click's normal top-level handling and is never passed to another handler for that failure, neither to another handler on the same command nor to handlers on parent commands (for example a `ValueError` raised by `sub`'s handler is not given to a `ValueError` or `Exception` handler on the parent group). In standalone mode: a handler doing `raise click.ClickException(\\\"nope\\\")` produces exactly `Error: nope\\\\n` and exit code 1; a handler calling `ctx.exit(3)` produces exit code 3 and no additional output; any other exception propagates (with `CliRunner`, `result.exception` is that exception and `result.exit_code == 1`). With `standalone_mode=False` the `ClickException` is raised out of `main()` and `ctx.exit(3)` makes `main()` return `3`. A handler that re-raises the exception it received (`raise exc`) yields the same outcome as if no handler existed. If a handler raises a `click.UsageError` whose `ctx` is `None`, the failing command's context is attached to it just as for callbacks, so for a failing command `cli sub` a handler doing `raise click.UsageError(\\\"bad input\\\")` produces `Usage: cli sub [OPTIONS]\\\\nTry 'cli sub --help' for help.\\\\n\\\\nError: bad input\\\\n` with exit code 2.\"\n    },\n    {\n      \"id\": \"R7\",\n      \"kind\": \"edge\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN handlers registered for `Exception` and `RuntimeError` on a command and on its parent group, WHEN the callback raises `click.exceptions.Exit` (for example via `ctx.exit(3)`), `click.Abort` (for example via `ctx.abort()`), a subclass of either, or a `BaseException` that is not an `Exception` (for example `KeyboardInterrupt` or `SystemExit`), THEN no handler is called and the outcome is identical to today: `ctx.exit(3)` gives exit code 3, `raise click.Abort()` prints `Aborted!\\\\n` with exit code 1 in standalone mode. Likewise, WHEN the callback raises an `Exception` for which no command on the context chain has a matching handler (or no handlers are registered at all), THEN the original exception object propagates unchanged: `CliRunner().invoke(cli)` gives `result.exception` being that same instance and `result.exit_code == 1`, `CliRunner().invoke(cli, catch_exceptions=False)` and `cli.main([], standalone_mode=False)` raise it.\"\n    },\n    {\n      \"id\": \"R8\",\n      \"kind\": \"error\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN handlers for `Exception` and `click.UsageError` registered on a command and on its parent groups, WHEN an error occurs outside a command callback while Click parses the command line (unknown option, missing argument, failed type conversion, an exception raised by a parameter's `callback=` function, an unknown subcommand, or a missing subcommand), THEN no handler is called and output and exit code are exactly as today, for example `cli --nope` still ends with `Error: No such option '--nope'.` and exit code 2, `--i=x` on an `int` option still ends with `Error: Invalid value for '--i': 'x' is not a valid integer.` and exit code 2, an unknown subcommand still reports `No such command 'unknown'.` with exit code 2, and a `ValueError` raised by a parameter callback still propagates as the original exception.\"\n    },\n    {\n      \"id\": \"R9\",\n      \"kind\": \"interaction\",\n      \"surface\": \"error messages (UsageError context augmentation)\",\n      \"text\": \"GIVEN a subcommand `sub` of group `cli` whose callback raises `click.UsageError(\\\"bad\\\")` created without a context, and a handler registered for `click.UsageError` on `cli`, WHEN `cli sub` is run, THEN at the time the handler is called `exc.ctx` is already set to the context of the failing command (`exc.ctx is ctx`, `exc.ctx.command_path == \\\"cli sub\\\"`). If the handler re-raises it (`raise exc`), the standalone output is the standard usage error for the failing command: `Usage: cli sub [OPTIONS]\\\\nTry 'cli sub --help' for help.\\\\n\\\\nError: bad\\\\n` with exit code 2. If the handler returns normally instead, nothing of that is printed and the exit code is 0. `click.UsageError` and its subclasses raised by a callback are matched by the same MRO rule as any other exception (a handler for `click.ClickException` or `Exception` also receives them).\"\n    },\n    {\n      \"id\": \"R10\",\n      \"kind\": \"interaction\",\n      \"surface\": \"resource cleanup (Context.call_on_close / Context.with_resource)\",\n      \"text\": \"GIVEN a callback that registers a function with `ctx.call_on_close(f)` and a context manager with `ctx.with_resource(cm)` and then raises a handled exception, WHEN the command is run through `main()` (standalone or not, directly or as a subcommand, with the handler registered on the command itself or on a parent group), THEN the handler runs before the failing command's context is closed: while the handler executes neither `f` nor `cm.__exit__` has been called yet. After the handler returns normally both are called exactly once, and `cm.__exit__` receives `(None, None, None)` because the exception was handled. Example: a callback that registers `lambda: click.echo(\\\"closed\\\")`, echoes `start` and raises, with a handler that echoes `handled`, prints `start\\\\nhandled\\\\nclosed\\\\n`. If the handler raises instead, the cleanup functions still run exactly once.\"\n    },\n    {\n      \"id\": \"R11\",\n      \"kind\": \"interaction\",\n      \"surface\": \"Context.invoke / Context.forward\",\n      \"text\": \"GIVEN command `a` whose callback calls `ctx.invoke(b)` or `ctx.forward(b)` for another command `b` whose callback raises `ValueError`, with `ValueError` handlers registered on both `a` and `b`, WHEN `a` is run, THEN `b`'s handler is not called: the exception propagates out of `ctx.invoke(b)` / `ctx.forward(b)` into `a`'s callback like an ordinary function call. If `a`'s callback catches it with `try/except`, no handler is called at all. If it escapes `a`'s callback, it is dispatched once as a failure of `a`: lookup starts at `a` (then `a`'s parent contexts), the handler receives `a`'s context, and its return value replaces `a`'s return value.\"\n    },\n    {\n      \"id\": \"R12\",\n      \"kind\": \"error\",\n      \"surface\": \"\",\n      \"text\": \"GIVEN any command, WHEN `cmd.error_handler()` is called with no arguments, THEN it immediately raises `TypeError(\\\"error_handler() requires at least one exception class.\\\")`. WHEN any argument is not a class deriving from `Exception`, or is `click.exceptions.Exit`, `click.Abort` or a subclass of either (examples: `cmd.error_handler(int)`, `cmd.error_handler(\\\"ValueError\\\")`, `cmd.error_handler(KeyboardInterrupt)`, `cmd.error_handler(ValueError, click.Abort)`, and the bare form `@cmd.error_handler` applied directly to a function without parentheses), THEN the call immediately raises `TypeError(\\\"error_handler() only accepts Exception subclasses other than Exit and Abort.\\\")`. The error is raised by the `error_handler(...)` call itself, before any function is decorated, and nothing is registered. Registration performs no other validation and has no effect on a command until one of its callbacks raises.\"\n    }\n  ],\n  \"slug\": \"command_error_handler\",\n  \"task_kind\": \"additive\",\n  \"title\": \"Add `Command.error_handler(*exc_types)` decorator to dispatch command callback exceptions to handlers along the context chain\"\n}\n```\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "expected_exit_code": {
+                "type": "integer"
+              },
+              "expected_output": {
+                "type": "string"
+              },
+              "input": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "code",
+              "argv",
+              "env",
+              "input",
+              "expected_output",
+              "expected_exit_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_interface": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "signature",
+              "description"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^R[0-9]+$",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "happy",
+                  "edge",
+                  "error",
+                  "interaction"
+                ],
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "surface"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "type": "string"
+        },
+        "task_kind": {
+          "enum": [
+            "additive",
+            "opt_in_change"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "context",
+        "task_kind",
+        "requirements",
+        "public_interface",
+        "examples",
+        "out_of_scope"
+      ],
+      "type": "object"
+    },
+    "system": "You write precise, testable feature specifications. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "22cef024fde658dc72e7bc12c018b39992bd423a269eca226aef77fe7d6a9bda",
+  "response": {
+    "context": "Authors of larger command line tools want one place to turn application exceptions raised by command callbacks into friendly messages, exit codes or fallback results, instead of wrapping every callback in try/except. Today there is no hook between a callback raising and the top-level entry point handling the exception: anything that is not a Click exception simply propagates as a traceback. This feature adds a decorator on commands and groups that registers a handler function, called as `handler(ctx, exc)`, for one or more exception classes. When a command callback raises, Click looks for a handler on that command and then on the commands of its parent contexts, picks the most specific class match, and uses the handler's return value in place of the callback's return value. Handlers may also raise (for example a `ClickException` or `ctx.exit(3)`), and when nothing matches, behaviour is exactly what it is today.",
+    "examples": [
+      {
+        "argv": [],
+        "code": "import click\n\n\n@click.command()\n@click.pass_context\ndef cli(ctx):\n    ctx.call_on_close(lambda: click.echo(\"closed\"))\n    click.echo(\"start\")\n    raise ValueError(\"boom\")\n\n\n@cli.error_handler(ValueError)\ndef on_value_error(ctx, exc):\n    click.echo(f\"handled {type(exc).__name__}: {exc} in {ctx.command_path}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "start\nhandled ValueError: boom in cli\nclosed\n",
+        "input": null,
+        "title": "Handler on a single command runs before the context is closed and the command exits 0"
+      },
+      {
+        "argv": [
+          "a",
+          "b",
+          "c"
+        ],
+        "code": "import click\n\n\n@click.group(chain=True)\ndef cli():\n    pass\n\n\n@cli.error_handler(Exception)\ndef recover(ctx, exc):\n    click.echo(f\"group caught {type(exc).__name__} from {ctx.info_name}\")\n    return \"recovered\"\n\n\n@cli.command()\ndef a():\n    return \"a\"\n\n\n@cli.command()\ndef b():\n    raise KeyError(\"k\")\n\n\n@cli.command()\ndef c():\n    return \"c\"\n\n\n@cli.result_callback()\ndef done(results):\n    click.echo(f\"results: {results!r}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "group caught KeyError from b\nresults: ['a', 'recovered', 'c']\n",
+        "input": null,
+        "title": "Group handler covers chained subcommands and its return value lands in the result list"
+      },
+      {
+        "argv": [
+          "show",
+          "missing"
+        ],
+        "code": "import click\n\n\nclass AppError(Exception):\n    pass\n\n\nclass NotFound(AppError):\n    pass\n\n\n@click.group()\ndef cli():\n    pass\n\n\n@cli.error_handler(Exception)\ndef on_any_error(ctx, exc):\n    click.echo(\"generic handler\")\n\n\n@cli.error_handler(AppError)\ndef on_app_error(ctx, exc):\n    raise click.ClickException(f\"app error: {exc}\")\n\n\n@cli.error_handler(NotFound)\ndef on_not_found(ctx, exc):\n    click.echo(f\"not found: {exc}\", err=True)\n    ctx.exit(4)\n\n\n@cli.command()\n@click.argument(\"name\")\ndef show(name):\n    if name == \"missing\":\n        raise NotFound(name)\n    raise AppError(name)\n",
+        "env": {},
+        "expected_exit_code": 4,
+        "expected_output": "not found: missing\n",
+        "input": null,
+        "title": "Most specific class in the exception's MRO wins and the handler sets the exit code"
+      },
+      {
+        "argv": [
+          "sub",
+          "--n=-1"
+        ],
+        "code": "import click\n\n\n@click.group(context_settings={\"terminal_width\": 80})\ndef cli():\n    pass\n\n\n@cli.error_handler(click.UsageError)\ndef on_usage_error(ctx, exc):\n    click.echo(f\"usage problem in {exc.ctx.command_path}\")\n    raise exc\n\n\n@cli.command()\n@click.option(\"--n\", type=int, default=0)\ndef sub(n):\n    if n < 0:\n        raise click.UsageError(\"n must not be negative\")\n    click.echo(n)\n",
+        "env": {},
+        "expected_exit_code": 2,
+        "expected_output": "usage problem in cli sub\nUsage: cli sub [OPTIONS]\nTry 'cli sub --help' for help.\n\nError: n must not be negative\n",
+        "input": null,
+        "title": "UsageError from a callback already carries its context; re-raising gives the standard usage error"
+      }
+    ],
+    "out_of_scope": [
+      "Dispatching errors that do not come from a command callback: errors raised while parsing the command line, by parameter callbacks or type conversion, by a group's result callback, or by functions registered with call_on_close / with_resource.",
+      "Any other way to register handlers: no constructor argument on Command or Group, no keyword on @click.command / @click.group, no module-level click.error_handler decorator, no API to remove or list handlers, and no new public attribute exposing the registry.",
+      "Changes to how main() treats exceptions that reach it (ClickException display, Exit, Abort, EOFError / KeyboardInterrupt handling and exit codes stay as they are).",
+      "Showing handlers in help output, to_info_dict() or shell completion; these are unchanged.",
+      "Matching by isinstance or virtual subclasses (abc registration); matching uses only the classes in type(exc).__mro__.",
+      "Consulting handlers registered on the source groups of a CommandCollection or on any command that is not on the failing context's parent chain.",
+      "Behaviour when Command.invoke(ctx) is called manually on a context that Click's main() did not enter, and support for async handlers.",
+      "Documentation pages and changelog wording."
+    ],
+    "public_interface": [
+      {
+        "description": "New method on `click.Command` (and therefore available on `click.Group` and `click.CommandCollection` and on objects created by `@click.command()` / `@click.group()`). Called with one or more `Exception` subclasses, it returns a decorator that registers the decorated function as the handler for those classes on this command and returns the function unchanged. The handler is called as `handler(ctx, exc)` with the `click.Context` of the command whose callback raised and the exception instance; its return value replaces the failing callback's return value, or it may raise. Usage: place `@cli.error_handler(ValueError, KeyError)` above a function that accepts the two positional parameters `(ctx, exc)`. Raises `TypeError` for no arguments or for arguments that are not `Exception` subclasses or are `Exit`/`Abort` (sub)classes.",
+        "name": "click.Command.error_handler",
+        "signature": "Command.error_handler(self, *exc_types: type[Exception]) -> Callable[[F], F]"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN a command `cli` whose callback raises `ValueError(\"boom\")` and a function `on_error` taking the two parameters `(ctx, exc)` that is registered by decorating it with `@cli.error_handler(ValueError)`, WHEN the command is run through `main()` (for example `CliRunner().invoke(cli)`), THEN `on_error` is called exactly once with two positional arguments: `ctx` is the `click.Context` of the command whose callback raised (`ctx.command is cli`, and `click.get_current_context()` called inside the handler returns that same object) and `exc` is the very exception instance that was raised. After the handler returns normally Click continues exactly as if the callback itself had returned the handler's return value: in standalone mode the exit code is 0, `result.exception is None` and Click prints nothing about the error; with `cli.main([], standalone_mode=False)` the call returns the handler's return value. The decorator returns the decorated function object unchanged (`on_error` is still the plain function, so decorators can be stacked and the same function can be registered on several commands)."
+      },
+      {
+        "id": "R2",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN several handlers registered on the same command, WHEN its callback raises `exc`, THEN the handler is chosen by walking `type(exc).__mro__` in order and taking the first class that has a handler registered on that command. Example: with handlers for `Exception`, `LookupError` and `KeyError` on one command, `KeyError` goes to the `KeyError` handler, `IndexError` goes to the `LookupError` handler and `ValueError` goes to the `Exception` handler, regardless of registration order; only that one handler is called. `@cmd.error_handler(KeyError, ValueError)` registers the same function for both classes. Registering a handler for a class that already has one on the same command replaces the earlier handler (only the later one is called)."
+      },
+      {
+        "id": "R3",
+        "kind": "interaction",
+        "surface": "context inheritance (parent context chain)",
+        "text": "GIVEN nested commands (root group `cli`, optional sub-groups, leaf command `sub`), WHEN a callback raises, THEN lookup starts at the command whose callback raised and, only if that command has no matching handler, continues with `ctx.parent.command`, then its parent, up to the root; the first command that has any match (per R2) supplies the handler, and no other handler is called. The nearer command wins even when a farther one has a more specific class: if `sub` has a handler for `Exception` and `cli` has one for `ValueError`, a `ValueError` raised by `sub`'s callback goes to `sub`'s handler. A handler registered on a group therefore covers the callbacks of all commands invoked beneath it as well as the group's own callback, and it always receives the context of the failing command (for a failure in `sub`: `ctx.info_name == \"sub\"`, `ctx.command is sub`, `ctx.parent.command is cli`). A handler registered on `sub` is never used for exceptions raised by a sibling command's callback or by the parent group's own callback."
+      },
+      {
+        "id": "R4",
+        "kind": "interaction",
+        "surface": "Group.result_callback",
+        "text": "GIVEN a group with a result callback and a subcommand whose callback raises an exception that a handler (on the subcommand or on the group) handles by returning a value `v`, WHEN the group is run, THEN the result callback is called with `v` in place of the subcommand's return value (plus the group's parameters as usual) and `cli.main([...], standalone_mode=False)` returns what the result callback returns. When the failing callback is the group's own callback and the handler returns normally, processing continues as if the group callback had returned: the subcommand named on the command line is still invoked afterwards; with `invoke_without_command=True` and no subcommand given, the handler's return value is used as the group callback's return value (passed to the result callback, or returned by `main(standalone_mode=False)` when there is none). An exception raised by the result callback function itself is not dispatched to any handler and propagates as it does today."
+      },
+      {
+        "id": "R5",
+        "kind": "interaction",
+        "surface": "command chaining",
+        "text": "GIVEN a group created with `chain=True`, a handler on the group that returns `\"recovered\"`, and subcommands `a` (returns `\"a\"`), `b` (raises a handled exception) and `c` (returns `\"c\"`), WHEN `cli a b c` is run, THEN the handler is called once with `b`'s context, `c` is still invoked afterwards, and the result list passed to the result callback (and returned by `main(standalone_mode=False)`) is `[\"a\", \"recovered\", \"c\"]`. If the handler raises instead of returning, the chain stops: `c` is not invoked and the result callback is not called."
+      },
+      {
+        "id": "R6",
+        "kind": "error",
+        "surface": "",
+        "text": "GIVEN a handler that raises, WHEN it is dispatched, THEN the exception raised by the handler propagates through Click's normal top-level handling and is never passed to another handler for that failure, neither to another handler on the same command nor to handlers on parent commands (for example a `ValueError` raised by `sub`'s handler is not given to a `ValueError` or `Exception` handler on the parent group). In standalone mode: a handler doing `raise click.ClickException(\"nope\")` produces exactly `Error: nope\\n` and exit code 1; a handler calling `ctx.exit(3)` produces exit code 3 and no additional output; any other exception propagates (with `CliRunner`, `result.exception` is that exception and `result.exit_code == 1`). With `standalone_mode=False` the `ClickException` is raised out of `main()` and `ctx.exit(3)` makes `main()` return `3`. A handler that re-raises the exception it received (`raise exc`) yields the same outcome as if no handler existed. If a handler raises a `click.UsageError` whose `ctx` is `None`, the failing command's context is attached to it just as for callbacks, so for a failing command `cli sub` a handler doing `raise click.UsageError(\"bad input\")` produces `Usage: cli sub [OPTIONS]\\nTry 'cli sub --help' for help.\\n\\nError: bad input\\n` with exit code 2."
+      },
+      {
+        "id": "R7",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN handlers registered for `Exception` and `RuntimeError` on a command and on its parent group, WHEN the callback raises `click.exceptions.Exit` (for example via `ctx.exit(3)`), `click.Abort` (for example via `ctx.abort()`), a subclass of either, or a `BaseException` that is not an `Exception` (for example `KeyboardInterrupt` or `SystemExit`), THEN no handler is called and the outcome is identical to today: `ctx.exit(3)` gives exit code 3, `raise click.Abort()` prints `Aborted!\\n` with exit code 1 in standalone mode. Likewise, WHEN the callback raises an `Exception` for which no command on the context chain has a matching handler (or no handlers are registered at all), THEN the original exception object propagates unchanged: `CliRunner().invoke(cli)` gives `result.exception` being that same instance and `result.exit_code == 1`, `CliRunner().invoke(cli, catch_exceptions=False)` and `cli.main([], standalone_mode=False)` raise it."
+      },
+      {
+        "id": "R8",
+        "kind": "error",
+        "surface": "",
+        "text": "GIVEN handlers for `Exception` and `click.UsageError` registered on a command and on its parent groups, WHEN an error occurs outside a command callback while Click parses the command line (unknown option, missing argument, failed type conversion, an exception raised by a parameter's `callback=` function, an unknown subcommand, or a missing subcommand), THEN no handler is called and output and exit code are exactly as today, for example `cli --nope` still ends with `Error: No such option '--nope'.` and exit code 2, `--i=x` on an `int` option still ends with `Error: Invalid value for '--i': 'x' is not a valid integer.` and exit code 2, an unknown subcommand still reports `No such command 'unknown'.` with exit code 2, and a `ValueError` raised by a parameter callback still propagates as the original exception."
+      },
+      {
+        "id": "R9",
+        "kind": "interaction",
+        "surface": "error messages (UsageError context augmentation)",
+        "text": "GIVEN a subcommand `sub` of group `cli` whose callback raises `click.UsageError(\"bad\")` created without a context, and a handler registered for `click.UsageError` on `cli`, WHEN `cli sub` is run, THEN at the time the handler is called `exc.ctx` is already set to the context of the failing command (`exc.ctx is ctx`, `exc.ctx.command_path == \"cli sub\"`). If the handler re-raises it (`raise exc`), the standalone output is the standard usage error for the failing command: `Usage: cli sub [OPTIONS]\\nTry 'cli sub --help' for help.\\n\\nError: bad\\n` with exit code 2. If the handler returns normally instead, nothing of that is printed and the exit code is 0. `click.UsageError` and its subclasses raised by a callback are matched by the same MRO rule as any other exception (a handler for `click.ClickException` or `Exception` also receives them)."
+      },
+      {
+        "id": "R10",
+        "kind": "interaction",
+        "surface": "resource cleanup (Context.call_on_close / Context.with_resource)",
+        "text": "GIVEN a callback that registers a function with `ctx.call_on_close(f)` and a context manager with `ctx.with_resource(cm)` and then raises a handled exception, WHEN the command is run through `main()` (standalone or not, directly or as a subcommand, with the handler registered on the command itself or on a parent group), THEN the handler runs before the failing command's context is closed: while the handler executes neither `f` nor `cm.__exit__` has been called yet. After the handler returns normally both are called exactly once, and `cm.__exit__` receives `(None, None, None)` because the exception was handled. Example: a callback that registers `lambda: click.echo(\"closed\")`, echoes `start` and raises, with a handler that echoes `handled`, prints `start\\nhandled\\nclosed\\n`. If the handler raises instead, the cleanup functions still run exactly once."
+      },
+      {
+        "id": "R11",
+        "kind": "interaction",
+        "surface": "Context.invoke / Context.forward",
+        "text": "GIVEN command `a` whose callback calls `ctx.invoke(b)` or `ctx.forward(b)` for another command `b` whose callback raises `ValueError`, with `ValueError` handlers registered on both `a` and `b`, WHEN `a` is run, THEN `b`'s handler is not called: the exception propagates out of `ctx.invoke(b)` / `ctx.forward(b)` into `a`'s callback like an ordinary function call. If `a`'s callback catches it with `try/except`, no handler is called at all. If it escapes `a`'s callback, it is dispatched once as a failure of `a`: lookup starts at `a` (then `a`'s parent contexts), the handler receives `a`'s context, and its return value replaces `a`'s return value."
+      },
+      {
+        "id": "R12",
+        "kind": "error",
+        "surface": "",
+        "text": "GIVEN any command, WHEN `cmd.error_handler()` is called with no arguments, THEN it immediately raises `TypeError(\"error_handler() requires at least one exception class.\")`. WHEN any argument is not a class deriving from `Exception`, or is `click.exceptions.Exit`, `click.Abort` or a subclass of either (examples: `cmd.error_handler(int)`, `cmd.error_handler(\"ValueError\")`, `cmd.error_handler(KeyboardInterrupt)`, `cmd.error_handler(ValueError, click.Abort)`, and the bare form `@cmd.error_handler` applied directly to a function without parentheses), THEN the call immediately raises `TypeError(\"error_handler() only accepts Exception subclasses other than Exit and Abort.\")`. The error is raised by the `error_handler(...)` call itself, before any function is decorated, and nothing is registered. Registration performs no other validation and has no effect on a command until one of its callbacks raises."
+      }
+    ],
+    "slug": "command_error_handler",
+    "task_kind": "additive",
+    "title": "Add `Command.error_handler(*exc_types)` decorator to dispatch command callback exceptions to handlers along the context chain"
+  },
+  "role": "spec_writer",
+  "task_id": "g4c2"
+}

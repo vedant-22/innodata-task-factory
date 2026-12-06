@@ -1,0 +1,151 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..db73b37 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -340,6 +340,7 @@ class Context:
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+     _param_default_explicit: dict[str, bool]
++    _inherited_params: set[str]
+     _exit_stack: ExitStack
+ 
+     def __init__(
+@@ -515,6 +516,9 @@ class Context:
+         # tie-break feature-switch groups where multiple options share a parameter name
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
++        # Names of the parameters whose value was inherited from an ancestor
++        # context by an option declared with ``inherit_value=True``.
++        self._inherited_params = set()
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -2795,6 +2799,7 @@ class Parameter(ABC):
+                 self.deprecated
+                 and value is not UNSET
+                 and source < ParameterSource.DEFAULT_MAP
++                and self.name not in getattr(ctx, "_inherited_params", ())
+             ):
+                 message = _(
+                     "DeprecationWarning: The {param_type} {name!r} is deprecated."
+@@ -2932,6 +2937,11 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param inherit_value: if this is ``True``, the option also considers the
++        same-named value of its nearest ancestor context (the closest parent
++        context whose ``params`` hold this option's name) and takes it when
++        that value comes from a more explicit :class:`ParameterSource` than
++        the option's own value.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.4.0
+@@ -2979,6 +2989,7 @@ class Option(Parameter):
+     show_default: bool | str | None
+     show_choices: bool
+     show_envvar: bool
++    inherit_value: bool
+ 
+     def __init__(
+         self,
+@@ -2999,6 +3010,7 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        inherit_value: bool = False,
+         **attrs: t.Any,
+     ) -> None:
+         super().__init__(
+@@ -3010,6 +3022,8 @@ class Option(Parameter):
+             **attrs,
+         )
+ 
++        self.inherit_value = inherit_value
++
+         # Phase 1: prompt-related attributes. ``_infer_flag_kind`` reads ``self.prompt``
+         # and ``self.prompt_required`` so this must run first.
+         if prompt is True:
+@@ -3638,6 +3652,16 @@ class Option(Parameter):
+         """
+         value, source = super().consume_value(ctx, opts)
+ 
++        # Compete with the same-named value of the nearest ancestor context if the
++        # option opted in. The own candidate is the value resolved above, before any
++        # prompt. A value from the option's own command line always wins.
++        inherited = False
++        if self.inherit_value and source is not ParameterSource.COMMANDLINE:
++            candidate = self._lookup_inherited_value(ctx, source)
++            if candidate is not None:
++                value, source = candidate
++                inherited = True
++
+         # The parser emits a sentinel when a flag is allowed to be used without a value.
+         # Resolve it to a prompt or to the activation value depending on the option's
+         # configuration.
+@@ -3655,7 +3679,8 @@ class Option(Parameter):
+         # containing the FLAG_NEEDS_VALUE sentinel, replacing each occurrence with the
+         # activation value.
+         elif (
+-            self.multiple
++            not inherited
++            and self.multiple
+             and value is not UNSET
+             and isinstance(value, cabc.Iterable)
+             and source < ParameterSource.DEFAULT_MAP
+@@ -3677,9 +3702,56 @@ class Option(Parameter):
+         ):
+             value = self.prompt_for_value(ctx)
+             source = ParameterSource.PROMPT
++            inherited = False
++
++        inherited_params = getattr(ctx, "_inherited_params", None)
++        if inherited_params is not None and self.name:
++            if inherited:
++                inherited_params.add(self.name)
++            else:
++                inherited_params.discard(self.name)
+ 
+         return value, source
+ 
++    def _lookup_inherited_value(
++        self, ctx: Context, own_source: ParameterSource
++    ) -> tuple[t.Any, ParameterSource] | None:
++        """Return the value and source of the same-named parameter of the nearest
++        ancestor context if it beats this option's own candidate, else ``None``.
++
++        The nearest ancestor is the closest parent context whose :attr:`Context.params`
++        holds this option's name. Its value wins if it is not ``None`` and its source
++        is strictly more explicit than ``own_source``, or if both sources are
++        :attr:`ParameterSource.DEFAULT` and this option has no declared ``default``.
++
++        :meta private:
++        """
++        if not self.name:
++            return None
++
++        ancestor = ctx.parent
++        while ancestor is not None and self.name not in ancestor.params:
++            ancestor = ancestor.parent
++
++        if ancestor is None:
++            return None
++
++        value = ancestor.params[self.name]
++        if value is None or value is UNSET:
++            return None
++
++        ancestor_source = ancestor.get_parameter_source(self.name)
++        if ancestor_source is None:
++            ancestor_source = ParameterSource.DEFAULT
++
++        if ancestor_source < own_source or (
++            ancestor_source == own_source == ParameterSource.DEFAULT
++            and not self._default_explicit
++        ):
++            return value, ancestor_source
++
++        return None
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.

@@ -1,0 +1,29 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "Context.invoke and augment_usage_errors",
+      "parent context chain (group handlers cover subcommands)",
+      "chain mode and Group.result_callback",
+      "standalone_mode and CliRunner exit_code / exception",
+      "Exit and Abort passthrough, ClickException conversion",
+      "call_on_close / with_resource cleanup ordering"
+    ],
+    "interface_kind": "new method",
+    "mechanism": "dispatch or lifecycle protocol",
+    "predicted_phase": "error and exit"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "method": [
+      "Command.error_handler"
+    ]
+  },
+  "interface_kind": "new method",
+  "mechanism": "dispatch or lifecycle protocol",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "dispatch and lifecycle": 148
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

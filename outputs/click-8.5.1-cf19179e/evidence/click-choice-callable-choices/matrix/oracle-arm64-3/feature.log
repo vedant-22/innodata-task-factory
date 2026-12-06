@@ -1,0 +1,10 @@
+..................................................F                      [100%]
+=================================== FAILURES ===================================
+______________________________ test_b22ba4045d605 ______________________________
+tests/test_s22ba4045d605.py:6: in test_b22ba4045d605
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_s22ba4045d605.py::test_b22ba4045d605 - assert False
+1 failed, 50 passed in 0.08s
