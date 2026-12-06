@@ -1,0 +1,352 @@
+{
+  "active_minutes": 15.5,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 1
+  },
+  "base_failures": {
+    "tests/test_atomic_skip_unchanged.py::test_close_without_writing[empty]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_close_without_writing[non-empty]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-differ]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-match]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_dash_param_writes_to_stdout": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[dash]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[different]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[identical]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_example_open_file_kept_or_written": {
+      "class": "missing_surface",
+      "message": "assert TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\") is None\n +  where TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\") = <Result TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[file_param]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[open_file]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[binary]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[large]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[text]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[different]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[large-tail]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[longer]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[missing]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[shorter]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[text]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[a-atomic-false-eager]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-default]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-lazy]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-atomic-false]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-default]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-eager]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-lazy]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[wb-default]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[different]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[identical]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_lazy_param_not_written_leaves_target_untouched": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_non_lazy_param[identical]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_non_lazy_param[nothing]": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_dash_writes_to_stdout_and_keeps_it_open": {
+      "class": "missing_surface",
+      "message": "assert TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\") is None\n +  where TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\") = <Result TypeError(\"open_file() got an unexpected keyword argument 'skip_unchanged'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[explicit_close]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[with_block]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-eager]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-lazy]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-eager]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-lazy]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-eager]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-lazy]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_skip_unchanged_attribute_on_file_type": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'File' object has no attribute 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[latin-1]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[utf-8]": {
+      "class": "missing_surface",
+      "message": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    },
+    "tests/test_atomic_skip_unchanged.py::test_to_info_dict_does_not_report_skip_unchanged": {
+      "class": "missing_surface",
+      "message": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "m1-atomic-unchanged",
+  "counts": {
+    "f2p": 46,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "a: written\na: kept\nb: written\nb: kept\n['config.h']\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "a: written\na: kept\nb: written\nb: kept\n['config.h']\n"
+      },
+      "title": "open_file: identical content keeps the file, new or different content writes it"
+    },
+    {
+      "base": {
+        "exception": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "VERSION = 1 (kept)\nVERSION = 2 (replaced)\nVERSION = 2 (kept)\n['version.py']\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "VERSION = 1 (kept)\nVERSION = 2 (replaced)\nVERSION = 2 (kept)\n['version.py']\n"
+      },
+      "title": "click.File parameter (lazy by default): the target is only replaced when the generated content changed"
+    },
+    {
+      "base": {
+        "exception": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "VERSION = 1\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "VERSION = 1\n"
+      },
+      "title": "'-' from an environment variable still means stdout; atomic and skip_unchanged are ignored"
+    },
+    {
+      "base": {
+        "exception": "TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "File: 'skip_unchanged' requires 'atomic=True'.\nopen_file: 'skip_unchanged' requires 'atomic=True'.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "File: 'skip_unchanged' requires 'atomic=True'.\nopen_file: 'skip_unchanged' requires 'atomic=True'.\n"
+      },
+      "title": "skip_unchanged without atomic=True is rejected with a ValueError"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "click.File parameter type",
+        "lazy files",
+        "the '-' stdout convention"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "I/O side-effect semantics",
+      "predicted_phase": "I/O side effects"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "kwarg": [
+        "File.__init__(skip_unchanged)",
+        "open_file(skip_unchanged)",
+        "open_stream(skip_unchanged)"
+      ]
+    },
+    "interface_kind": "new semantics behind an opt-in",
+    "mechanism": "I/O side-effect semantics",
+    "phase": "I/O side effects",
+    "phase_profile": {
+      "I/O side effects": 108,
+      "conversion and validation": 32
+    }
+  },
+  "package_dir": "/Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged",
+  "quarantined": [],
+  "repair_calls": 0,
+  "routes": [],
+  "task_id": "click-atomic-skip-unchanged"
+}

@@ -1,0 +1,27 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "click.File parameter type",
+      "lazy files",
+      "the '-' stdout convention"
+    ],
+    "interface_kind": "new kwarg",
+    "mechanism": "I/O side-effect semantics",
+    "predicted_phase": "I/O side effects"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "kwarg": [
+      "File.__init__(skip_unchanged)",
+      "open_file(skip_unchanged)",
+      "open_stream(skip_unchanged)"
+    ]
+  },
+  "interface_kind": "new semantics behind an opt-in",
+  "mechanism": "I/O side-effect semantics",
+  "phase": "I/O side effects",
+  "phase_profile": {
+    "I/O side effects": 108,
+    "conversion and validation": 32
+  }
+}

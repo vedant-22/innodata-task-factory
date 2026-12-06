@@ -1,0 +1,267 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                         [100%]
+=================================== FAILURES ===================================
+_______ test_file_param_identical_content_leaves_target_untouched[text] ________
+tests/test_atomic_skip_unchanged.py:76: in test_file_param_identical_content_leaves_target_untouched
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+______ test_file_param_identical_content_leaves_target_untouched[binary] _______
+tests/test_atomic_skip_unchanged.py:76: in test_file_param_identical_content_leaves_target_untouched
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_param_identical_content_leaves_target_untouched[large] _______
+tests/test_atomic_skip_unchanged.py:76: in test_file_param_identical_content_leaves_target_untouched
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_param_missing_or_different_target_is_written[missing] ________
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+______ test_file_param_missing_or_different_target_is_written[different] _______
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+________ test_file_param_missing_or_different_target_is_written[longer] ________
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_param_missing_or_different_target_is_written[shorter] ________
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+______ test_file_param_missing_or_different_target_is_written[large-tail] ______
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_________ test_file_param_missing_or_different_target_is_written[text] _________
+tests/test_atomic_skip_unchanged.py:119: in test_file_param_missing_or_different_target_is_written
+    @click.argument("output", type=click.File(mode, atomic=True, skip_unchanged=True))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_ test_open_file_identical_bytes_untouched_and_second_close_is_noop[explicit_close] _
+tests/test_atomic_skip_unchanged.py:141: in test_open_file_identical_bytes_untouched_and_second_close_is_noop
+    f = click.open_file(str(target), "wb", atomic=True, skip_unchanged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_ test_open_file_identical_bytes_untouched_and_second_close_is_noop[with_block] _
+tests/test_atomic_skip_unchanged.py:145: in test_open_file_identical_bytes_untouched_and_second_close_is_noop
+    with click.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+________________ test_text_mode_compares_encoded_bytes[latin-1] ________________
+tests/test_atomic_skip_unchanged.py:168: in test_text_mode_compares_encoded_bytes
+    f = click.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_________________ test_text_mode_compares_encoded_bytes[utf-8] _________________
+tests/test_atomic_skip_unchanged.py:168: in test_text_mode_compares_encoded_bytes
+    f = click.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+______________________ test_close_without_writing[empty] _______________________
+tests/test_atomic_skip_unchanged.py:189: in test_close_without_writing
+    f = click.open_file(str(target), "w", atomic=True, skip_unchanged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+____________________ test_close_without_writing[non-empty] _____________________
+tests/test_atomic_skip_unchanged.py:189: in test_close_without_writing
+    f = click.open_file(str(target), "w", atomic=True, skip_unchanged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_____ test_comparison_uses_target_content_at_close_time[changed-to-match] ______
+tests/test_atomic_skip_unchanged.py:212: in test_comparison_uses_target_content_at_close_time
+    f = click.open_file(str(target), "wb", atomic=True, skip_unchanged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_____ test_comparison_uses_target_content_at_close_time[changed-to-differ] _____
+tests/test_atomic_skip_unchanged.py:212: in test_comparison_uses_target_content_at_close_time
+    f = click.open_file(str(target), "wb", atomic=True, skip_unchanged=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+__________________ test_skip_unchanged_attribute_on_file_type __________________
+tests/test_atomic_skip_unchanged.py:232: in test_skip_unchanged_attribute_on_file_type
+    assert click.File().skip_unchanged is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'File' object has no attribute 'skip_unchanged'
+______ test_false_or_omitted_still_replaces_identical_content[file_param] ______
+tests/test_atomic_skip_unchanged.py:250: in test_false_or_omitted_still_replaces_identical_content
+    @click.argument("output", type=click.File("w", atomic=True, **kwargs))
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+______ test_false_or_omitted_still_replaces_identical_content[open_file] _______
+tests/test_atomic_skip_unchanged.py:258: in test_false_or_omitted_still_replaces_identical_content
+    f = click.open_file(str(target), "w", atomic=True, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_type_rejects_skip_unchanged_without_atomic[w-default] ________
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_________ test_file_type_rejects_skip_unchanged_without_atomic[w-lazy] _________
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+________ test_file_type_rejects_skip_unchanged_without_atomic[w-eager] _________
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_type_rejects_skip_unchanged_without_atomic[wb-default] _______
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______ test_file_type_rejects_skip_unchanged_without_atomic[r-default] ________
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_________ test_file_type_rejects_skip_unchanged_without_atomic[r-lazy] _________
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_____ test_file_type_rejects_skip_unchanged_without_atomic[w-atomic-false] _____
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+__ test_file_type_rejects_skip_unchanged_without_atomic[a-atomic-false-eager] __
+tests/test_atomic_skip_unchanged.py:292: in test_file_type_rejects_skip_unchanged_without_atomic
+    click.File(mode, skip_unchanged=True, **kwargs)
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_____ test_open_file_rejects_skip_unchanged_without_atomic[existing-eager] _____
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_____ test_open_file_rejects_skip_unchanged_without_atomic[existing-lazy] ______
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_____ test_open_file_rejects_skip_unchanged_without_atomic[missing-eager] ______
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+______ test_open_file_rejects_skip_unchanged_without_atomic[missing-lazy] ______
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_______ test_open_file_rejects_skip_unchanged_without_atomic[dash-eager] _______
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_______ test_open_file_rejects_skip_unchanged_without_atomic[dash-lazy] ________
+/app/tests/test_atomic_skip_unchanged.py:336: in test_open_file_rejects_skip_unchanged_without_atomic
+    click.open_file(filename, "w", lazy=lazy, skip_unchanged=True)
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+_____________ test_lazy_param_not_written_leaves_target_untouched ______________
+tests/test_atomic_skip_unchanged.py:355: in test_lazy_param_not_written_leaves_target_untouched
+    "output", type=click.File("w", atomic=True, skip_unchanged=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+____________ test_lazy_open_file_carries_skip_unchanged[identical] _____________
+tests/test_atomic_skip_unchanged.py:379: in test_lazy_open_file_carries_skip_unchanged
+    f = click.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+____________ test_lazy_open_file_carries_skip_unchanged[different] _____________
+tests/test_atomic_skip_unchanged.py:379: in test_lazy_open_file_carries_skip_unchanged
+    f = click.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'skip_unchanged'
+________________________ test_non_lazy_param[identical] ________________________
+tests/test_atomic_skip_unchanged.py:405: in test_non_lazy_param
+    type=click.File("w", lazy=False, atomic=True, skip_unchanged=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_________________________ test_non_lazy_param[nothing] _________________________
+tests/test_atomic_skip_unchanged.py:405: in test_non_lazy_param
+    type=click.File("w", lazy=False, atomic=True, skip_unchanged=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+_______________________ test_dash_param_writes_to_stdout _______________________
+/app/tests/test_atomic_skip_unchanged.py:428: in test_dash_param_writes_to_stdout
+    "output", type=click.File("w", atomic=True, skip_unchanged=True)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+____________ test_open_file_dash_writes_to_stdout_and_keeps_it_open ____________
+/app/tests/test_atomic_skip_unchanged.py:454: in test_open_file_dash_writes_to_stdout_and_keeps_it_open
+    assert result.exception is None
+E   assert TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'") is None
+E    +  where TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'") = <Result TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'")>.exception
+_______________ test_to_info_dict_does_not_report_skip_unchanged _______________
+tests/test_atomic_skip_unchanged.py:465: in test_to_info_dict_does_not_report_skip_unchanged
+    assert click.File("w", atomic=True, skip_unchanged=True).to_info_dict() == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+____________ test_envvar_value_behaves_like_command_line[identical] ____________
+/app/tests/test_atomic_skip_unchanged.py:498: in test_envvar_value_behaves_like_command_line
+    type=click.File("w", atomic=True, skip_unchanged=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+____________ test_envvar_value_behaves_like_command_line[different] ____________
+/app/tests/test_atomic_skip_unchanged.py:498: in test_envvar_value_behaves_like_command_line
+    type=click.File("w", atomic=True, skip_unchanged=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+______________ test_envvar_value_behaves_like_command_line[dash] _______________
+/app/tests/test_atomic_skip_unchanged.py:498: in test_envvar_value_behaves_like_command_line
+    type=click.File("w", atomic=True, skip_unchanged=True),
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: File.__init__() got an unexpected keyword argument 'skip_unchanged'
+____________________ test_example_open_file_kept_or_written ____________________
+tests/test_atomic_skip_unchanged.py:550: in test_example_open_file_kept_or_written
+    assert result.exception is None
+E   assert TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'") is None
+E    +  where TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'") = <Result TypeError("open_file() got an unexpected keyword argument 'skip_unchanged'")>.exception
+______________________________ test_b851f9de4a1cd ______________________________
+tests/test_s851f9de4a1cd.py:6: in test_b851f9de4a1cd
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[text]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[binary]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[large]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[missing]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[different]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[longer]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[shorter]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[large-tail]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[text]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[explicit_close]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[with_block]
+FAILED tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[latin-1]
+FAILED tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[utf-8]
+FAILED tests/test_atomic_skip_unchanged.py::test_close_without_writing[empty]
+FAILED tests/test_atomic_skip_unchanged.py::test_close_without_writing[non-empty]
+FAILED tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-match]
+FAILED tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-differ]
+FAILED tests/test_atomic_skip_unchanged.py::test_skip_unchanged_attribute_on_file_type
+FAILED tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[file_param]
+FAILED tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[open_file]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-default]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-lazy]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-eager]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[wb-default]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-default]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-lazy]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-atomic-false]
+FAILED tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[a-atomic-false-eager]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-eager]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-lazy]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-eager]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-lazy]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-eager]
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-lazy]
+FAILED tests/test_atomic_skip_unchanged.py::test_lazy_param_not_written_leaves_target_untouched
+FAILED tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[identical]
+FAILED tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[different]
+FAILED tests/test_atomic_skip_unchanged.py::test_non_lazy_param[identical] - ...
+FAILED tests/test_atomic_skip_unchanged.py::test_non_lazy_param[nothing] - Ty...
+FAILED tests/test_atomic_skip_unchanged.py::test_dash_param_writes_to_stdout
+FAILED tests/test_atomic_skip_unchanged.py::test_open_file_dash_writes_to_stdout_and_keeps_it_open
+FAILED tests/test_atomic_skip_unchanged.py::test_to_info_dict_does_not_report_skip_unchanged
+FAILED tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[identical]
+FAILED tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[different]
+FAILED tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[dash]
+FAILED tests/test_atomic_skip_unchanged.py::test_example_open_file_kept_or_written
+FAILED tests/test_s851f9de4a1cd.py::test_b851f9de4a1cd - assert False
+47 failed, 1 passed in 0.24s

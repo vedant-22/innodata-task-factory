@@ -1,0 +1,74 @@
+{
+  "R1": [
+    "tests/test_atomic_skip_unchanged.py::test_example_open_file_kept_or_written",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[binary]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[large]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_identical_content_leaves_target_untouched[text]"
+  ],
+  "R10": [
+    "tests/test_atomic_skip_unchanged.py::test_dash_param_writes_to_stdout",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_dash_writes_to_stdout_and_keeps_it_open"
+  ],
+  "R11": [
+    "tests/test_atomic_skip_unchanged.py::test_to_info_dict_does_not_report_skip_unchanged"
+  ],
+  "R12": [
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[dash]",
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[different]",
+    "tests/test_atomic_skip_unchanged.py::test_envvar_value_behaves_like_command_line[identical]"
+  ],
+  "R2": [
+    "tests/test_atomic_skip_unchanged.py::test_example_open_file_kept_or_written",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[different]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[large-tail]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[longer]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[missing]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[shorter]",
+    "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[text]"
+  ],
+  "R3": [
+    "tests/test_atomic_skip_unchanged.py::test_example_open_file_kept_or_written",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[explicit_close]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[with_block]"
+  ],
+  "R4": [
+    "tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[latin-1]",
+    "tests/test_atomic_skip_unchanged.py::test_text_mode_compares_encoded_bytes[utf-8]"
+  ],
+  "R5": [
+    "tests/test_atomic_skip_unchanged.py::test_close_without_writing[empty]",
+    "tests/test_atomic_skip_unchanged.py::test_close_without_writing[non-empty]"
+  ],
+  "R6": [
+    "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-differ]",
+    "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-match]"
+  ],
+  "R7": [
+    "tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[file_param]",
+    "tests/test_atomic_skip_unchanged.py::test_false_or_omitted_still_replaces_identical_content[open_file]",
+    "tests/test_atomic_skip_unchanged.py::test_skip_unchanged_attribute_on_file_type"
+  ],
+  "R8": [
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[a-atomic-false-eager]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-default]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[r-lazy]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-atomic-false]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-default]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-eager]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[w-lazy]",
+    "tests/test_atomic_skip_unchanged.py::test_file_type_rejects_skip_unchanged_without_atomic[wb-default]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-eager]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-lazy]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-eager]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-lazy]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-eager]",
+    "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-lazy]"
+  ],
+  "R9": [
+    "tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[different]",
+    "tests/test_atomic_skip_unchanged.py::test_lazy_open_file_carries_skip_unchanged[identical]",
+    "tests/test_atomic_skip_unchanged.py::test_lazy_param_not_written_leaves_target_untouched",
+    "tests/test_atomic_skip_unchanged.py::test_non_lazy_param[identical]",
+    "tests/test_atomic_skip_unchanged.py::test_non_lazy_param[nothing]"
+  ]
+}

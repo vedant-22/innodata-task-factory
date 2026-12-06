@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-atomic-skip-unchanged"
+version = "1.0.0"
+description = "Add `skip_unchanged` to atomic file writes so that writing identical content leaves the target file untouched"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "I/O side effects", "I/O side-effect semantics"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "opt_in_change"
+mechanism = "I/O side-effect semantics"
+phase = "I/O side effects"
+interface_kind = "new semantics behind an opt-in"
+difficulty = "L"
+run_id = "click-cf19179e-m1"
+seed = 0
+f2p_count = 46
+p2p_count = 2434
+spec_sha256 = "7694d7f315afb0fcb6e635948c82050ff4642ad5cf2f505d77a088bb836f8d8e"
+patch_sha256 = "3acb9122de4cc74ecc9b8ed8ce9217fa2584e8a886be24397819f992458c5080"
+tests_sha256 = "e96780a8d9e272609af97190adc04f519429d940d64d531eeb442801e9253256"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"
