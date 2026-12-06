@@ -55,7 +55,7 @@ harbor run -p <task_dir> -a oracle -k 1 -o <out_dir> --no-delete -y
 ## How it works
 
 1. **S0 ingest.** Build a task image at the base commit. The whole click suite must pass three times offline (G0).
-2. **S1 to S4 discovery.** Map click into processing phases, generate ideas per phase from the code and its open issues, screen them (feature, not a bug fix, not already upstream), then pick a batch in which no two tasks share a phase or a mechanism.
+2. **S1 to S4 discovery.** Map click into processing phases, generate ideas per phase from the code and its open issues, screen them (feature, not a bug fix, not already upstream), then pick a batch of ideas with distinct planned phases and mechanisms. The labels are derived again from each finished patch, and the report shows the derived ones.
 3. **S5 spec.** One model writes a spec with numbered requirements and runnable examples. `instruction.md` is rendered from it by code.
 4. **S6 and S7.** One model writes the patch from the spec. A different model writes the tests from the spec. Neither sees the other's work. An arbiter decides which side of a disagreement has to change.
 5. **S8 assemble.** F2P and P2P are measured by running the tests three times on base and on the reference, never written by a model.
