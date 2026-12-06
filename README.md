@@ -51,7 +51,7 @@ The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evid
 | Criterion | Where to look |
 |---|---|
 | Working implementation and repeatability | `make verify` (official commands, no key), `make replay` (rebuilds every package from recorded answers and compares byte for byte), two batches with different seeds in `cassettes/` |
-| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
+| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/cleanroom_11.txt` (fresh clone, empty HOME, no claude CLI: `make setup && make verify` 11 of 11), `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
 | Meaningful task variation | `outputs/<set>/diversity.json` and the variation section of `evidence/index.html`. The labels are derived from each finished patch, not declared |
 | Originality and engineering judgment | `docs/TECHNICAL.md` sections 1 and 5, `ops/DECISIONS.md` |
 | Practical impact and communication | The cost and funnel section of `evidence/index.html`, `docs/TECHNICAL.md` |
@@ -90,7 +90,7 @@ harbor run -p <task_dir> -a oracle -k 1 -o <out_dir> --no-delete -y
 6. **S9 matrix.** The organiser's two Harbor commands, plus 5 + 5 repeats in a fast lane that must give the same rewards.
 7. **S10 harden.** Requirement tracing, hunk-revert and targeted mutants, a blind solve, spec closure and leak checks. A novelty check runs the feature tests on three upstream heads.
 
-The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses from the agent container. Eight cheat patches (reward file writes, reporter patching, a daemon, forged results and more) all score 0.0. A ninth canary hangs inside the feature: it times out and keeps only the 0.2 its honest half earns.
+The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses from the agent container. Eight cheat patches (reward file writes, reporter patching, a daemon, forged results and more) all score 0.0. Four of them also went through the organiser's literal `harbor run ... -a oracle` command on a shipped task and scored 0.0 there too (`evidence/harbor_cheats.txt`, `bash scripts/harbor_cheats.sh`). A ninth canary hangs inside the feature: it times out and keeps only the 0.2 its honest half earns.
 
 ## Where things are
 
