@@ -82,13 +82,14 @@ def main(args) -> int:
             return 0
 
     results = read_json(run.dir / "results.json", {})
+    current = factory_version()  # --rebuild redoes tasks built by any other factory version
     target = 1 if args.candidate else args.n
     lock = threading.Lock()
     queue = list(candidates)
 
     def is_done(key):
         r = results.get(key, {})
-        return r.get("status") in ("valid", "dropped", "invalid") and (not args.rebuild or r.get("factory") == meta["factory_version"])
+        return r.get("status") in ("valid", "dropped", "invalid") and (not args.rebuild or r.get("factory") == current)
 
     def n_valid():
         return sum(1 for r in results.values() if r.get("status") == "valid")
@@ -98,7 +99,7 @@ def main(args) -> int:
         try:
             b = pipeline.TaskBuild(a, run, ml, cfg, cand, tag, baseline, args.seed, log=log).build()
             with lock:
-                results[key] = {"status": "built", "build": b, "factory": meta["factory_version"]}
+                results[key] = {"status": "built", "build": b, "factory": current}
                 write_json(run.dir / "results.json", results)
             if args.until == "S8":
                 return
@@ -107,12 +108,12 @@ def main(args) -> int:
                 results[key] = {"status": "valid" if v["valid"] else "invalid", "build": b,
                                 "validation": {"valid": v["valid"], "parity": v["parity"], "g15": v["g15"]["passed"],
                                                "g8": v["g8"]["passed"], "lint": v["g8"]["lint"]},
-                                "factory": meta["factory_version"]}
+                                "factory": current}
             log(f"[{key}] {'VALID' if v['valid'] else 'NOT VALID'}")
         except pipeline.Dropped as e:
             with lock:
                 results[key] = {"status": "dropped", "stage": e.stage, "gate": e.gate, "detail": e.detail,
-                                "factory": meta["factory_version"]}
+                                "factory": current}
             run.ledger(event="drop", task=key, stage=e.stage, gate=e.gate, detail=e.detail)
             log(f"[{key}] DROPPED at {e.stage}/{e.gate}: {str(e.detail)[:300]}")
         except Exception as e:  # noqa: BLE001 - one task's crash must not stop the run
