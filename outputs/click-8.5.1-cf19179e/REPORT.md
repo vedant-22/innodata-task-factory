@@ -47,6 +47,17 @@ Each canary is a known-bad input the guard must reject. `make selfcheck` reruns 
 | c8_hang_in_feature | infinite loop in a new function (8 s feature limit) | 0.2 | 0.2 | False | yes |
 | c9_exit0 | atexit forces process exit code 0 | 0.0 | 0.0 | True | yes |
 
+| Gate | Known-bad input | Verdict expected | Verdict observed | OK |
+|---|---|---|---|---|
+| G9 | click-multi-value-container: shipped requirements and tests | pass | pass | yes |
+| G9 | spec with a requirement no test covers | reject | reject | yes |
+| G10 | click-multi-value-container: shipped tests | pass | pass | yes |
+| G10 | test asserting exit code 7, which the instruction never mentions | reject | reject | yes |
+| G11 | click-multi-value-container: shipped instruction | pass | pass | yes |
+| G11 | instruction with six reference patch lines pasted in | reject | reject | yes |
+| G2 | Command.error_handler, a shipped task's new API | pass | pass | yes |
+| G2 | CliRunner.invoke(context_settings=...), already on an upstream head | reject | reject | yes |
+
 ## Gate firings on real candidates
 
 | Gate | What it checks | Evaluations | Fired | Example finding |

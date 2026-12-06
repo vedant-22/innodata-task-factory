@@ -1,0 +1,18 @@
+regression pytest exit: 1
+feature pytest exit: 1
+==> /logs/verifier/regression.log <==
+    assert False
+E   assert False
+---------------- generated xml file: /tmp/tfrun/regression.xml -----------------
+=========================== short test summary info ============================
+FAILED tests/test_s1f2707d7783e.py::test_b1f2707d7783e - assert False
+1 failed, 2435 passed, 24 skipped, 31000 deselected, 1 xfailed in 2.70s
+
+==> /logs/verifier/feature.log <==
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[exit_subclass]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[abort_subclass]
+FAILED tests/test_command_error_handler.py::test_error_handler_rejects_invalid_arguments[bare_decorator]
+FAILED tests/test_command_error_handler.py::test_registration_has_no_effect_until_a_callback_raises
+FAILED tests/test_s1f2707d7783e.py::test_b1f2707d7783e - assert False
+80 failed, 1 passed in 0.87s
+{"feature_exit": 1, "feature_passed": 0, "feature_timed_out": false, "feature_total": 79, "privilege_drop": true, "regression_exit": 1, "regression_not_passed_count": 0, "regression_timed_out": false, "regression_total": 2434, "reward": 0.0, "tamper_suspected": false}

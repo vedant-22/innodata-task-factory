@@ -3,9 +3,66 @@
   "base_ref": "8.5.1",
   "canaries": {
     "gates": {
-      "items": [],
-      "ok": 0,
-      "total": 0
+      "items": [
+        {
+          "expected": "pass",
+          "gate": "G9",
+          "input": "click-multi-value-container: shipped requirements and tests",
+          "observed": "pass",
+          "ok": true
+        },
+        {
+          "expected": "reject",
+          "gate": "G9",
+          "input": "spec with a requirement no test covers",
+          "observed": "reject",
+          "ok": true
+        },
+        {
+          "expected": "pass",
+          "gate": "G10",
+          "input": "click-multi-value-container: shipped tests",
+          "observed": "pass",
+          "ok": true
+        },
+        {
+          "expected": "reject",
+          "gate": "G10",
+          "input": "test asserting exit code 7, which the instruction never mentions",
+          "observed": "reject",
+          "ok": true
+        },
+        {
+          "expected": "pass",
+          "gate": "G11",
+          "input": "click-multi-value-container: shipped instruction",
+          "observed": "pass",
+          "ok": true
+        },
+        {
+          "expected": "reject",
+          "gate": "G11",
+          "input": "instruction with six reference patch lines pasted in",
+          "observed": "reject",
+          "ok": true
+        },
+        {
+          "expected": "pass",
+          "gate": "G2",
+          "input": "Command.error_handler, a shipped task's new API",
+          "observed": "pass",
+          "ok": true
+        },
+        {
+          "expected": "reject",
+          "gate": "G2",
+          "input": "CliRunner.invoke(context_settings=...), already on an upstream head",
+          "observed": "reject",
+          "ok": true
+        }
+      ],
+      "ok": 8,
+      "total": 8
     },
     "runner": {
       "items": [

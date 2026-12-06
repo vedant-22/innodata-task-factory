@@ -33,9 +33,9 @@ One take, under four minutes, my screen and my voice. Every number I say is on t
 | 0:45 | `evidence/index.html`, guards and canaries | How I came up with it. I started from why SWE-bench Verified had to exist and turned each failure into a gate. I rejected mining merged pull requests, because the answer is public and the feature already exists upstream |
 | 1:20 | One task: `instruction.md`, then the test file with its requirement tags | Spec first. That is the core. One model session writes the patch and a separate session writes the tests, both from the spec, blind to each other. When they agree, the spec was enough |
 | 2:00 | Canary table, mutation numbers, gate firings | How I checked the factory. Canaries first. Eight cheat patches score 0.0, and a hang times out. Then the T1 and T3 kill numbers from the cue card. Point at any gate that fired on a task that had already passed the official matrix |
-| 2:40 | Diversity section, the task titles side by side | Variation is measured from the finished patches, not from the idea text. Distinct phases and mechanisms from the cue card |
+| 2:40 | Diversity section, the task titles side by side | Variation is measured from the finished patches, not from the idea text. The most distinct five: atomic write, tuple completion, CliRunner responses, callable Choice, error handler. Say it straight: six of the eleven sit in the same area of click |
 | 3:05 | Terminal, the demo has finished | These are the organiser's exact commands. Here is the result. nop 0.0, oracle 1.0, then the final table for every shipped task |
-| 3:30 | Cost section | Cost per valid task from the cue card. A lab can pick a model, train an agent on these environments, or point the adapter at the next click release. The repo link is in the description |
+| 3:30 | Cost section | Cost per valid task from the cue card. Opus solved 10 of 11 from the instruction alone, so these are fair tasks, not hard ones. A lab can pick a model, train an agent on these environments, or point the adapter at the next click release. The repo link is in the description |
 
 If the demo is still running at 3:05, I talk over the diversity section until it ends.
 

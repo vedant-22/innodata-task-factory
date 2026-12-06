@@ -24,6 +24,20 @@ def cmd_selfcheck(args):
     return 1 if bad else 0
 
 
+def cmd_selfcheck_gates(args):
+    from . import selfcheck_gates
+    from .config import load_adapter
+    a = load_adapter(args.repo)
+    set_dir = ROOT / args.set if args.set else max((ROOT / "outputs").glob("*/shipped.json"), key=lambda p: p.stat().st_mtime).parent
+    res = selfcheck_gates.run_all(a, set_dir)
+    write_json(ROOT / "evidence/selfcheck_gates.json", res)
+    for r in res:
+        print(f"  {r['gate']:4} {r['input'][:70]:70} expected {r['expected']:6} observed {r['observed']:6} {'ok' if r['ok'] else 'FAIL'}")
+    bad = [r for r in res if not r["ok"]]
+    print(f"selfcheck-gates: {len(res) - len(bad)} of {len(res)} gate canaries behaved as required")
+    return 1 if bad else 0
+
+
 def cmd_image(args):
     from .config import load_adapter
     from .sandbox import image
@@ -121,6 +135,9 @@ def main(argv=None):
     s = sub.add_parser("selfcheck", help="run every canary")
     s.add_argument("--out")
     s.set_defaults(fn=cmd_selfcheck)
+    s = sub.add_parser("selfcheck-gates", help="gate canaries: real input passes, planted bad input is rejected (no Docker)")
+    s.add_argument("--set")
+    s.set_defaults(fn=cmd_selfcheck_gates)
     s = sub.add_parser("image", help="build or reuse the task environment image")
     s.add_argument("--platform")
     s.set_defaults(fn=cmd_image)

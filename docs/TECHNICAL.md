@@ -64,8 +64,6 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 | Blind solver B | Sonnet 5.5 | default | Difficulty signal only, never a gate. Configured but not run for this set |
 | Cosmetic judge | Opus 5.5 | high | Structured verdict per task pair |
 
-This table is the plan for the M1 task and batch 1. At 15:25 on 6 Dec the run moved to a second account with a smaller limit, and from then on every role used Opus 5.5 at high effort. Recorded calls replay with the model they were recorded with.
-
 That was the plan, and the M1 task and batch 1 were built with it. On 6 Dec at 15:25 my usage limit ran out, so every role moved to Opus 5.5 at high for all calls made after that (`factory.yaml` now says so). The cassette stores which model answered each call, and replay asks for that same model, so the tasks built before the switch still rebuild byte for byte. The ledger in each run records the model of every call.
 
 Every role is one line in `factory.yaml`, so anyone with a key can swap a model. All tools and models are listed in `docs/tools.yaml`.
@@ -81,7 +79,9 @@ The speaker's example was a "Black Friday banner" task next to a "Christmas bann
 
 Ideation runs once per phase group (five groups), each grounded in that group's code and its open issues. S3 screens the ideas. S4 then searches every subset of the screened pool and keeps a set with five distinct phases, five distinct mechanisms, at least four interface kinds and no pair sharing more than half its surfaces. Among those it picks the set with the largest minimum distance. Spares are only kept if they can replace a chosen task without breaking these rules. Labels are derived again from the finished patch and tests (G16), so a mislabelled idea shows up.
 
-The headline proof is the execution footprint: the set of click functions each task's feature tests execute on the reference. Two tasks with the same machinery overlap a lot. The banner pair is the control, and every shipped pair must sit below it.
+The headline proof is the execution footprint: the set of click functions each task's feature tests execute on the reference. Two tasks with the same machinery overlap a lot. The banner pair is the control, and every shipped pair sits below it (max 0.775 against 1.0). That bar is low. 21 of 55 pairs share more than half their footprint, and six of eleven tasks derive to the same phase, so the evidence page marks the set-level check as not passed. The most distinct five (README) share at most 46%.
+
+What actually happened in batch 2: it used a different seed but drew from the idea pool batch 1 had screened, minus the ideas already built. S4 could not find a fully distinct set in what was left, so batch 2 repeats a phase and a mechanism, and the report shows those label violations per batch.
 
 ## 6. Validation
 
@@ -96,7 +96,9 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 - With eleven tasks I show per-task evidence. I do not claim dataset-level statistics.
 - T2 (AST mutants) ran only on the first task. The batch tasks have T1 and T3.
 - In-process forgery of test results cannot be fully excluded when candidate code runs in the same interpreter as pytest. The runner raises the cost and reports tripwire hits.
-- G10 and G11 are lexical. They catch unstated strings and pasted code, not paraphrase.
+- G10 and G11 are lexical. They catch unstated strings and pasted code, not paraphrase. G11 also fires on 7 shipped tasks. I checked the worst one (help page): the shared lines are the usage example and the public method names the instruction must state, not implementation logic. I ship those tasks as VALID, not VERIFIED, and did not loosen the gate.
+- Gate canaries (`make selfcheck-gates`) cover G2, G9, G10 and G11. T1, T3 and G13 are shown working on real candidates (their firings are in the report) rather than on planted inputs.
+- The tasks are fair rather than hard: the blind solver scored 1.0 on 10 of 11. The weaker second solver that would measure difficulty is configured but was not run.
 - The G4 file-hint rule also fires on user-side callbacks written inside a requirement (`def cb(...)`). It costs a repair call. I left it frozen during the batch so replay stays exact.
 - After the switch, the implementer and the test author of the later batch 2 calls are the same model. Their independence then rests only on the split of inputs: each sees the spec and never the other's output.
 - I never say "contamination-free". G2 and G14 show the feature is not upstream. They cannot show that no model has seen something similar elsewhere.

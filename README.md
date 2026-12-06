@@ -2,7 +2,7 @@
 
 Task Factory turns a clean clone of pallets/click 8.5.1 into new feature tasks in Harbor format, and checks each one by machine before it ships.
 
-I built it because coding benchmarks fail in known ways. Tests reject correct code. Tests check things the prompt never says. The answer leaks into the prompt. The feature already exists upstream. My factory has one automated guard for each of these, and each guard has a planted bad case (a canary) that proves it can fail. A lab can use the tasks to pick a coding model, to train an agent on verifiable environments, or to rerun the same factory on the next click release.
+I built it because coding benchmarks fail in known ways. Tests reject correct code. Tests check things the prompt never says. The answer leaks into the prompt. The feature already exists upstream. My factory has one automated guard for each of these. I prove the guards fire with planted bad inputs (canaries): 14 against the grader and 8 against the text and novelty gates, and every one behaves as expected (`make selfcheck`, `make selfcheck-gates`). A lab can use the tasks to pick a coding model, to train an agent on verifiable environments, or to rerun the same factory on the next click release.
 
 Base: pallets/click at release 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. Nothing in `outputs/` was edited by hand (`docs/MANUAL_FIXES.md`).
 
@@ -32,6 +32,18 @@ Base: pallets/click at release 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb1
 
 nop and oracle are the organiser's two Harbor commands, three runs each on arm64 (one more of each on amd64 is in the evidence). T1 reverts each hunk of the reference patch. T3 asks a model for plausible wrong implementations, each one aimed at a single requirement. The blind solve gives a fresh model session only `instruction.md`. VALID means the organiser's matrix passes. VERIFIED also needs every extra gate and the blind solve.
 
+Only 2 tasks pass every extra check I added. The other 9 are still valid under the organiser's rules, and each one lists the check that fired:
+
+| Task | What fired | What it means |
+|---|---|---|
+| 7 tasks (help page, tuple completion, CliRunner responses, Choice, inherit value, strict default_map, error handler) | G11 leak check | The instruction shares 8-token code runs with the patch. In the worst case (help page) these are the usage example and the public method names the instruction has to state. In the two I checked by hand, no implementation logic appears. I kept the strict threshold instead of loosening it |
+| `click-atomic-skip-unchanged` | T3 | One wrong implementation survives (a CRLF case in text mode) |
+| `click-pluggable-help-page`, `click-choice-callable-choices` | T1 | One reverted hunk out of 9 and out of 6 survives |
+| `click-clirunner-prompt-responses`, `click-param-processing-order-setting` | G10 | A test uses a name or literal the instruction does not state word for word |
+| `click-strict-default-map` | G13 | The blind solver scored 0.97, not 1.0 |
+
+**Variation, honestly.** If you want five, take `click-atomic-skip-unchanged`, `click-tuple-position-completion`, `click-clirunner-prompt-responses`, `click-choice-callable-choices` and `click-command-error-handler`. They have five derived phases and five mechanisms, and no pair shares more than 46% of the click functions its feature tests run. The full set is less clean. Six of eleven land in "dispatch and lifecycle", and 21 of 55 pairs overlap by more than half. Batch 2 drew from the idea pool batch 1 had already screened (a different seed, the same 20 ideas), so it got the leftovers. Opus solved 10 of 11 tasks from the instruction alone, so these are fair tasks, not hard ones.
+
 The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evidence/index.html` (one static file, open it in a browser). The same numbers are in `report.json` next to it.
 
 ## Where each judging criterion is proved
@@ -39,7 +51,7 @@ The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evid
 | Criterion | Where to look |
 |---|---|
 | Working implementation and repeatability | `make verify` (official commands, no key), `make replay` (rebuilds every package from recorded answers and compares byte for byte), two batches with different seeds in `cassettes/` |
-| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `make selfcheck` runs the cheat canaries |
+| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
 | Meaningful task variation | `outputs/<set>/diversity.json` and the variation section of `evidence/index.html`. The labels are derived from each finished patch, not declared |
 | Originality and engineering judgment | `docs/TECHNICAL.md` sections 1 and 5, `ops/DECISIONS.md` |
 | Practical impact and communication | The cost and funnel section of `evidence/index.html`, `docs/TECHNICAL.md` |
@@ -96,7 +108,7 @@ The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses
 
 ## Run the pipeline yourself
 
-This part needs a model. A Claude Code login works, and so does `ANTHROPIC_API_KEY` in the environment.
+This part needs a model. The factory calls the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, or set `TF_CLAUDE_BIN` to its path). A Claude Code login works, and so does `ANTHROPIC_API_KEY` in the environment. Verify, replay and demo need neither. Replay prints "0 valid" per run because it rebuilds packages without rerunning the Harbor matrix, the comparison line at the end is the result.
 
 ```bash
 make run       # batch 1: five tasks, seed 42

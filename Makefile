@@ -5,7 +5,7 @@ SET ?= $(shell ls -d outputs/*/ 2>/dev/null | head -1)
 HARBOR ?= uv run harbor
 FACTORY := uv run factory --repo $(REPO)
 
-.PHONY: setup doctor test selfcheck image verify demo replay reproduce run docs diversity prepush clean
+.PHONY: setup doctor test selfcheck selfcheck-gates image verify demo replay reproduce run docs diversity prepush clean
 
 setup:            ## python env, clone of the target repo at the base commit, novelty refs
 	bash scripts/setup.sh $(REPO)
@@ -18,6 +18,9 @@ test:             ## unit tests, no Docker
 
 selfcheck:        ## every canary, including the nine cheat patches (Docker)
 	$(FACTORY) selfcheck
+
+selfcheck-gates:  ## gate canaries for G2, G9, G10, G11: real input passes, planted bad input is rejected (no Docker)
+	$(FACTORY) selfcheck-gates
 
 image:            ## build or reuse the task environment image
 	$(FACTORY) image

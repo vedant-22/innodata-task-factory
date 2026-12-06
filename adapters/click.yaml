@@ -77,3 +77,10 @@ keep_out:
   - {pattern: "prompt format|prompt template", reason: "open PR 2880 is a public patch"}
   - {pattern: "invoke\\(.*context_settings|context_settings.*CliRunner", reason: "already on upstream main (the novelty canary)"}
   - {pattern: "\\bDuration\\b|\\bByteSize\\b|byte size|human[- ]readable size", reason: "the banner pair: kept as the variation canary, never shipped"}
+
+# Gate canaries (make selfcheck-gates): a VERIFIED shipped task as the real input, one new API that must pass
+# the G2 novelty screen and one API that already exists upstream and must be rejected.
+gate_canaries:
+  task: click-multi-value-container
+  novel_api: Command.error_handler
+  upstream_api: CliRunner.invoke(context_settings=...)
