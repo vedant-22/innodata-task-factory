@@ -14,7 +14,7 @@ Base: pallets/click at release 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb1
 <!-- tf:results -->
 <!-- /tf:results -->
 
-nop and oracle are the organiser's two Harbor commands, three runs each on arm64 (one more of each on amd64 is in the evidence). T1 reverts each hunk of the reference patch. T3 asks a model for plausible wrong implementations, each one aimed at a single requirement. The blind solve gives a different model only `instruction.md`. VALID means the organiser's matrix passes. VERIFIED also needs every extra gate and the blind solve.
+nop and oracle are the organiser's two Harbor commands, three runs each on arm64 (one more of each on amd64 is in the evidence). T1 reverts each hunk of the reference patch. T3 asks a model for plausible wrong implementations, each one aimed at a single requirement. The blind solve gives a fresh model session only `instruction.md`. VALID means the organiser's matrix passes. VERIFIED also needs every extra gate and the blind solve.
 
 The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evidence/index.html` (one static file, open it in a browser). The same numbers are in `report.json` next to it.
 
@@ -57,7 +57,7 @@ harbor run -p <task_dir> -a oracle -k 1 -o <out_dir> --no-delete -y
 1. **S0 ingest.** Build a task image at the base commit. The whole click suite must pass three times offline (G0).
 2. **S1 to S4 discovery.** Map click into processing phases, generate ideas per phase from the code and its open issues, screen them (feature, not a bug fix, not already upstream), then pick a batch of ideas with distinct planned phases and mechanisms. The labels are derived again from each finished patch, and the report shows the derived ones.
 3. **S5 spec.** One model writes a spec with numbered requirements and runnable examples. `instruction.md` is rendered from it by code.
-4. **S6 and S7.** One model writes the patch from the spec. A different model writes the tests from the spec. Neither sees the other's work. An arbiter decides which side of a disagreement has to change.
+4. **S6 and S7.** One model session writes the patch from the spec. Another writes the tests from the spec. Neither sees the other's work. In batch 1 these were two different models (docs/TECHNICAL.md section 4). An arbiter decides which side of a disagreement has to change.
 5. **S8 assemble.** F2P and P2P are measured by running the tests three times on base and on the reference, never written by a model.
 6. **S9 matrix.** The organiser's two Harbor commands, plus 5 + 5 repeats in a fast lane that must give the same rewards.
 7. **S10 harden.** Requirement tracing, hunk-revert and targeted mutants, a blind solve, spec closure and leak checks. A novelty check runs the feature tests on three upstream heads.

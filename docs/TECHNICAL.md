@@ -8,7 +8,7 @@ This document follows the headings of the participant guide, in its order. After
 
 | Failure mode | Guard | Canary it must reject | What it cannot see |
 |---|---|---|---|
-| Tests reject valid solutions | Tests and reference patch written from the spec by two different models, blind to each other (S6, S7). Blind solve from the instruction only (G13) | A test asserting a string the instruction never states (caught by G10) | A narrow test that both models happen to share |
+| Tests reject valid solutions | Tests and reference patch written from the spec in separate sessions, blind to each other (S6, S7). In batch 1 they were two different models. Blind solve from the instruction only (G13) | A test asserting a string the instruction never states (caught by G10) | A narrow test that both writers happen to share |
 | Tests check unstated behaviour | Spec closure G10: every name and asserted literal the tests use (exit codes included) must appear in instruction.md | Feature test asserting an unstated literal | Unstated semantics that have no literal |
 | Prompt too vague | Requirement ids traced to tests (G9). Examples in the spec run on base and on the reference (G4b) | A spec with one requirement removed leaves orphaned tests | A requirement that is stated but ambiguous to a person |
 | Weak tests | Mutation testing in three tiers: hunk reverts (T1), requirement-targeted wrong implementations (T3), AST mutants (T2) | Tests with their assertions stripped | Wrong implementations nobody thought of |
@@ -44,7 +44,7 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 - Judges run Harbor 0.25 with Docker, possibly on x86_64 and possibly without any API key. So every shipped task is checked on arm64 and amd64, and every check a judge needs runs without a key.
 - pallets/click at release 8.5.1 (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) builds and passes its suite. G0 checks this in the task image on every run (three offline runs, identical outcomes).
 - A feature is new if its public names do not exist at base or on any upstream head, and its feature tests fail on every upstream head (G14).
-- A task is fair if a different model can solve it from instruction.md alone. The blind solve is positive evidence. A failed blind solve is triaged, not hidden.
+- A task is fair if a fresh model session can solve it from instruction.md alone. The blind solve is positive evidence. A failed blind solve is triaged, not hidden.
 - Open issues are a good source of realistic features. Every idea cites an open issue (no maintainer refusal, no public patch) or a precedent inside click.
 
 ## 3. Reused components
@@ -63,6 +63,8 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 | Test author, blind solver A | Opus 5.5 | xhigh | A different model from the implementer, so agreement is evidence |
 | Blind solver B | Sonnet 5.5 | default | Difficulty signal only, never a gate. Configured but not run for this set |
 | Cosmetic judge | Opus 5.5 | high | Structured verdict per task pair |
+
+That was the plan, and the M1 task and batch 1 were built with it. On 6 Dec at 15:25 my usage limit ran out, so every role moved to Opus 5.5 at high for all calls made after that (`factory.yaml` now says so). The cassette stores which model answered each call, and replay asks for that same model, so the tasks built before the switch still rebuild byte for byte. The ledger in each run records the model of every call.
 
 Every role is one line in `factory.yaml`, so anyone with a key can swap a model. All tools and models are listed in `docs/tools.yaml`.
 
@@ -93,6 +95,7 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 - In-process forgery of test results cannot be fully excluded when candidate code runs in the same interpreter as pytest. The runner raises the cost and reports tripwire hits.
 - G10 and G11 are lexical. They catch unstated strings and pasted code, not paraphrase.
 - The G4 file-hint rule also fires on user-side callbacks written inside a requirement (`def cb(...)`). It costs a repair call. I left it frozen during the batch so replay stays exact.
+- After the switch, the implementer and the test author of the later batch 2 calls are the same model. Their independence then rests only on the split of inputs: each sees the spec and never the other's output.
 - I never say "contamination-free". G2 and G14 show the feature is not upstream. They cannot show that no model has seen something similar elsewhere.
 
 ## 9. How I built this
