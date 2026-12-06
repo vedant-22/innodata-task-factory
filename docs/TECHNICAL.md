@@ -64,6 +64,8 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 | Blind solver B | Sonnet 5.5 | default | Difficulty signal only, never a gate. Configured but not run for this set |
 | Cosmetic judge | Opus 5.5 | high | Structured verdict per task pair |
 
+This table is the plan for the M1 task and batch 1. At 15:25 on 6 Dec the run moved to a second account with a smaller limit, and from then on every role used Opus 5.5 at high effort. Recorded calls replay with the model they were recorded with.
+
 That was the plan, and the M1 task and batch 1 were built with it. On 6 Dec at 15:25 my usage limit ran out, so every role moved to Opus 5.5 at high for all calls made after that (`factory.yaml` now says so). The cassette stores which model answered each call, and replay asks for that same model, so the tasks built before the switch still rebuild byte for byte. The ledger in each run records the model of every call.
 
 Every role is one line in `factory.yaml`, so anyone with a key can swap a model. All tools and models are listed in `docs/tools.yaml`.
