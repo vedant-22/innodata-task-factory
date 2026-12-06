@@ -91,7 +91,8 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 
 ## 8. Limitations
 
-- With five to eight tasks I show per-task evidence. I do not claim dataset-level statistics.
+- With eleven tasks I show per-task evidence. I do not claim dataset-level statistics.
+- T2 (AST mutants) ran only on the first task. The batch tasks have T1 and T3.
 - In-process forgery of test results cannot be fully excluded when candidate code runs in the same interpreter as pytest. The runner raises the cost and reports tripwire hits.
 - G10 and G11 are lexical. They catch unstated strings and pasted code, not paraphrase.
 - The G4 file-hint rule also fires on user-side callbacks written inside a requirement (`def cb(...)`). It costs a repair call. I left it frozen during the batch so replay stays exact.

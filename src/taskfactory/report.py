@@ -231,13 +231,43 @@ def build(a: Adapter, set_dir: Path, run_ids: list[str]) -> dict:
             "uses": [{**u, "artifact": u["artifact"].format(adapter=a.name)} for u in USES],
         },
         "diversity": read_json(set_dir / "diversity.json", {}),
-        "replay": read_json(set_dir / "replay_summary.json", {}),
-        "verify": read_json(set_dir / "verify_summary.json", {}),
+        "replay": read_json(set_dir / "replay_summary.json", {}) or latest_replay(set_dir, [s["task_id"] for s in shipped]),
+        "verify": read_json(set_dir / "verify_summary.json", {}) or latest_verify([s["task_id"] for s in shipped]),
     }
     write_json(set_dir / "report.json", rep)
     write_text(set_dir / "REPORT.md", render_md(rep))
     write_text(set_dir / "evidence" / "index.html", render_html(rep, set_dir))
     return rep
+
+
+def latest_replay(set_dir: Path, ids: list[str]) -> dict:
+    """Newest replay result for every shipped task, taken from outputs-replay/<stamp>/replay_summary.json."""
+    found: dict[str, tuple[bool, str, int]] = {}
+    for d in sorted((ROOT / "outputs-replay").glob("2*/replay_summary.json"), reverse=True):
+        js = read_json(d, {})
+        for line in js.get("lines", []):
+            tid, _, res = line.strip().partition(": ")
+            if tid in ids and tid not in found:
+                found[tid] = (res == "identical", d.parent.name, js.get("drift", 0))
+    if not found:
+        return {}
+    runs = sorted({v[1] for v in found.values()})
+    drift = sum(read_json(ROOT / "outputs-replay" / r / "replay_summary.json", {}).get("drift", 0) for r in runs)
+    return {"identical": sum(v[0] for v in found.values()), "total": len(ids), "drift": drift,
+            "covered": len(found), "runs": [f"outputs-replay/{r}" for r in runs]}
+
+
+def latest_verify(ids: list[str]) -> dict:
+    """Newest `make verify` row for every shipped task, taken from jobs/verify-<stamp>/summary.json."""
+    found: dict[str, dict] = {}
+    for f in sorted((ROOT / "jobs").glob("verify-*/summary.json"), reverse=True):
+        for r in read_json(f, []):
+            if r.get("task") in ids and r["task"] not in found:
+                found[r["task"]] = {**r, "job": f.parent.name}
+    if not found:
+        return {}
+    return {"ok": sum(1 for r in found.values() if r.get("ok")), "total": len(ids), "covered": len(found),
+            "jobs": sorted({r["job"] for r in found.values()})}
 
 
 def _fmt(xs):

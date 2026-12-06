@@ -150,6 +150,9 @@ def cue_block(rep: dict) -> str:
     if rp:
         lines.append(f"- Replay: {rp.get('identical')} of {rp.get('total')} packages byte-identical, "
                      f"request drift {rp.get('drift')}.")
+    vf = rep.get("verify") or {}
+    if vf:
+        lines.append(f"- make verify: {vf.get('ok')} of {vf.get('total')} tasks give nop 0.0 and oracle 1.0.")
     return "\n".join(lines)
 
 

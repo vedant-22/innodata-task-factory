@@ -84,7 +84,14 @@ def run(a: Adapter, image: str, set_dir: Path, log=print) -> dict:
                           "interface_kind": lab["interface_kind"],
                           "interaction_surfaces": sorted({r["surface"] for r in spec["requirements"]
                                                           if r["kind"] == "interaction"})}
-    violations = constraints_ok(list(labels.values()), set(), len(labels))
+    # G3 asks for distinct phases and mechanisms inside one batch, so check each batch (run) on its own.
+    ship = {x["task_id"]: x["run_id"] for x in json.loads((set_dir / "shipped.json").read_text())}
+    batches: dict[str, list] = {}
+    for tid, lab in labels.items():
+        batches.setdefault(ship.get(tid, "?"), []).append(lab)
+    by_batch = {rid: constraints_ok(labs, set(), len(labs)) for rid, labs in sorted(batches.items())}
+    violations = [f"{rid}: {v}" for rid, vs in by_batch.items() for v in vs]
+    set_repeats = constraints_ok(list(labels.values()), set(), len(labels))
     banner_cands = [json.loads((d / "candidate.json").read_text()) for d in sorted(BANNER.iterdir()) if d.is_dir()]
     banner_g3 = constraints_ok(banner_cands, set(), 2)
     docs = {t.name: _strip_template((t / "instruction.md").read_text()) for t in tasks}
@@ -96,6 +103,8 @@ def run(a: Adapter, image: str, set_dir: Path, log=print) -> dict:
                      "interface_kinds": len({x["interface_kind"] for x in labels.values()}),
                      "surfaces_union": len({s for x in labels.values() for s in x["interaction_surfaces"]})},
         "label_violations": violations,
+        "label_violations_by_batch": by_batch,
+        "set_level_repeats": set_repeats,
         "footprint": {"sizes": {k: len(v) for k, v in fps.items()}, "core_size": len(core), "pairs": pairs,
                       "max_pair": max((p["jaccard"] for p in pairs), default=None),
                       "median_pair": sorted(p["jaccard"] for p in pairs)[len(pairs) // 2] if pairs else None,
