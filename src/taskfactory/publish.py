@@ -62,6 +62,11 @@ def publish(a: Adapter, run_ids: list[str], out_root: Path | None = None, status
                     cmd = res.parents[2] / "command.txt"
                     if cmd.exists():
                         shutil.copy2(cmd, d / "command.txt")
+            # S10 hardening evidence, when the run has it.
+            if (evsrc / "hardening.json").exists():
+                shutil.copy2(evsrc / "hardening.json", ev / "hardening.json")
+            if (evsrc / "blind").exists():
+                _copy_tree(evsrc / "blind", ev / "blind")
             write_json(ev / "build.json", {k: (rel(v) if k == "package_dir" else v) for k, v in b.items() if k != "spec"})
             shipped.append({"task_id": tid, "run_id": rid, "candidate": key})
         # The run manifest travels with the cassettes, so `make replay` works from a fresh clone.
