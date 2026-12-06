@@ -122,7 +122,8 @@ def build(a: Adapter, set_dir: Path, run_ids: list[str]) -> dict:
         funnel["dropped"] += st.get("dropped", 0) + st.get("invalid", 0) + st.get("error", 0)
         for cas in (ROOT / "cassettes" / rid).rglob("*.json"):
             try:
-                if json.loads(cas.read_text()).get("request", {}).get("mode") == "agent":
+                rec = json.loads(cas.read_text())
+                if isinstance(rec, dict) and (rec.get("request") or {}).get("mode") == "agent":
                     agent_calls += 1
             except ValueError:
                 pass
