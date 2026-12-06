@@ -1,6 +1,6 @@
 # Technical explanation
 
-This document follows the headings of the participant guide: design decisions, core assumptions, reused components, model choices and task variation strategy. Validation, limitations and how I built it come after. Every number about the shipped tasks lives in `outputs/<set>/report.json`. This file avoids repeating them so it cannot drift.
+This document follows the headings of the participant guide, in its order. After them I cover validation and limits, then how I built it. Every number about the shipped tasks lives in `outputs/<set>/report.json`. This file avoids repeating them so it cannot drift.
 
 ## 1. Design decisions
 
@@ -9,7 +9,7 @@ This document follows the headings of the participant guide: design decisions, c
 | Failure mode | Guard | Canary it must reject | What it cannot see |
 |---|---|---|---|
 | Tests reject valid solutions | Tests and reference patch written from the spec by two different models, blind to each other (S6, S7). Blind solve from the instruction only (G13) | A test asserting a string the instruction never states (caught by G10) | A narrow test that both models happen to share |
-| Tests check unstated behaviour | Spec closure G10: every name, asserted literal and exit code the tests use must appear in instruction.md | Feature test asserting an unstated literal | Unstated semantics that have no literal |
+| Tests check unstated behaviour | Spec closure G10: every name and asserted literal the tests use (exit codes included) must appear in instruction.md | Feature test asserting an unstated literal | Unstated semantics that have no literal |
 | Prompt too vague | Requirement ids traced to tests (G9). Examples in the spec run on base and on the reference (G4b) | A spec with one requirement removed leaves orphaned tests | A requirement that is stated but ambiguous to a person |
 | Weak tests | Mutation testing in three tiers: hunk reverts (T1), requirement-targeted wrong implementations (T3), AST mutants (T2) | Tests with their assertions stripped | Wrong implementations nobody thought of |
 | Answer leaked in the prompt | Leak gate G11: patch lines and 8-token code n-grams (string literals masked) against instruction.md and the grounding issue's code blocks | Instruction with pasted patch lines | Paraphrased leaks |
@@ -17,11 +17,11 @@ This document follows the headings of the participant guide: design decisions, c
 
 Rule guards from the organiser's rules and my own experiments: G0 (the suite passes three times offline in the task image), G1 (feature, not a bug fix, not a risky class), G5 (patch hygiene, including click's own import rule), G6 (test hygiene), G7 (F2P and P2P agree across three repeats), G8 (the organiser's exact Harbor commands, 3+3 on arm64 and 1+1 on amd64), G15 (5+5 repeats identical) and a hardened grader with nine cheat canaries.
 
-**Spec first.** S5 writes a spec with requirement ids, a public interface and machine-checkable examples. instruction.md is rendered from it by code. The implementer (S6) never sees the tests and the test author (S7) never sees the patch. If they disagree, an arbiter routes the disagreement: to the spec when a test asserts something the spec does not state, to the patch when the spec states it and the patch does not do it, to the tests when they contradict the spec. Unstated behaviour goes back into the spec, never from the reference into the tests. That rule is what keeps the two derivations independent.
+**Spec first.** S5 writes a spec with requirement ids and a public interface. It also holds machine-checkable examples. instruction.md is rendered from it by code. The implementer (S6) never sees the tests and the test author (S7) never sees the patch. If they disagree, an arbiter routes the disagreement: to the spec when a test asserts something the spec does not state, to the patch when the spec states it and the patch does not do it, to the tests when they contradict the spec. Unstated behaviour goes back into the spec, never from the reference into the tests. That rule is what keeps the two derivations independent.
 
 **F2P and P2P are measured, never written by a model.** S8 runs the new tests and the full existing suite on base and on the reference, three times each, inside the task image. `fail_to_pass.json` is every new test that fails on base and passes on the reference. `pass_to_pass.json` is the whole existing suite that passes at base, about 2,400 node ids for click 8.5.1. The suite runs in under 3 seconds, so there was no reason to sample it.
 
-**No existing test may change outcome.** A "change to existing behaviour" ships only behind an opt-in (a new flag, mode or setting). Otherwise the oracle run breaks the regression rule, or the regression gets hidden from the judge.
+**No existing test may change outcome.** A "change to existing behaviour" ships only behind an opt-in (a new flag or setting). Otherwise the oracle run breaks the regression rule, or the regression gets hidden from the judge.
 
 **The verifier treats candidate code as hostile.** The first prototype could be cheated: a patch that wrote `reward.json` at import time scored 1.0 through the official oracle command. The shipped runner uses Harbor's `separate` verifier mode with only `/app/src/click` crossing over. Lists and runner files are frozen into a root-only folder before any candidate code runs. pytest runs as an unprivileged user with a clean environment and a time limit. A random sentinel test must fail. The grader runs as root with `python -I -S`, deletes any pre-existing reward file and cross-checks four channels. Nine cheat patches (reward file writes, reporter patching, sitecustomize, list rewrites, a daemon, blanket and targeted forgery, a hang, a forced exit code) all score 0.0. `make selfcheck` runs them.
 
@@ -29,7 +29,7 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 
 **Record and replay.** Every model call goes through one layer that records the request and the answer to `cassettes/`. A later run with the same request reuses the answer. `make replay` rebuilds every shipped package from those answers with no key, recomputes every Docker result and compares the packages byte for byte with `outputs/`. Any request that changed since recording is counted as drift.
 
-**Usage limits are not failures.** Usage limits, auth errors, CLI crashes, timeouts and malformed replies are infrastructure errors. They never count as a repair attempt or a drop. The layer waits (until the reset time the CLI names, when it names one) and retries. Each call also has a wall-clock deadline, because a laptop that sleeps stops the monotonic clock that subprocess timeouts use.
+**Usage limits are not failures.** Usage limits and auth errors are infrastructure errors. So is a CLI crash. Timeouts and malformed replies count the same way. They never count as a repair attempt or a drop. The layer waits (until the reset time the CLI names, when it names one) and retries. Each call also has a wall-clock deadline, because a laptop that sleeps stops the monotonic clock that subprocess timeouts use.
 
 **Rejected options.**
 - Mining merged pull requests (the SWE-bench route). The answer is public and the feature exists upstream, which the rules forbid.
@@ -52,7 +52,7 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 - Harbor 0.25.0: the task format, the official nop and oracle runs, `harbor lint`.
 - click's own test suite and pytest, inside an image built from the exact commit (base image pinned by multi-arch digest, `less` installed because 24 pager tests need it).
 - The Claude Code CLI in headless mode (`claude -p`) for every model call, with a scrubbed child environment.
-- Everything else is my own code: stages S0 to S11, the gates, the hardened runner and grader, the fast lane, the mutators, the footprint tracer and the record and replay layer.
+- Everything else in `src/` is my own code: the stages and gates, the hardened runner and grader, the fast lane, the mutators, the footprint tracer, record and replay.
 
 ## 4. Model choices
 
@@ -70,10 +70,10 @@ Every role is one line in `factory.yaml`, so anyone with a key can swap a model.
 
 The speaker's example was a "Black Friday banner" task next to a "Christmas banner" task. That pair is one mechanism with different text. I measure variation on axes that such a pair cannot satisfy.
 
-- **Processing phase.** Where in click the change lives: tokenize, value sourcing, conversion and validation, dispatch and lifecycle, rendering, error and exit, introspection and serialization, I/O side effects, test-runner utilities, completion logic. It is computed from the patch hunks through a function-to-phase map (`adapters/click/phases.yaml`).
-- **Mechanism.** The kind of rule the feature adds: a tokenizer rule, a value-source precedence, a conversion rule, a lifecycle protocol, an extension hook and so on.
+- **Processing phase.** Where in click the change lives. There are ten phases, from tokenizing through rendering to shell completion. The phase is computed from the patch hunks through a function-to-phase map (`adapters/click/phases.yaml`).
+- **Mechanism.** The kind of rule the feature adds, for example a tokenizer rule or a new extension hook. There are 13 kinds.
 - **Interface kind.** New class, new kwarg, new context setting, new method, new semantics behind an opt-in. It is computed from the AST diff of the public surface.
-- **Interaction surfaces.** Which other parts of click the feature must work with (environment variables, default_map, prompts, help output, completion, chaining, CliRunner and others), mapped onto a fixed vocabulary.
+- **Interaction surfaces.** Which other parts of click the feature must work with, for example environment variables or help output. They are mapped onto a fixed vocabulary of 12 surfaces.
 
 Ideation runs once per phase group (five groups), each grounded in that group's code and its open issues. S3 screens the ideas. S4 then searches every subset of the screened pool and keeps a set with five distinct phases, five distinct mechanisms, at least four interface kinds and no pair sharing more than half its surfaces. Among those it picks the set with the largest minimum distance. Spares are only kept if they can replace a chosen task without breaking these rules. Labels are derived again from the finished patch and tests (G16), so a mislabelled idea shows up.
 
@@ -97,4 +97,4 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 
 ## 9. How I built this
 
-I designed the pipeline, the guards and the evaluation plan, and I reviewed the architecture in five rounds. Claude Code (Opus 5.5) wrote most of the code under that plan, running unattended overnight. Two reviewer agents scored the build against the judging criteria at every milestone, and their required fixes are logged in `ops/REVIEWS.md`. Every design change made during the build, with its reason, is in `ops/DECISIONS.md`.
+I designed the pipeline and its guards, and I reviewed the architecture in five rounds. Claude Code (Opus 5.5) wrote most of the code under that plan, running unattended overnight. Two reviewer agents scored the build against the judging criteria at every milestone, and their required fixes are logged in `ops/REVIEWS.md`. Every design change made during the build, with its reason, is in `ops/DECISIONS.md`.
