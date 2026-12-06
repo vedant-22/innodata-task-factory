@@ -16,6 +16,31 @@
     "shared_8grams_issue_code": 0,
     "shared_8grams_patch": 0
   },
+  "G13": {
+    "dropped_files": [],
+    "feature_not_passed": [],
+    "g5_findings": [],
+    "meta": {
+      "cost_usd": 0.5721276,
+      "duration_ms": 86355,
+      "input_tokens": 289683,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "num_turns": 19,
+      "output_tokens": 10447,
+      "outside_paths": [],
+      "seconds": 87.5,
+      "tool_calls": 18
+    },
+    "model": "claude-opus-5-5",
+    "outside_paths": [],
+    "passed": true,
+    "patch": "diff --git a/src/click/_compat.py b/src/click/_compat.py\nindex 8507a50..9760b37 100644\n--- a/src/click/_compat.py\n+++ b/src/click/_compat.py\n@@ -377,7 +377,11 @@ def open_stream(\n     encoding: str | None = None,\n     errors: str | None = \"strict\",\n     atomic: bool = False,\n+    skip_unchanged: bool = False,\n ) -> tuple[t.IO[t.Any], bool]:\n+    if skip_unchanged and not atomic:\n+        raise ValueError(\"'skip_unchanged' requires 'atomic=True'.\")\n+\n     binary = \"b\" in mode\n     filename = os.fspath(filename)\n \n@@ -448,15 +452,64 @@ def open_stream(\n         os.chmod(tmp_filename, perm)  # in case perm includes bits in umask\n \n     f = _wrap_io_open(fd, mode, encoding, errors)\n-    af = _AtomicFile(f, tmp_filename, os.path.realpath(filename))\n+    af = _AtomicFile(\n+        f,\n+        tmp_filename,\n+        os.path.realpath(filename),\n+        skip_unchanged=skip_unchanged,\n+    )\n     return t.cast(t.IO[t.Any], af), True\n \n \n+def _files_have_same_bytes(new_filename: str, old_filename: str) -> bool:\n+    \"\"\"Check if the regular file ``old_filename`` currently contains\n+    exactly the same bytes as ``new_filename``. Any problem reading\n+    either file, or ``old_filename`` not being a regular file, counts as\n+    a difference.\n+    \"\"\"\n+    import stat\n+\n+    try:\n+        new_st = os.stat(new_filename)\n+        old_st = os.stat(old_filename)\n+    except OSError:\n+        return False\n+\n+    if not stat.S_ISREG(old_st.st_mode) or not stat.S_ISREG(new_st.st_mode):\n+        return False\n+\n+    if new_st.st_size != old_st.st_size:\n+        return False\n+\n+    bufsize = 64 * 1024\n+\n+    try:\n+        with open(new_filename, \"rb\") as new_f, open(old_filename, \"rb\") as old_f:\n+            while True:\n+                new_chunk = new_f.read(bufsize)\n+                old_chunk = old_f.read(bufsize)\n+\n+                if new_chunk != old_chunk:\n+                    return False\n+\n+                if not new_chunk:\n+                    return True\n+    except OSError:\n+        return False\n+\n+\n class _AtomicFile:\n-    def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:\n+    def __init__(\n+        self,\n+        f: t.IO[t.Any],\n+        tmp_filename: str,\n+        real_filename: str,\n+        skip_unchanged: bool = False,\n+    ) -> None:\n         self._f = f\n         self._tmp_filename = tmp_filename\n         self._real_filename = real_filename\n+        self._skip_unchanged = skip_unchanged\n         self.closed = False\n \n     @property\n@@ -467,7 +520,16 @@ class _AtomicFile:\n         if self.closed:\n             return\n         self._f.close()\n-        os.replace(self._tmp_filename, self._real_filename)\n+\n+        if self._skip_unchanged and _files_have_same_bytes(\n+            self._tmp_filename, self._real_filename\n+        ):\n+            # The target already holds exactly these bytes. Leave it\n+            # untouched and discard the temporary file.\n+            os.remove(self._tmp_filename)\n+        else:\n+            os.replace(self._tmp_filename, self._real_filename)\n+\n         self.closed = True\n \n     def __getattr__(self, name: str) -> t.Any:\ndiff --git a/src/click/types.py b/src/click/types.py\nindex b6e98a9..10ab049 100644\n--- a/src/click/types.py\n+++ b/src/click/types.py\n@@ -936,8 +936,16 @@ class File(ParamType[t.IO[t.Any]]):\n     be moved over to the original location.  This is useful if a file\n     regularly read by other users is modified.\n \n+    With ``atomic=True``, ``skip_unchanged=True`` additionally compares the\n+    written bytes with the bytes currently in the target file when the file\n+    is closed. If they are identical, the temporary file is discarded and\n+    the target file is left untouched.\n+\n     See :ref:`file-args` for more information.\n \n+    .. versionchanged:: 8.6.0\n+        Added the ``skip_unchanged`` parameter.\n+\n     .. versionchanged:: 2.0\n         Added the ``atomic`` parameter.\n     \"\"\"\n@@ -950,6 +958,7 @@ class File(ParamType[t.IO[t.Any]]):\n     errors: str | None\n     lazy: bool | None\n     atomic: bool\n+    skip_unchanged: bool\n \n     def __init__(\n         self,\n@@ -958,12 +967,17 @@ class File(ParamType[t.IO[t.Any]]):\n         errors: str | None = \"strict\",\n         lazy: bool | None = None,\n         atomic: bool = False,\n+        skip_unchanged: bool = False,\n     ) -> None:\n+        if skip_unchanged and not atomic:\n+            raise ValueError(\"'skip_unchanged' requires 'atomic=True'.\")\n+\n         self.mode = mode\n         self.encoding = encoding\n         self.errors = errors\n         self.lazy = lazy\n         self.atomic = atomic\n+        self.skip_unchanged = skip_unchanged\n \n     def to_info_dict(self) -> FileInfoDict:\n         return {\n@@ -995,7 +1009,12 @@ class File(ParamType[t.IO[t.Any]]):\n \n             if lazy:\n                 lf = _LazyFile(\n-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic\n+                    value,\n+                    self.mode,\n+                    self.encoding,\n+                    self.errors,\n+                    atomic=self.atomic,\n+                    skip_unchanged=self.skip_unchanged,\n                 )\n \n                 if ctx is not None:\n@@ -1004,7 +1023,12 @@ class File(ParamType[t.IO[t.Any]]):\n                 return t.cast(\"t.IO[t.Any]\", lf)\n \n             f, should_close = open_stream(\n-                value, self.mode, self.encoding, self.errors, atomic=self.atomic\n+                value,\n+                self.mode,\n+                self.encoding,\n+                self.errors,\n+                atomic=self.atomic,\n+                skip_unchanged=self.skip_unchanged,\n             )\n \n             # If a context is provided, we automatically close the file\ndiff --git a/src/click/utils.py b/src/click/utils.py\nindex 617ff5e..ac70462 100644\n--- a/src/click/utils.py\n+++ b/src/click/utils.py\n@@ -114,6 +114,7 @@ class _LazyFile:\n     encoding: str | None\n     errors: str | None\n     atomic: bool\n+    skip_unchanged: bool\n     _f: t.IO[t.Any] | None\n     should_close: bool\n \n@@ -124,12 +125,17 @@ class _LazyFile:\n         encoding: str | None = None,\n         errors: str | None = \"strict\",\n         atomic: bool = False,\n+        skip_unchanged: bool = False,\n     ) -> None:\n+        if skip_unchanged and not atomic:\n+            raise ValueError(\"'skip_unchanged' requires 'atomic=True'.\")\n+\n         self.name = os.fspath(filename)\n         self.mode = mode\n         self.encoding = encoding\n         self.errors = errors\n         self.atomic = atomic\n+        self.skip_unchanged = skip_unchanged\n \n         if self.name == \"-\":\n             self._f, self.should_close = open_stream(filename, mode, encoding, errors)\n@@ -159,7 +165,12 @@ class _LazyFile:\n             return self._f\n         try:\n             rv, self.should_close = open_stream(\n-                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic\n+                self.name,\n+                self.mode,\n+                self.encoding,\n+                self.errors,\n+                atomic=self.atomic,\n+                skip_unchanged=self.skip_unchanged,\n             )\n         except OSError as e:\n             from .exceptions import FileError\n@@ -385,6 +396,7 @@ def open_file(\n     errors: str | None = \"strict\",\n     lazy: bool = False,\n     atomic: bool = False,\n+    skip_unchanged: bool = False,\n ) -> t.IO[t.Any]:\n     \"\"\"Open a file, with extra behavior to handle ``'-'`` to indicate\n     a standard stream, lazy open on write, and atomic write. Similar to\n@@ -411,15 +423,40 @@ def open_file(\n         early, then closed until it is read again.\n     :param atomic: Write to a temporary file and replace the given file\n         on close.\n+    :param skip_unchanged: Requires ``atomic=True``. On close, compare\n+        the written bytes with the bytes currently in the given file and,\n+        if they are identical, discard the temporary file instead of\n+        replacing the given file.\n+\n+    .. versionchanged:: 8.6.0\n+        Added the ``skip_unchanged`` parameter.\n \n     .. versionadded:: 3.0\n     \"\"\"\n+    if skip_unchanged and not atomic:\n+        raise ValueError(\"'skip_unchanged' requires 'atomic=True'.\")\n+\n     if lazy:\n         return t.cast(\n-            \"t.IO[t.Any]\", _LazyFile(filename, mode, encoding, errors, atomic=atomic)\n+            \"t.IO[t.Any]\",\n+            _LazyFile(\n+                filename,\n+                mode,\n+                encoding,\n+                errors,\n+                atomic=atomic,\n+                skip_unchanged=skip_unchanged,\n+            ),\n         )\n \n-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)\n+    f, should_close = open_stream(\n+        filename,\n+        mode,\n+        encoding,\n+        errors,\n+        atomic=atomic,\n+        skip_unchanged=skip_unchanged,\n+    )\n \n     if not should_close:\n         f = t.cast(\"t.IO[t.Any]\", _KeepOpenFile(f))\n",
+    "reward": 1.0,
+    "similarity_to_reference": 0.557,
+    "solver": "blind_solver_a"
+  },
   "G14": {
     "heads": {
       "main": {
@@ -1311,5 +1336,117 @@
     ],
     "report_only": true,
     "sites": 43
+  },
+  "T3": {
+    "invalid_variants": 0,
+    "killed_not_by_linked_test": 0,
+    "meta": {
+      "cost_usd": 2.000144,
+      "duration_ms": 304003,
+      "input_tokens": 43950,
+      "models": [
+        "claude-fable-5-2"
+      ],
+      "num_turns": 2,
+      "output_tokens": 32424,
+      "seconds": 306.2
+    },
+    "passed": false,
+    "survivors": 1,
+    "valid_variants": 6,
+    "variants": [
+      {
+        "description": "Off-by-one in the chunk loop's end-of-file test: `len(real_chunk) <= chunk_size` is always true, so only the first 64 KiB of the two files are compared. A target larger than 64 KiB that differs from the written bytes only after that offset (or only by extra trailing bytes) is wrongly treated as unchanged and not replaced. Files up to 64 KiB behave correctly.",
+        "feature_not_passed": [
+          "tests/test_atomic_skip_unchanged.py::test_file_param_missing_or_different_target_is_written[large-tail]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R2",
+        "reward": 0.9782608695652174,
+        "seconds": 71.16,
+        "status": "graded",
+        "variant": 1
+      },
+      {
+        "description": "In text mode the comparison is made on decoded strings (both files read back with the stream's encoding and universal newlines) instead of raw bytes; a decode error counts as different. The spec's latin-1/utf-8 example still passes, but a target holding b\"a\\r\\n\" is treated as equal to a written \"a\\n\" (likewise BOM-only differences with utf-8-sig or utf-16), so it is left untouched although its bytes differ.",
+        "feature_not_passed": [],
+        "killed": false,
+        "killed_by": "none",
+        "killed_by_linked_test": false,
+        "regression_not_passed_count": 0,
+        "requirement": "R4",
+        "reward": 1.0,
+        "seconds": 64.12,
+        "status": "graded",
+        "variant": 2
+      },
+      {
+        "description": "`open_file` no longer validates the flags itself and relies on `open_stream` to do it. The non-lazy path (including \"-\") still raises immediately, but `click.open_file(path, mode, lazy=True, skip_unchanged=True)` returns a lazy file without raising; the ValueError only surfaces at first I/O, or never for \"-\".",
+        "feature_not_passed": [
+          "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[dash-lazy]",
+          "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[existing-lazy]",
+          "tests/test_atomic_skip_unchanged.py::test_open_file_rejects_skip_unchanged_without_atomic[missing-lazy]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R8",
+        "reward": 0.9347826086956522,
+        "seconds": 63.48,
+        "status": "graded",
+        "variant": 3
+      },
+      {
+        "description": "`File.convert` forwards `skip_unchanged` only on the lazy path; the eager `open_stream` call was left as it was. With `click.File(\"w\", lazy=False, atomic=True, skip_unchanged=True)` writing identical content still replaces the target (new inode and mtime). The default-lazy parameter, `open_file` and \"-\" are unaffected.",
+        "feature_not_passed": [
+          "tests/test_atomic_skip_unchanged.py::test_non_lazy_param[identical]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R9",
+        "reward": 0.9782608695652174,
+        "seconds": 14.6,
+        "status": "graded",
+        "variant": 4
+      },
+      {
+        "description": "The target's content is snapshotted when the atomic file is opened, and the written bytes are compared with that snapshot on close instead of with the target's content at close time. If the target is rewritten in place to the same bytes before close it is still replaced; if it held the written bytes at open time and was changed afterwards, the replacement is wrongly skipped.",
+        "feature_not_passed": [
+          "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-differ]",
+          "tests/test_atomic_skip_unchanged.py::test_comparison_uses_target_content_at_close_time[changed-to-match]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R6",
+        "reward": 0.9565217391304348,
+        "seconds": 14.59,
+        "status": "graded",
+        "variant": 5
+      },
+      {
+        "description": "The skip branch returns early after discarding the temporary file and never marks the atomic file as closed. The first close behaves correctly, but a second `f.close()` runs the logic again, finds no temporary file and raises FileNotFoundError from `os.replace` instead of doing nothing.",
+        "feature_not_passed": [
+          "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[explicit_close]",
+          "tests/test_atomic_skip_unchanged.py::test_open_file_identical_bytes_untouched_and_second_close_is_noop[with_block]"
+        ],
+        "killed": true,
+        "killed_by": "f2p",
+        "killed_by_linked_test": true,
+        "regression_not_passed_count": 0,
+        "requirement": "R3",
+        "reward": 0.9565217391304348,
+        "seconds": 13.4,
+        "status": "graded",
+        "variant": 6
+      }
+    ]
   }
 }
