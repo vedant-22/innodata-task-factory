@@ -448,9 +448,9 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
     cached = read_json(out / "selection.json")
     if cached:
         return cached
-    pool = [c for c in cands if c["screen"]["passed"]]
-    for c in pool:
-        c["surface_terms"] = surface_terms(a, c)
+    # Copies: the surface vocabulary is for selection only. The candidates handed to S5 must be the same
+    # whether S4 ran now or came from its cache, or the recorded spec requests drift on replay.
+    pool = [dict(c, surface_terms=surface_terms(a, c)) for c in cands if c["screen"]["passed"]]
     rng = random.Random(seed)
     tie = {c["id"]: rng.random() for c in pool}
     order = sorted(pool, key=lambda c: (-(c["screen"].get("verdict") or {}).get("realism", 0),

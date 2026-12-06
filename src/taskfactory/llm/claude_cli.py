@@ -130,6 +130,9 @@ class ModelLayer:
             drift = rec.get("request_hash") != h
             if drift:
                 self.drift_count += 1
+                # Keep the new request next to the ledger so the change can be diffed against the cassette.
+                write_json(self.ledger_path.parent / "drift" / role / (task_id or "_run") / f"{call_name}.{attempt}.json",
+                           {"request_hash": h, "request": request})
             self.ledger(event="replay", role=role, task=task_id, call=call_name, attempt=attempt, drift=drift)
             if drift and self.mode == "auto":
                 self.log(f"  [model] {role}/{call_name}.{attempt}: request changed since recording, re-recording")
@@ -141,7 +144,10 @@ class ModelLayer:
             out, meta = self._run_with_retries(role, task_id, call_name, attempt, request, cwd)
         write_json(path, {"role": role, "task_id": task_id, "call": call_name, "attempt": attempt,
                           "request": request, "request_hash": h, "response": out, "meta": meta})
-        return CallResult(out, meta)
+        # Hand back what the cassette holds (sorted keys), not the live object, so a live build and its
+        # replay see the same dict order (the env of an example once rendered differently).
+        rec = json.loads(path.read_text())
+        return CallResult(rec["response"], rec.get("meta", {}))
 
     # ----- live calls -----
     def _wait_pause(self):
