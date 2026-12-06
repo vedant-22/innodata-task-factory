@@ -113,7 +113,10 @@ def g11_leak(instruction: str, patch: str, test_code: str, issue_text: str = "")
     for x in meaningful:
         run = run + 1 if x in instr_lines else 0
         best = max(best, run)
-    patch_tokens = _tokens("\n".join(meaningful))
+    # String literals are masked before the n-gram test: user-visible messages must be stated in the
+    # instruction (G10 requires it), so a shared message is not leaked code.
+    masked = [re.sub(r"([rbfu]{0,2})(['\"])(?:\\.|(?!\2).)*\2", '"S"', x) for x in meaningful]
+    patch_tokens = _tokens("\n".join(masked))
     instr_tokens = _tokens(instruction)
     shared_patch = _ngrams(patch_tokens) & _ngrams(instr_tokens)
     private = sorted({m for x in added_lines(patch) for m in re.findall(r"\b_[a-z][a-z0-9_]{3,}\b", x)
