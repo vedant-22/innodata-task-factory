@@ -1,0 +1,22 @@
+uv run factory --repo adapters/click.yaml replay --set outputs/click-8.5.1-cf19179e/ --only click-atomic-skip-unchanged
+09:49:19 run click-cf19179e-m1 mode=replay factory=ecb66d22d7-54121d7c51
+09:49:23 S0 ingest  run 1/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  3.87s
+09:49:27 S0 ingest  run 2/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  3.73s
+09:49:31 S0 ingest  run 3/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  3.77s
+09:49:31 S0 ingest  G0 pass  {'passed': 2434, 'xfailed': 1, 'skipped': 24}  identical=True
+09:49:31 [m1-atomic-unchanged] start: Atomic file output that leaves the target untouched when the content did not change
+09:49:31 [m1-atomic-unchanged] S5 spec attempt 1: 12 requirements, G4 pass
+09:49:31 [m1-atomic-unchanged] S7 tests attempt 1: 46 cases, G6 pass
+09:49:31 [m1-atomic-unchanged] S6 implement attempt 1: 140 changed lines, G5 pass
+09:49:36 [m1-atomic-unchanged]     S8 base run 1: 0/46 feature passed, 4.21s
+09:49:40 [m1-atomic-unchanged]     S8 base run 2: 0/46 feature passed, 4.11s
+09:49:44 [m1-atomic-unchanged]     S8 base run 3: 0/46 feature passed, 4.0s
+09:49:48 [m1-atomic-unchanged]     S8 reference run 1: 46/46 feature passed, 3.86s
+09:49:51 [m1-atomic-unchanged]     S8 reference run 2: 46/46 feature passed, 3.85s
+09:49:55 [m1-atomic-unchanged]     S8 reference run 3: 46/46 feature passed, 3.87s
+09:49:56 [m1-atomic-unchanged] S8 round 1: f2p=46 p2p=2434 agree=True disagreements=0 examples_bad=[]
+09:49:56 [m1-atomic-unchanged] packaged click-atomic-skip-unchanged (dc416db9f416)
+09:49:56 done: 0 valid of 1; model calls this process 0, drift 0
+  click-atomic-skip-unchanged: identical
+replay: 1 of 1 packages identical, request drift 0
+exit 0

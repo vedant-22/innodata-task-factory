@@ -1,10 +1,10 @@
 ...............................................F                         [100%]
 =================================== FAILURES ===================================
-______________________________ test_bc23c3f1520b9 ______________________________
-tests/test_sc23c3f1520b9.py:6: in test_bc23c3f1520b9
+______________________________ test_b553f0dc041d2 ______________________________
+tests/test_s553f0dc041d2.py:6: in test_b553f0dc041d2
     assert False
 E   assert False
 ------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
 =========================== short test summary info ============================
-FAILED tests/test_sc23c3f1520b9.py::test_bc23c3f1520b9 - assert False
-1 failed, 47 passed in 0.07s
+FAILED tests/test_s553f0dc041d2.py::test_b553f0dc041d2 - assert False
+1 failed, 47 passed in 0.06s
