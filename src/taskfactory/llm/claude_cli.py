@@ -26,6 +26,35 @@ CLAUDE = os.environ.get("TF_CLAUDE_BIN") or shutil.which("claude") or str(Path.h
 AGENT_TOOLS = "Read,Edit,Write,Glob,Grep"
 _ledger_lock = threading.Lock()
 _concurrency = threading.BoundedSemaphore(int(os.environ.get("TF_MAX_MODEL_CALLS", "4")))
+_LIVE: set = set()  # process groups of `claude -p` children that are still running
+
+
+def kill_children(*_):
+    """Kills every live model child. Each child runs in its own process group (so a wall-clock expiry can kill
+    the whole group), which also means a signal to the factory does not reach it. So the factory does it here."""
+    import signal as _s
+    for pid in list(_LIVE):
+        try:
+            os.killpg(pid, _s.SIGKILL)
+        except OSError:
+            pass
+
+
+def install_child_reaper():
+    """On SIGTERM, SIGINT, SIGHUP and normal exit, no `claude -p` child is left behind."""
+    import atexit
+    import signal as _s
+    atexit.register(kill_children)
+    if threading.current_thread() is not threading.main_thread():
+        return
+
+    def handler(signum, frame):
+        kill_children()
+        _s.signal(signum, _s.SIG_DFL)
+        os.kill(os.getpid(), signum)
+
+    for sig in (_s.SIGTERM, _s.SIGINT, _s.SIGHUP):
+        _s.signal(sig, handler)
 
 
 def child_env() -> dict:
@@ -78,6 +107,8 @@ class ModelLayer:
         self.pause_file = pause_file or (ROOT / "ops" / "PAUSE")
         self.drift_count = 0
         self.calls = 0
+        if mode != "replay":
+            install_child_reaper()
 
     # ----- bookkeeping -----
     def cassette_path(self, role, task_id, call_name, attempt) -> Path:
@@ -138,7 +169,8 @@ class ModelLayer:
             except errors.InfraError as e:
                 wait = self.backoff[min(tries, len(self.backoff) - 1)] * 60
                 if isinstance(e, errors.UsageLimit):
-                    wait = max(wait, 300)
+                    # Sleep until the reset time the CLI names, when it names one.
+                    wait = errors.reset_wait_sec(str(e)) or max(wait, 300)
                 tries += 1
                 self.ledger(event="infra_error", kind=e.kind, role=role, task=task_id, call=call_name,
                             attempt=attempt, try_no=tries, wait_sec=wait, detail=str(e)[:300])
@@ -162,6 +194,13 @@ class ModelLayer:
         p = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                              text=True, env=child_env(), cwd=str(cwd) if cwd else None,
                              start_new_session=True)
+        _LIVE.add(p.pid)
+        try:
+            return self._wait(p, cmd, prompt)
+        finally:
+            _LIVE.discard(p.pid)
+
+    def _wait(self, p, cmd, prompt):
         deadline = time.time() + self.timeout
         box: dict = {}
 

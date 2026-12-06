@@ -200,29 +200,129 @@ def _git(a: Adapter, *args) -> str:
                           text=True).stdout
 
 
+_DECLS: dict = {}
+
+
+def _decls(a: Adapter, sha: str) -> dict:
+    """Declared identifiers in the source paths at one commit, from the AST (cached per commit).
+    top: module-level def, class and assignment names. members: "Class.member" for methods, class attributes and
+    self.x assignments. params: callable ("func", "Class" for __init__, "Class.meth") to its parameter names."""
+    if sha in _DECLS:
+        return _DECLS[sha]
+    top, members, params = set(), set(), {}
+    files = _git(a, "ls-tree", "-r", "--name-only", sha, "--", *a.source_paths).split()
+    for f in files:
+        if not f.endswith(".py"):
+            continue
+        try:
+            tree = ast.parse(_git(a, "show", f"{sha}:{f}"))
+        except SyntaxError:
+            continue
+
+        def args_of(fn):
+            x = fn.args
+            return {v.arg for v in x.posonlyargs + x.args + x.kwonlyargs}
+
+        for node in tree.body:
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                top.add(node.name)
+                params[node.name] = args_of(node)
+            elif isinstance(node, ast.ClassDef):
+                top.add(node.name)
+                for m in node.body:
+                    if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                        members.add(f"{node.name}.{m.name}")
+                        params[f"{node.name}.{m.name}"] = args_of(m)
+                        if m.name == "__init__":
+                            params[node.name] = args_of(m)
+                        for sub in ast.walk(m):
+                            if isinstance(sub, ast.Attribute) and isinstance(sub.ctx, ast.Store) \
+                                    and isinstance(sub.value, ast.Name) and sub.value.id == "self":
+                                members.add(f"{node.name}.{sub.attr}")
+                    elif isinstance(m, (ast.Assign, ast.AnnAssign)):
+                        for t in (m.targets if isinstance(m, ast.Assign) else [m.target]):
+                            if isinstance(t, ast.Name):
+                                members.add(f"{node.name}.{t.id}")
+            elif isinstance(node, (ast.Assign, ast.AnnAssign)):
+                for t in (node.targets if isinstance(node, ast.Assign) else [node.target]):
+                    if isinstance(t, ast.Name):
+                        top.add(t.id)
+    leaves = {m.split(".", 1)[1] for m in members}
+    all_params = {x for v in params.values() for x in v}
+    _DECLS[sha] = {"top": top, "members": members, "params": params, "any": top | leaves | all_params}
+    return _DECLS[sha]
+
+
+_IDENT = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+
+
+def _probes(a: Adapter, raw: str) -> list[tuple[str, str]]:
+    """Turns one proposed name into checks: ("kw", "Callable:kw"), ("member", "Class.attr") or ("bare", "name")."""
+    n = raw.strip().strip("`")
+    for pre in (a.package + ".",):
+        if n.startswith(pre):
+            n = n[len(pre):]
+    m = re.fullmatch(r"([A-Za-z_][\w.]*)\s*\((.*)\)", n, re.S)
+    if m:
+        path, inside = m.group(1), m.group(2)
+        kws = re.findall(r"([A-Za-z_]\w*)\s*=", inside)
+        owner = ".".join(path.split(".")[-2:])
+        if kws:
+            return [("kw", f"{owner}:{k}") for k in kws]
+        n = path
+    parts = [x for x in n.split(".") if _IDENT.fullmatch(x)]
+    if len(parts) >= 2:
+        return [("member", ".".join(parts[-2:]))]
+    if parts and len(parts[0]) >= 4:
+        return [("bare", parts[0])]
+    return []
+
+
+def _hit(d: dict, kind: str, probe: str) -> str | None:
+    if kind == "kw":
+        owner, kw = probe.split(":")
+        return "parameter" if kw in d["params"].get(owner, set()) else None
+    if kind == "member":
+        return "member" if probe in d["members"] else None
+    if probe in d["top"]:
+        return "top-level name"
+    return "declared name" if probe in d["any"] else None
+
+
 def novelty_pre(a: Adapter, cand: dict, prs: list[dict]) -> dict:
-    hits = {}
-    names = [n.split(".")[-1].split("(")[0].strip() for n in cand.get("new_names", [])]
-    names = [n for n in names if re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{3,}", n or "")]
-    for n in names:
-        h = {}
-        for ref_name, sha in [("base", a.base_commit)] + list(a.novelty_refs.items()):
-            out = _git(a, "grep", "-w", "-c", n, sha, "--", *a.source_paths)
-            cnt = sum(int(x.rsplit(":", 1)[-1]) for x in out.splitlines() if x.rsplit(":", 1)[-1].isdigit())
-            if cnt:
-                h[ref_name] = cnt
-        logs = _git(a, "log", "--all", "--oneline", f"-S{n}", "--", *a.source_paths).splitlines()
-        if logs:
-            h["history_commits"] = len(logs)
-        if h:
-            hits[n] = h
+    """G2 before building. Rejects when the proposed API exists at base, or when upstream (any novelty head) adds it.
+    Qualified names are checked as qualified definitions (Class.member, Callable(kw=...)), from the AST of each commit.
+    A bare name that is declared at base only as some other parameter or attribute, and any hit in the history only,
+    is passed to the screener as information instead of a rejection."""
+    hits, info = {}, {}
+    refs = [("base", a.base_commit)] + list(a.novelty_refs.items())
+    probes = [pr for raw in cand.get("new_names", []) for pr in _probes(a, raw)]
+    for kind, probe in probes:
+        found = {}
+        for ref_name, sha in refs:
+            h = _hit(_decls(a, sha), kind, probe)
+            if h:
+                found[ref_name] = h
+        if not found:
+            continue
+        on_base = found.get("base")
+        if kind != "bare" or on_base == "top-level name" or not on_base:
+            hits[probe] = found
+        else:
+            info[probe] = found
+    for kind, probe in probes:
+        leaf = probe.split(":")[-1].split(".")[-1]
+        if len(leaf) >= 4:
+            logs = _git(a, "log", "--all", "--oneline", f"-S{leaf}", "--", *a.source_paths).splitlines()
+            if logs:
+                info.setdefault(probe, {})["history_commits"] = len(logs)
     words = set(re.findall(r"[a-z]{4,}", cand["title"].lower()))
     pr_hits = []
     for p in prs:
         pw = set(re.findall(r"[a-z]{4,}", p["title"].lower()))
         if words and len(words & pw) / max(1, len(words)) >= 0.6:
             pr_hits.append({"number": p["number"], "title": p["title"], "state": p["state"], "merged": p["merged"]})
-    return {"name_hits": hits, "pr_title_hits": pr_hits[:5], "names_checked": names}
+    return {"name_hits": hits, "info": info, "pr_title_hits": pr_hits[:5], "names_checked": [p for _, p in probes]}
 
 
 def s3_screen(a: Adapter, run: Run, ml, roles: dict, cands: list[dict], demand: dict, log=print) -> list[dict]:
@@ -260,7 +360,7 @@ def s3_screen(a: Adapter, run: Run, ml, roles: dict, cands: list[dict], demand: 
     if alive:
         txt = "\n\n".join(
             f"## {c['id']}: {c['title']}\n{c['summary']}\nNew names: {', '.join(c['new_names'])}\n"
-            f"Upstream search: names found on upstream heads or history: {c['screen']['novelty_pre']['name_hits'] or 'none'}; "
+            f"Upstream search (for your judgement, not a verdict): {c['screen']['novelty_pre']['info'] or 'nothing found'}; "
             f"similar PR titles: {[p['title'] for p in c['screen']['novelty_pre']['pr_title_hits']] or 'none'}"
             for c in alive)
         cfg = roles["screener"]
@@ -294,9 +394,21 @@ def s3_screen(a: Adapter, run: Run, ml, roles: dict, cands: list[dict], demand: 
 
 
 # ------------------------------------------------------------------ S4
+def surface_terms(a: Adapter, c: dict) -> list[str]:
+    """Maps the candidate's free-text interaction surfaces onto the adapter's surface vocabulary."""
+    kw = {t: re.compile(rx, re.I) for t, rx in a.extra.get("surface_keywords", {}).items()}
+    text = " ; ".join(c.get("interaction_surfaces", []))
+    return sorted(t for t, rx in kw.items() if rx.search(text)) if kw else \
+        sorted({x.lower().strip() for x in c.get("interaction_surfaces", [])})
+
+
+def _terms(c: dict) -> set:
+    return set(c.get("surface_terms", c.get("interaction_surfaces", [])))
+
+
 def _vec(c: dict) -> set:
     v = {"ph:" + c["predicted_phase"], "me:" + c["mechanism"], "ik:" + c["interface_kind"]}
-    v |= {"is:" + s.lower().strip() for s in c.get("interaction_surfaces", [])}
+    v |= {"is:" + t for t in _terms(c)}
     return v
 
 
@@ -315,14 +427,15 @@ def constraints_ok(chosen: list[dict], occupied: set, n_target: int) -> list[str
     if len(set(phase)) != len(phase):
         bad.append("phase repeated")
     for c in chosen:
-        if len(c.get("interaction_surfaces", [])) < 2:
+        if len(_terms(c)) < 2:
             bad.append(f"{c['id']} has fewer than 2 interaction surfaces")
         if (c["predicted_phase"], c["mechanism"]) in occupied:
             bad.append(f"{c['id']} occupies an existing (phase, mechanism) cell")
+        if ("issue", (c.get("grounding") or {}).get("issue")) in occupied:
+            bad.append(f"{c['id']} is grounded in an issue an earlier task already used")
     for i, x in enumerate(chosen):
         for y in chosen[i + 1:]:
-            sx = {s.lower() for s in x.get("interaction_surfaces", [])}
-            sy = {s.lower() for s in y.get("interaction_surfaces", [])}
+            sx, sy = _terms(x), _terms(y)
             if sx and sy and len(sx & sy) > min(len(sx), len(sy)) / 2:
                 bad.append(f"{x['id']} and {y['id']} share more than half of their surfaces")
     return bad
@@ -334,6 +447,8 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
     if cached:
         return cached
     pool = [c for c in cands if c["screen"]["passed"]]
+    for c in pool:
+        c["surface_terms"] = surface_terms(a, c)
     rng = random.Random(seed)
     order = sorted(pool, key=lambda c: (-(c["screen"].get("verdict") or {}).get("realism", 0),
                                         c["grounding"].get("kind") != "issue", rng.random()))
@@ -350,8 +465,12 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
             break
         chosen.append(best)
     rest = [c for c in order if c not in chosen]
-    # Spares: best remaining that keep the constraints when swapped for any one chosen task.
-    spares = rest[:3]
+    # Spares, in rank order: a spare must keep every constraint when it replaces at least one chosen task,
+    # so a drop can be backfilled without breaking the set. Fallback: the best remaining ones.
+    def swappable(c):
+        return any(not constraints_ok([x for x in chosen if x is not y] + [c], occupied, n) for y in chosen)
+    spares = [c for c in rest if swappable(c)][:3]
+    spares += [c for c in rest if c not in spares][:3 - len(spares)]
     ik = {c["interface_kind"] for c in chosen}
     grounded = sum(1 for c in chosen if c["grounding"].get("kind") == "issue")
     sel = {"n": n, "seed": seed, "chosen": [c["id"] for c in chosen], "spares": [c["id"] for c in spares],
@@ -359,6 +478,8 @@ def s4_select(a: Adapter, run: Run, cands: list[dict], n: int, seed: int, occupi
            "checks": {"distinct_mechanisms": len({c['mechanism'] for c in chosen}),
                       "distinct_phases": len({c['predicted_phase'] for c in chosen}),
                       "interface_kinds": len(ik), "issue_grounded": grounded,
+                      "surface_union": sorted({t for c in chosen for t in _terms(c)}),
+                      "surfaces": {c["id"]: c["surface_terms"] for c in chosen},
                       "violations": constraints_ok(chosen, occupied, n)}}
     write_json(out / "selection.json", sel)
     run.gate("G3", None, len(chosen) == n and not sel["checks"]["violations"], sel["checks"])
@@ -380,14 +501,28 @@ def run(a: Adapter, r: Run, ml, cfg: dict, n: int, seed: int, batch: int, log=pr
 
 
 def occupied_from_other_runs(run_id: str) -> list:
-    """(phase, mechanism) cells of VALID tasks in earlier runs. Written once when a run starts."""
-    occ = []
-    for other in sorted((ROOT / "runs").glob("*/s4/selection.json")):
-        rdir = other.parent.parent
+    """What earlier runs already shipped, written once when a run starts: the (phase, mechanism) cell of every
+    VALID task (derived labels when present, else the candidate's) and its grounding issue as ["issue", n].
+    Covers runs built from a hand-picked candidate file too."""
+    occ = set()
+    for rdir in sorted((ROOT / "runs").glob("*/")):
         if rdir.name == run_id:
             continue
-        o_c = {c["id"]: c for c in read_json(rdir / "s3" / "screened.json", [])}
+        meta = read_json(rdir / "run.json", {})
+        cands = {c["id"]: c for c in read_json(rdir / "s3" / "screened.json", [])}
+        if meta.get("candidate_file") and (ROOT / meta["candidate_file"]).exists():
+            c = read_json(ROOT / meta["candidate_file"])
+            cands[c["id"]] = c
         for cid, rr in read_json(rdir / "results.json", {}).items():
-            if rr.get("status") == "valid" and cid in o_c:
-                occ.append([o_c[cid]["predicted_phase"], o_c[cid]["mechanism"]])
-    return sorted(occ)
+            if rr.get("status") != "valid":
+                continue
+            lab = (rr.get("build") or {}).get("labels") or {}
+            c = cands.get(cid, {})
+            phase = lab.get("phase") or c.get("predicted_phase")
+            mech = lab.get("mechanism") or c.get("mechanism")
+            if phase and mech:
+                occ.add((phase, mech))
+            issue = (c.get("grounding") or {}).get("issue")
+            if issue:
+                occ.add(("issue", issue))
+    return [list(x) for x in sorted(occ, key=str)]

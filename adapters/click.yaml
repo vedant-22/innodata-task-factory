@@ -47,6 +47,21 @@ prompt_context:
     - "Import only `click`, `click.testing`, `pytest` and the standard library."
   example_invocation: "Running `click.testing.CliRunner().invoke(cli, {argv}{env}{input})` gives this `result.output`"
 example_harness: adapters/click/example_harness.py
+# The interaction-surface vocabulary (ARCHITECTURE 7.1). S4 maps each free-text surface of a candidate onto these
+# terms with the regexes below, so "no pair shares more than half" and "union of 6" compare like with like.
+surface_keywords:
+  envvar: "envvar|environment variable|auto_envvar|os\\.environ"
+  default_map: "default_map|default map"
+  prompt: "prompt|confirm|stdin|interactive input"
+  help output: "help|usage line|usage text|format_usage|metavar|epilog"
+  completion: "complet"
+  info dict: "to_info_dict|info dict|info_dict|serializ"
+  chaining: "chain|result_callback|subcommand|nested group|group invocation"
+  CliRunner: "clirunner|testing\\.|result\\.|isolation|test runner"
+  parameter source: "parameter_source|parametersource|parameter source"
+  error messages: "error|exception|usageerror|badparameter|exit code|abort"
+  callbacks: "callback"
+  context inheritance: "inherit|parent context|context_settings|context setting|ctx\\.meta|ctx\\.obj"
 # Ideas S3 rejects without a model call: maintainers declined or delegated them, or a public patch exists.
 # Each entry: regex over the candidate's title, summary and new names, and the evidence.
 keep_out:
