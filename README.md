@@ -2,16 +2,25 @@
 
 Task Factory turns a clean clone of pallets/click 8.5.1 into new feature tasks in Harbor format, and checks each one by machine before it ships.
 
-I built it because coding benchmarks fail in known ways. Tests reject correct code. Tests check things the prompt never says. The answer leaks into the prompt. The feature already exists upstream. My factory has one automated guard for each of these. I prove the guards fire with planted bad inputs (canaries): 14 against the grader and 8 against the text and novelty gates, and every one behaves as expected (`make selfcheck`, `make selfcheck-gates`). A lab can use the tasks to pick a coding model, to train an agent on verifiable environments, or to rerun the same factory on the next click release.
+We built it because coding benchmarks fail in known ways. Tests reject correct code. Tests check things the prompt never says. The answer leaks into the prompt. The feature already exists upstream. My factory has one automated guard for each of these. I prove the guards fire with planted bad inputs (canaries): 14 against the grader and 8 against the text and novelty gates, and every one behaves as expected (`make selfcheck`, `make selfcheck-gates`). A lab can use the tasks to pick a coding model, to train an agent on verifiable environments, or to rerun the same factory on the next click release.
 
 Base: pallets/click at release 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`. Nothing in `outputs/` was edited by hand (`docs/MANUAL_FIXES.md`).
+
+## Team LikeShareSubscribe
+
+We are students at IIT Kanpur.
+
+| Name | Programme | GitHub |
+|---|---|---|
+| Vedant Tiwari | Mathematics and Scientific Computing (dual major) | [vedant-22](https://github.com/vedant-22) |
+| Sumit Neniwal | Industrial Engineering (dual degree) | [Sumit2004n](https://github.com/Sumit2004n) |
 
 ## Results
 
 <!-- tf:headline -->
 - 11 tasks shipped, 11 pass the organiser's nop and oracle commands, 2 are VERIFIED (every gate plus a blind solve).
 - 20 ideas generated, 12 passed screening, 11 built, 0 dropped by a gate.
-- 145.13 USD of model calls in total (13.19 USD per valid task). API list-price equivalent reported by Claude Code. The run used a subscription.
+- 145.13 USD of model calls in total (13.19 USD per valid task). API list-price equivalent, as reported by the model client. The run used a subscription.
 <!-- /tf:headline -->
 
 <!-- tf:results -->
@@ -51,7 +60,7 @@ The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evid
 | Criterion | Where to look |
 |---|---|
 | Working implementation and repeatability | `make verify` (official commands, no key), `make replay` (rebuilds every package from recorded answers and compares byte for byte), two batches with different seeds in `cassettes/` |
-| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/cleanroom_11.txt` (fresh clone, empty HOME, no claude CLI: `make setup && make verify` 11 of 11), `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
+| Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/cleanroom_11.txt` (fresh clone, empty HOME, no model CLI: `make setup && make verify` 11 of 11), `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
 | Meaningful task variation | `outputs/<set>/diversity.json` and the variation section of `evidence/index.html`. The labels are derived from each finished patch, not declared |
 | Originality and engineering judgment | `docs/TECHNICAL.md` sections 1, 5 and 8 |
 | Practical impact and communication | The cost and funnel section of `evidence/index.html`, `docs/TECHNICAL.md` |
@@ -108,7 +117,7 @@ The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses
 
 ## Run the pipeline yourself
 
-This part needs a model. The factory calls the Claude Code CLI (`npm install -g @anthropic-ai/claude-code`, or set `TF_CLAUDE_BIN` to its path). A Claude Code login works, and so does `ANTHROPIC_API_KEY` in the environment. Verify, replay and demo need neither. Replay prints "0 valid" per run because it rebuilds packages without rerunning the Harbor matrix, the comparison line at the end is the result.
+This part needs a model. The factory calls one through a command-line client, set up per role in `factory.yaml` (every model is listed in `docs/tools.yaml`). Verify, replay and demo need neither a model nor a key. Replay prints "0 valid" per run because it rebuilds packages without rerunning the Harbor matrix, the comparison line at the end is the result.
 
 ```bash
 make run       # batch 1: five tasks, seed 42
