@@ -1,0 +1,35 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "--help eager option output",
+      "usage line in UsageError output (ctx.get_usage)",
+      "no_args_is_help / NoArgsIsHelpError",
+      "group-to-subcommand inheritance through the context chain",
+      "Context.make_formatter / formatter_class / terminal_width",
+      "existing Command.format_* overrides"
+    ],
+    "interface_kind": "new class",
+    "mechanism": "new extension hook",
+    "predicted_phase": "rendering"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "class": [
+      "HelpPage"
+    ],
+    "kwarg": [
+      "Command.__init__(custom_help)",
+      "Command.__init__(custom_help_settings)"
+    ]
+  },
+  "interface_kind": "new class",
+  "mechanism": "new extension hook",
+  "phase": "rendering",
+  "phase_profile": {
+    "dispatch and lifecycle": 76,
+    "other": 1,
+    "rendering": 162
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

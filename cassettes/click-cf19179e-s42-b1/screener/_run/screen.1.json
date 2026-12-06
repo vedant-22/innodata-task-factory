@@ -1,0 +1,202 @@
+{
+  "attempt": 1,
+  "call": "screen",
+  "meta": {
+    "cost_usd": 0.7855521999999999,
+    "duration_ms": 84943,
+    "input_tokens": 90651,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 12,
+    "output_tokens": 8803,
+    "seconds": 85.6
+  },
+  "request": {
+    "effort": "high",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the screener of a coding task factory for pallets/click at release 8.5.1. Judge each\ncandidate feature below. The repository at that release is checked out read-only in your working\ndirectory: use Read, Glob and Grep to check whether something similar already exists.\n\nFor each candidate return:\n- `id`\n- `is_feature`: true when it adds a capability or an opt-in change. False when it fixes existing\n  behaviour, is a refactor, or only renames things.\n- `exists_already`: true when the library at this release (or its documented API) already offers the\n  same capability under any name. Deterministic search results from the upstream development branches\n  are given per candidate. Treat a hit there as strong evidence.\n- `risky`: true when tests would need a real terminal, pager, editor, colours, timing, threads,\n  network, platform-specific behaviour, or would flake.\n- `breaks_existing`: true when the feature cannot be added without changing what existing tests check.\n- `feasible`: true when a strong engineer can implement it in 40 to 250 changed lines and test it in\n  10 to 16 tests.\n- `realism`: 1 to 10. How likely a maintainer would accept it as a real feature.\n- `reason`: one or two sentences.\n\n# Candidates\n## g1c2: container= for multi-value parameters: collect into list, set or frozenset\nAdd a `container` keyword to `Parameter` (so both `Option` and `Argument`) accepting `tuple`, `list`, `set` or `frozenset`; `None` keeps today's tuple. It is only valid on multi-value parameters (`multiple=True` or `nargs=-1`) and is rejected at construction otherwise. `type_cast_value` then returns the per-item-converted values in that container for every source (command line, split envvar, `default_map`, default), including the empty container when nothing is given; set containers collapse duplicates after conversion (for example after case-insensitive `Choice` normalisation, or tuples from `multiple=True, nargs=2`). When `type` is omitted and the default is a `set` or `frozenset`, the item type is inferred from its elements if they share one recognised type, instead of falling back to `STRING`. `required=True` treats an empty container as missing, callbacks and the command receive the container, and `show_default` renders a set default as a sorted comma-separated list like list defaults instead of its `repr`. Without `container`, set and frozenset defaults behave exactly as they do now.\nNew names: container\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g1c3: Context-dependent Choice: callable choices resolved per context through Choice.get_choices(ctx)\nLet `click.Choice` take a callable for `choices`: a callable that is not itself iterable (so enum classes keep working) is called as `choices(ctx)` each time the choices are needed, with `ctx` possibly `None`. A new public method `Choice.get_choices(ctx)` returns the resolved tuple and becomes the single access point used by `convert`, `get_metavar`, `get_missing_message`, `get_invalid_choice_message` and `shell_complete`, so the valid values can depend on `ctx.params` of parameters already processed (eager ones, ones given earlier on the command line, or the parent context's). Validation applies to values from every source; the invalid-choice error and the help metavar list the choices for that invocation; completion offers only the choices that match the partially parsed command line; the prompt's `show_choices` hint and `to_info_dict` resolve against the active context; and normalisation (`case_sensitive`, `token_normalize_func`, enum member names) applies to the resolved values. Static `Choice` instances behave as before.\nNew names: Choice.get_choices\nUpstream search (for your judgement, not a verdict): {'Choice.get_choices': {'history_commits': 2}}; similar PR titles: none\n\n## g1c4: param_processing_order context setting to process parameters in declaration order\nAdd a `param_processing_order` context setting (`Context(param_processing_order=...)`, usable through `context_settings`) with values `\"invocation\"` (default, today's behaviour) and `\"declaration\"`; any other value raises `ValueError`. When unset, a child context inherits its parent's value, and a subcommand can override it in its own `context_settings`. In declaration mode `Command.parse_args` processes parameters (source lookup, prompt, conversion, required check, callback) strictly in the order they are declared on the command, wherever the user typed them. `is_eager` parameters still run before non-eager ones but are ordered by declaration too, so a declared eager option such as `--version` now runs before the automatically appended `--help` when both are given. A callback can therefore rely on `ctx.params` and `ctx.get_parameter_source` for every parameter declared above it, for example to validate `--max` against `--min` whichever was typed first. `iter_params_for_processing` gains an optional argument selecting the order; its two-argument form is unchanged.\nNew names: param_processing_order\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g2c2: `inherit_value=True`: an option falls back to the same-named value of an ancestor context\nAdd an `inherit_value` keyword to `Option`. A subcommand option declared with it competes with the same-named parameter of its ancestor contexts, so `cli --verbose sub` and `cli sub --verbose` can both reach the subcommand.\n\n- In `consume_value`, candidates are the option's own sources (command line, env var, default_map, default) and the value of the nearest ancestor context whose `params` holds the same name, together with that ancestor's recorded `ParameterSource`.\n- The most explicit source wins, using the existing `ParameterSource` ordering. On a tie the option's own context wins. So an ancestor's command-line value beats the child's default_map entry, a child's env var beats an ancestor's default_map entry, and an ancestor's plain default is used only when the child has no explicit default of its own.\n- `ctx.get_parameter_source(name)` on the child reports the source the winning value really had (for example `COMMANDLINE` when inherited from the parent's command line).\n- The inherited value goes through the child's own type and `callback`, the same way a default does. It satisfies `required=True` and suppresses `prompt` when its source is more explicit than `DEFAULT_MAP`.\n- A `deprecated` option does not warn a second time for a value it only inherited.\n- The lookup walks several levels (nested groups) and applies to every subcommand in chain mode. Ancestor params with `expose_value=False` are not in `ctx.params` and cannot be inherited.\n- `Context.invoke(cmd)` and `forward` are unchanged. Options without the keyword behave exactly as before.\nNew names: inherit_value\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g2c3: `defer_prompts` context setting: prompt only after every non-interactive parameter has been processed\nAdd a `defer_prompts` context setting, inherited by child contexts the way `show_default` is. When on, options that would have to ask the user are processed last.\n\n- Today `iter_params_for_processing` orders parameters by eagerness, then invocation order, then declaration order. A prompting option declared before a required argument asks for input (a password, say) and only afterwards does the command fail with `Missing argument`.\n- With `defer_prompts=True`, `Command.parse_args` uses three tiers: eager params, then params that resolve without interaction, then non-eager options that will prompt. Relative order inside each tier is unchanged.\n- 'Will prompt' is decided without calling defaults: `prompt` is set, the context is not in `resilient_parsing`, and either the parser produced the flag-needs-value marker (`prompt_required=False` used as a bare flag) or neither the command line nor an env var supplied a value while `required` or `prompt_required` holds. A default_map entry does not prevent the prompt, matching the current rule.\n- Missing-argument errors, bad env var or default_map values, and failing callbacks of non-prompting params are reported before any prompt is shown.\n- A deferred option's `callback` and callable `default` run with `ctx.params` already holding every non-prompting parameter, so a prompt default can be computed from an option declared later.\n- Eager options keep their eager position even if they prompt. `confirmation_option` and `password_option` are deferred like any other prompt. `get_parameter_source` still reports `PROMPT`.\n- With the setting off the processing order is identical to today.\nNew names: defer_prompts, Context.defer_prompts\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g2c4: `strict_default_map` context setting: reject unknown keys in `default_map` with suggestions\nAdd a `strict_default_map` context setting, inherited by child contexts. When on, a `default_map` entry that matches nothing is an error instead of being silently ignored.\n\n- After a command has processed its parameters, every key of `ctx.default_map` must be the name of one of `get_params(ctx)` or, for a `Group`, a name that `get_command(ctx, key)` resolves. Entries holding the internal `UNSET` sentinel count as absent.\n- An unknown key raises a `UsageError` attached to the context. The message names the key and the command path and adds close-match suggestions built the same way `NoSuchOption` builds them, for example: `No such default 'verbos' for 'cli sync'. Did you mean 'verbose'?`\n- A key that names a subcommand must hold a mapping. A scalar there is reported as an error too, instead of failing later inside `Context.__init__` or being ignored.\n- The check runs at the end of `parse_args`, so a map assigned to `ctx.default_map` by an eager `--config` callback is validated. Eager exits such as `--help` and `--version` still work with a broken config.\n- Each context on the invoked path validates its own level; in chain mode every invoked subcommand's sub-map is checked.\n- Nothing is checked under `resilient_parsing`, so shell completion never fails on a bad config.\n- With the setting off, unknown keys are ignored as today.\nNew names: strict_default_map, Context.strict_default_map\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g3c3: Pluggable help page class through `custom_help` / `custom_help_settings` on commands and groups\nAdd a public `click.HelpPage` class and two `Command` keywords, `custom_help` (a `HelpPage` subclass) and `custom_help_settings` (a mapping). A page is built as `custom_help(command, ctx, **settings)` and exposes `format_usage(formatter)` and `format_help(formatter)` plus one overridable method per section (`format_help_text`, `format_arguments`, `format_options`, `format_epilog`). The base class delegates each section to the command's existing `format_*` methods, so default output is unchanged and existing `Command` subclasses that override `format_*` keep working. When a command has `custom_help`, every help path goes through the page: `--help`, `ctx.get_help()`, `no_args_is_help`, and the usage line printed above usage errors (`ctx.get_usage()`). Resolution is lazy along the context chain: a subcommand without its own `custom_help` uses the nearest ancestor group's class, and settings are merged ancestor-first with the subcommand's own `custom_help_settings` winning; passing `custom_help=click.HelpPage` on a subcommand restores the default page. The page writes into the formatter from `ctx.make_formatter()`, so `terminal_width`, `max_content_width` and `Context.formatter_class` still apply. The page's `format_help` must call section methods rather than `Command.format_help` to avoid recursion.\nNew names: HelpPage, HelpPage.format_help, HelpPage.format_usage, custom_help, custom_help_settings\nUpstream search (for your judgement, not a verdict): {'HelpPage.format_help': {'history_commits': 1}, 'HelpPage.format_usage': {'history_commits': 1}}; similar PR titles: none\n\n## g4c2: `Command.error_handler` decorator: dispatch callback exceptions to registered handlers along the context chain\nAdd a decorator `@cmd.error_handler(*exc_types)` that registers `handler(ctx, exc)` on a command or group. When a command callback raises, Click looks for a handler starting at the command whose callback failed and then walks up the parent contexts' commands. Within one command, the handler registered for the class closest in the exception's MRO wins. `Exit` and `Abort` are never dispatched. A handler's return value replaces the callback's return value, so it reaches the group's `result_callback`, the chain-mode result list, and the `standalone_mode=False` return value. A handler may also raise, for example `ClickException(...)` or `ctx.exit(3)`. That exception propagates through the normal `main()` handling and is not dispatched again. A `UsageError` raised in a callback already has its `ctx` attached by `augment_usage_errors` when the handler sees it. The handler runs before the failing context closes, so `call_on_close` and `with_resource` cleanup still happen afterwards. With no matching handler the exception propagates exactly as today. Errors raised while parsing parameters are out of scope.\nNew names: error_handler\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n\n## g4c3: Per-position completion for multi-value parameters: `Tuple.shell_complete` and `Context.partial_values`\nA parameter typed as `click.Tuple` (for example `nargs=2, type=(Choice([...]), Path())`) gets no completions today, because `Tuple` inherits the empty `ParamType.shell_complete`. Add `Tuple.shell_complete`, which delegates to the element type at the position being completed. To make the position known, the completion resolver records the raw values already typed for the current occurrence of the parameter in a new attribute `ctx.partial_values`, a tuple of strings that is empty outside completion. For options it counts the values since the last occurrence of the option name, so each occurrence of a `multiple=True` option starts again at position 0, and `--opt=<incomplete>` is position 0. For `nargs>1` arguments it counts the positional tokens that belong to that argument, after earlier arguments took theirs, skipping interspersed options and their values and honouring `--`. This has to be recomputed from the raw args, because resilient parsing discards a partially filled multi-value argument. Element types keep their own behaviour, so a `Path` slot returns a `file` or `dir` marker item. A custom `shell_complete=` callback still takes precedence and can read `ctx.partial_values` to complete a later value based on an earlier one.\nNew names: Tuple.shell_complete, partial_values\nUpstream search (for your judgement, not a verdict): {'Tuple.shell_complete': {'history_commits': 7}}; similar PR titles: none\n\n## g5c1: Atomic file writes that leave an unchanged target untouched\nAdd an opt-in `only_if_changed` switch to atomic writing in `click.File`, `click.open_file` and the underlying lazy/atomic file wrappers. When it is on, closing the file compares the bytes written to the temporary file with the current content of the target. If they are identical, the temporary file is deleted and the target is not replaced, so its modification time and inode stay the same. If the target is missing or differs, the usual `os.replace` happens. The switch is only valid together with `atomic=True`; passing it without atomic raises `ValueError` at construction time. It is ignored for `-` (standard streams), as `atomic` already is. The wrapper exposes whether the replace happened so a command can report \"unchanged\" after the context closes the file. `File.to_info_dict` reports the new setting.\nNew names: only_if_changed, File(only_if_changed=...), open_file(only_if_changed=...), replaced\nUpstream search (for your judgement, not a verdict): {'replaced': {'history_commits': 7}}; similar PR titles: none\n\n## g5c2: Context-level output streams for echo, prompts and error reporting\nAdd `stdout` and `stderr` context settings that tell Click which streams to write to while that context is active. A child context inherits the streams of its parent unless it sets its own, the same way `color` is inherited. `click.echo` and `click.secho` with no explicit `file` resolve their target through the current context (`err=True` picks the context's `stderr`) and fall back to `sys.stdout` / `sys.stderr` when no context or no override exists. The same resolution applies to the text Click itself prints: help and version output, deprecation warnings, `ClickException.show` and `UsageError.show` when called with no `file`, the \"Aborted!\" message, and validation errors printed by `prompt` and `confirm`. A public helper `Context.get_output_stream(err=False)` returns the resolved stream so applications and extensions can use the same rule. An explicit `file=` argument always wins.\nNew names: Context(stdout=...), Context(stderr=...), Context.stdout, Context.stderr, Context.get_output_stream\nUpstream search (for your judgement, not a verdict): {'Context:stdout': {'history_commits': 38}, 'Context:stderr': {'history_commits': 23}, 'Context.stdout': {'history_commits': 38}, 'Context.stderr': {'history_commits': 23}}; similar PR titles: none\n\n## g5c3: Scripted prompt responses keyed on prompt text in CliRunner\nAdd a `responses` argument to `CliRunner.invoke` and `CliRunner.isolation` that answers prompts by matching on the prompt text instead of by position in the `input` stream. `responses` is a mapping from a substring of the prompt text to an answer, or to a list of answers that are consumed one per matching prompt (so a test can give an invalid value first and a valid one on the retry). A callable taking the prompt text and returning an answer or `None` is also accepted. Matching applies to visible prompts, hidden prompts, confirmation re-prompts and `confirm`. A matched answer is echoed into the captured output exactly as a typed line is today (visible answers are shown, hidden ones are not). A prompt with no match falls back to the next line of `input`; when that is exhausted too, the prompt aborts as it does now. The `Result` gains `unused_responses`, listing keys whose answers were never fully consumed, so a test can assert that every scripted prompt actually appeared.\nNew names: CliRunner.invoke(responses=...), CliRunner.isolation(responses=...), Result.unused_responses\nUpstream search (for your judgement, not a verdict): nothing found; similar PR titles: none\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "verdicts": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "breaks_existing": {
+                "type": "boolean"
+              },
+              "exists_already": {
+                "type": "boolean"
+              },
+              "feasible": {
+                "type": "boolean"
+              },
+              "id": {
+                "type": "string"
+              },
+              "is_feature": {
+                "type": "boolean"
+              },
+              "realism": {
+                "type": "integer"
+              },
+              "reason": {
+                "type": "string"
+              },
+              "risky": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "id",
+              "is_feature",
+              "exists_already",
+              "risky",
+              "breaks_existing",
+              "feasible",
+              "realism",
+              "reason"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "verdicts"
+      ],
+      "type": "object"
+    },
+    "system": "You screen feature ideas. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "7d3e29099b23a183874e58015ba40257d30b0b132d9e4f02e6cad33503ba0541",
+  "response": {
+    "verdicts": [
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g1c2",
+        "is_feature": true,
+        "realism": 5,
+        "reason": "No container keyword exists; multi-value params always produce tuples. It is opt-in and deterministic to test, but the scope is slightly sprawling (set-default type inference, show_default rendering) and the maintainer answer is likely 'use a callback'.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g1c3",
+        "is_feature": true,
+        "realism": 6,
+        "reason": "Choice at this release stores tuple(choices) in __init__ and has no get_choices; the two upstream history hits are most likely the old _bashcomplete.get_choices function, though git history could not be inspected. Dynamic choices are a recurring request and fit in about 100-150 lines, testable with CliRunner and the completion helpers.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g1c4",
+        "is_feature": true,
+        "realism": 5,
+        "reason": "iter_params_for_processing only supports invocation order and no such context setting exists. It is a small opt-in change with deterministic tests, but maintainers have been reluctant to add processing-order knobs.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g2c2",
+        "is_feature": true,
+        "realism": 4,
+        "reason": "Nothing lets an option fall back to an ancestor context's same-named value; it is opt-in and implementable in consume_value using the IntEnum ordering of ParameterSource. Shared parent/child options are a long-standing request that maintainers have historically pushed back on, and the precedence rules are intricate.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g2c3",
+        "is_feature": true,
+        "realism": 6,
+        "reason": "No defer_prompts setting exists, and prompting before a Missing argument error is a real usability problem. A three-tier ordering in parse_args is moderate in size and testable through CliRunner input, with no real terminal needed.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g2c4",
+        "is_feature": true,
+        "realism": 6,
+        "reason": "Unknown default_map keys are silently ignored today and no strict mode exists. An opt-in check at the end of parse_args that reuses the difflib suggestion pattern from NoSuchOption is small, deterministic and plausible for config-file users.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g3c3",
+        "is_feature": true,
+        "realism": 4,
+        "reason": "No HelpPage or custom_help exists; the single upstream hit looks like a generic format_help match. It is feasible and testable via CliRunner, but overlaps with subclassing Command and Context.formatter_class, so maintainers would likely prefer the existing extension points.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g4c2",
+        "is_feature": true,
+        "realism": 5,
+        "reason": "No error_handler registration exists; callback exceptions simply propagate to main(). MRO-based dispatch along the context chain is about 100 lines and deterministic, though maintainers may see it as framework creep.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g4c3",
+        "is_feature": true,
+        "realism": 6,
+        "reason": "Tuple has no shell_complete override and Context has no partial_values; the upstream hits look like generic shell_complete matches. It fills a real completion gap and is testable through the completion resolver without a shell, though re-counting positional tokens from raw args puts it at the upper end of the size budget.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g5c1",
+        "is_feature": true,
+        "realism": 5,
+        "reason": "_AtomicFile.close always calls os.replace and there is no only_if_changed; the 'replaced' hit is a generic word match. It is opt-in and can be tested deterministically through the replaced flag and unchanged inode/mtime on tmp_path, but it is a niche addition to an internal wrapper.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g5c2",
+        "is_feature": true,
+        "realism": 5,
+        "reason": "Context has no stdout/stderr settings (core.py only references sys.stdout/sys.stderr directly); the upstream hits are generic word matches. It touches echo, the exception show methods, the abort message and prompts, but stays within budget and tests with StringIO; the fallback to sys streams keeps CliRunner tests intact.",
+        "risky": false
+      },
+      {
+        "breaks_existing": false,
+        "exists_already": false,
+        "feasible": true,
+        "id": "g5c3",
+        "is_feature": true,
+        "realism": 6,
+        "reason": "CliRunner only supports a positional input stream; no responses argument or unused_responses exists. The patched visible_input/hidden_input in testing.py already receive the prompt text, so matching is straightforward, self-contained and useful for test authors.",
+        "risky": false
+      }
+    ]
+  },
+  "role": "screener",
+  "task_id": null
+}

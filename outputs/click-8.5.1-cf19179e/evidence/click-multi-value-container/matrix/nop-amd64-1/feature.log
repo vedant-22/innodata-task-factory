@@ -1,0 +1,697 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF. [ 98%]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_______________ test_option_multiple_values_use_container[tuple] _______________
+tests/test_multi_value_container.py:49: in test_option_multiple_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_option_multiple_values_use_container[list] ________________
+tests/test_multi_value_container.py:49: in test_option_multiple_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_option_multiple_values_use_container[set] ________________
+tests/test_multi_value_container.py:49: in test_option_multiple_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_option_multiple_values_use_container[frozenset] _____________
+tests/test_multi_value_container.py:49: in test_option_multiple_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________________ test_container_omitted_or_none_keeps_tuple __________________
+tests/test_multi_value_container.py:76: in test_container_omitted_or_none_keeps_tuple
+    @click.argument("rest", nargs=-1, container=None)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_argument_nargs_minus_one_uses_container[tuple] ______________
+tests/test_multi_value_container.py:113: in test_argument_nargs_minus_one_uses_container
+    @click.argument("nums", nargs=-1, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_argument_nargs_minus_one_uses_container[list] ______________
+tests/test_multi_value_container.py:113: in test_argument_nargs_minus_one_uses_container
+    @click.argument("nums", nargs=-1, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_argument_nargs_minus_one_uses_container[set] _______________
+tests/test_multi_value_container.py:113: in test_argument_nargs_minus_one_uses_container
+    @click.argument("nums", nargs=-1, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________ test_argument_nargs_minus_one_uses_container[frozenset] ____________
+tests/test_multi_value_container.py:113: in test_argument_nargs_minus_one_uses_container
+    @click.argument("nums", nargs=-1, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________________ test_no_value_gives_empty_container[tuple] __________________
+tests/test_multi_value_container.py:135: in test_no_value_gives_empty_container
+    @click.argument("rest", nargs=-1, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________________ test_no_value_gives_empty_container[list] ___________________
+tests/test_multi_value_container.py:135: in test_no_value_gives_empty_container
+    @click.argument("rest", nargs=-1, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________________ test_no_value_gives_empty_container[set] ___________________
+tests/test_multi_value_container.py:135: in test_no_value_gives_empty_container
+    @click.argument("rest", nargs=-1, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_no_value_gives_empty_container[frozenset] ________________
+tests/test_multi_value_container.py:135: in test_no_value_gives_empty_container
+    @click.argument("rest", nargs=-1, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_choice_values_collapse_after_conversion[set] _______________
+tests/test_multi_value_container.py:172: in test_choice_values_collapse_after_conversion
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________ test_choice_values_collapse_after_conversion[frozenset] ____________
+tests/test_multi_value_container.py:172: in test_choice_values_collapse_after_conversion
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_multiple_tuple_items_stay_tuples[tuple] _________________
+tests/test_multi_value_container.py:212: in test_multiple_tuple_items_stay_tuples
+    @click.option("--two", "twos", multiple=True, nargs=2, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_multiple_tuple_items_stay_tuples[list] __________________
+tests/test_multi_value_container.py:212: in test_multiple_tuple_items_stay_tuples
+    @click.option("--two", "twos", multiple=True, nargs=2, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________________ test_multiple_tuple_items_stay_tuples[set] __________________
+tests/test_multi_value_container.py:212: in test_multiple_tuple_items_stay_tuples
+    @click.option("--two", "twos", multiple=True, nargs=2, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_multiple_tuple_items_stay_tuples[frozenset] _______________
+tests/test_multi_value_container.py:212: in test_multiple_tuple_items_stay_tuples
+    @click.option("--two", "twos", multiple=True, nargs=2, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_invalid_container_value_rejected[dict] __________________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_invalid_container_value_rejected[deque] _________________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_invalid_container_value_rejected[list-subclass] _____________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_invalid_container_value_rejected[string-name] ______________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_invalid_container_value_rejected[list-instance] _____________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_invalid_container_value_rejected[set-instance] ______________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_invalid_container_value_rejected[str-class] _______________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_invalid_container_value_rejected[object-class] ______________
+tests/test_multi_value_container.py:271: in test_invalid_container_value_rejected
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...or frozenset."
+E     
+E     - 'container' must be tuple, list, set, or frozenset.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_container_requires_multi_value_parameter[tuple] _____________
+tests/test_multi_value_container.py:300: in test_container_requires_multi_value_parameter
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...r 'nargs=-1'."
+E     
+E     - 'container' is only valid with 'multiple=True' or 'nargs=-1'.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_container_requires_multi_value_parameter[list] ______________
+tests/test_multi_value_container.py:300: in test_container_requires_multi_value_parameter
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...r 'nargs=-1'."
+E     
+E     - 'container' is only valid with 'multiple=True' or 'nargs=-1'.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_container_requires_multi_value_parameter[set] ______________
+tests/test_multi_value_container.py:300: in test_container_requires_multi_value_parameter
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...r 'nargs=-1'."
+E     
+E     - 'container' is only valid with 'multiple=True' or 'nargs=-1'.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+___________ test_container_requires_multi_value_parameter[frozenset] ___________
+tests/test_multi_value_container.py:300: in test_container_requires_multi_value_parameter
+    assert str(excinfo.value) == message
+E   assert "Parameter.__...t 'container'" == "'container' ...r 'nargs=-1'."
+E     
+E     - 'container' is only valid with 'multiple=True' or 'nargs=-1'.
+E     + Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_set_default_infers_int_and_precedence_rules _______________
+tests/test_multi_value_container.py:318: in test_set_default_infers_int_and_precedence_rules
+    opt = click.Option(["--port"], multiple=True, container=set, default={80, 443})
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_set_default_item_type_inference[str-set] _________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_set_default_item_type_inference[int-set] _________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_set_default_item_type_inference[float-set] ________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_set_default_item_type_inference[bool-set] ________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_set_default_item_type_inference[int-frozenset] ______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_set_default_item_type_inference[str-frozenset] ______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_set_default_item_type_inference[empty-set] ________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_set_default_item_type_inference[int-and-str] _______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_set_default_item_type_inference[int-and-float] ______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_set_default_item_type_inference[bool-and-int] ______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_set_default_item_type_inference[tuples] _________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_set_default_item_type_inference[int-subclass] ______________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_set_default_item_type_inference[complex] _________________
+tests/test_multi_value_container.py:402: in test_set_default_item_type_inference
+    opt = click.Option(["--v"], multiple=True, container=container, default=default)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_envvar_option_values_use_container[tuple] ________________
+tests/test_multi_value_container.py:423: in test_envvar_option_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_envvar_option_values_use_container[list] _________________
+tests/test_multi_value_container.py:423: in test_envvar_option_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_envvar_option_values_use_container[set] _________________
+tests/test_multi_value_container.py:423: in test_envvar_option_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________ test_envvar_option_values_use_container[frozenset] ______________
+tests/test_multi_value_container.py:423: in test_envvar_option_values_use_container
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_envvar_argument_and_pairs_use_container _________________
+tests/test_multi_value_container.py:450: in test_envvar_argument_and_pairs_use_container
+    @click.argument(
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3733: in __init__
+    super().__init__(param_decls, required=required, help=help, **attrs)
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_default_map_entry_uses_container[set-from-list] _____________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+____________ test_default_map_entry_uses_container[list-from-list] _____________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________ test_default_map_entry_uses_container[tuple-from-tuple] ____________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________ test_default_map_entry_uses_container[frozenset-from-tuple] __________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________ test_default_map_entry_uses_container[set-from-frozenset] ___________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________ test_default_map_entry_uses_container[frozenset-from-set] ___________
+tests/test_multi_value_container.py:534: in test_default_map_entry_uses_container
+    @click.option("--num", "nums", multiple=True, type=int, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______________ test_required_empty_container_is_missing[tuple] ________________
+tests/test_multi_value_container.py:564: in test_required_empty_container_is_missing
+    @click.option("--tag", "tags", multiple=True, required=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_required_empty_container_is_missing[list] ________________
+tests/test_multi_value_container.py:564: in test_required_empty_container_is_missing
+    @click.option("--tag", "tags", multiple=True, required=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________________ test_required_empty_container_is_missing[set] _________________
+tests/test_multi_value_container.py:564: in test_required_empty_container_is_missing
+    @click.option("--tag", "tags", multiple=True, required=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________ test_required_empty_container_is_missing[frozenset] ______________
+tests/test_multi_value_container.py:564: in test_required_empty_container_is_missing
+    @click.option("--tag", "tags", multiple=True, required=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+__________________ test_required_list_option_missing_example ___________________
+tests/test_multi_value_container.py:601: in test_required_list_option_missing_example
+    @click.option("--tag", "tags", multiple=True, required=True, container=list)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____________________ test_help_renders_set_default_sorted _____________________
+tests/test_multi_value_container.py:657: in test_help_renders_set_default_sorted
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+____________________________ test_port_help_example ____________________________
+tests/test_multi_value_container.py:728: in test_port_help_example
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______ test_callback_receives_container_and_result_not_rewrapped[tuple] _______
+tests/test_multi_value_container.py:767: in test_callback_receives_container_and_result_not_rewrapped
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_______ test_callback_receives_container_and_result_not_rewrapped[list] ________
+tests/test_multi_value_container.py:767: in test_callback_receives_container_and_result_not_rewrapped
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+________ test_callback_receives_container_and_result_not_rewrapped[set] ________
+tests/test_multi_value_container.py:767: in test_callback_receives_container_and_result_not_rewrapped
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_____ test_callback_receives_container_and_result_not_rewrapped[frozenset] _____
+tests/test_multi_value_container.py:767: in test_callback_receives_container_and_result_not_rewrapped
+    @click.option(
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________________ test_multiple_flag_uses_container[tuple] ___________________
+tests/test_multi_value_container.py:837: in test_multiple_flag_uses_container
+    @click.option("-f", multiple=True, is_flag=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+___________________ test_multiple_flag_uses_container[list] ____________________
+tests/test_multi_value_container.py:837: in test_multiple_flag_uses_container
+    @click.option("-f", multiple=True, is_flag=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+____________________ test_multiple_flag_uses_container[set] ____________________
+tests/test_multi_value_container.py:837: in test_multiple_flag_uses_container
+    @click.option("-f", multiple=True, is_flag=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+_________________ test_multiple_flag_uses_container[frozenset] _________________
+tests/test_multi_value_container.py:837: in test_multiple_flag_uses_container
+    @click.option("-f", multiple=True, is_flag=True, container=container)
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:3004: in __init__
+    super().__init__(
+E   TypeError: Parameter.__init__() got an unexpected keyword argument 'container'
+______________________________ test_b71fef6eba302 ______________________________
+tests/test_s71fef6eba302.py:6: in test_b71fef6eba302
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_multi_value_container.py::test_option_multiple_values_use_container[tuple]
+FAILED tests/test_multi_value_container.py::test_option_multiple_values_use_container[list]
+FAILED tests/test_multi_value_container.py::test_option_multiple_values_use_container[set]
+FAILED tests/test_multi_value_container.py::test_option_multiple_values_use_container[frozenset]
+FAILED tests/test_multi_value_container.py::test_container_omitted_or_none_keeps_tuple
+FAILED tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[tuple]
+FAILED tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[list]
+FAILED tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[set]
+FAILED tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[frozenset]
+FAILED tests/test_multi_value_container.py::test_no_value_gives_empty_container[tuple]
+FAILED tests/test_multi_value_container.py::test_no_value_gives_empty_container[list]
+FAILED tests/test_multi_value_container.py::test_no_value_gives_empty_container[set]
+FAILED tests/test_multi_value_container.py::test_no_value_gives_empty_container[frozenset]
+FAILED tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[set]
+FAILED tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[frozenset]
+FAILED tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[tuple]
+FAILED tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[list]
+FAILED tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[set]
+FAILED tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[frozenset]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[dict]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[deque]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-subclass]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[string-name]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-instance]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[set-instance]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[str-class]
+FAILED tests/test_multi_value_container.py::test_invalid_container_value_rejected[object-class]
+FAILED tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[tuple]
+FAILED tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[list]
+FAILED tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[set]
+FAILED tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[frozenset]
+FAILED tests/test_multi_value_container.py::test_set_default_infers_int_and_precedence_rules
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[str-set]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[int-set]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[float-set]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-set]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[int-frozenset]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[str-frozenset]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[empty-set]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-str]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-float]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-and-int]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[tuples]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[int-subclass]
+FAILED tests/test_multi_value_container.py::test_set_default_item_type_inference[complex]
+FAILED tests/test_multi_value_container.py::test_envvar_option_values_use_container[tuple]
+FAILED tests/test_multi_value_container.py::test_envvar_option_values_use_container[list]
+FAILED tests/test_multi_value_container.py::test_envvar_option_values_use_container[set]
+FAILED tests/test_multi_value_container.py::test_envvar_option_values_use_container[frozenset]
+FAILED tests/test_multi_value_container.py::test_envvar_argument_and_pairs_use_container
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-list]
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[list-from-list]
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[tuple-from-tuple]
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-tuple]
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-frozenset]
+FAILED tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-set]
+FAILED tests/test_multi_value_container.py::test_required_empty_container_is_missing[tuple]
+FAILED tests/test_multi_value_container.py::test_required_empty_container_is_missing[list]
+FAILED tests/test_multi_value_container.py::test_required_empty_container_is_missing[set]
+FAILED tests/test_multi_value_container.py::test_required_empty_container_is_missing[frozenset]
+FAILED tests/test_multi_value_container.py::test_required_list_option_missing_example
+FAILED tests/test_multi_value_container.py::test_help_renders_set_default_sorted
+FAILED tests/test_multi_value_container.py::test_port_help_example - TypeErro...
+FAILED tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[tuple]
+FAILED tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[list]
+FAILED tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[set]
+FAILED tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[frozenset]
+FAILED tests/test_multi_value_container.py::test_multiple_flag_uses_container[tuple]
+FAILED tests/test_multi_value_container.py::test_multiple_flag_uses_container[list]
+FAILED tests/test_multi_value_container.py::test_multiple_flag_uses_container[set]
+FAILED tests/test_multi_value_container.py::test_multiple_flag_uses_container[frozenset]
+FAILED tests/test_s71fef6eba302.py::test_b71fef6eba302 - assert False
+72 failed, 1 passed in 17.45s

@@ -1,0 +1,1 @@
+DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-amd64-1 --no-delete -y

@@ -1,0 +1,32 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "Parameter.type_cast_value aggregation for multiple=True and nargs=-1",
+      "type inference from default (convert_type / _guess_type)",
+      "environment variable splitting (value_from_envvar)",
+      "default_map values",
+      "required check via value_is_missing and MissingParameter",
+      "show_default rendering in help output",
+      "parameter callbacks",
+      "multi flags with flag_value and their lazy empty default"
+    ],
+    "interface_kind": "new kwarg",
+    "mechanism": "conversion or validation rule",
+    "predicted_phase": "conversion and validation"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "kwarg": [
+      "Parameter.__init__(container)"
+    ]
+  },
+  "interface_kind": "new kwarg",
+  "mechanism": "conversion or validation rule",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "conversion and validation": 71,
+    "dispatch and lifecycle": 76
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "additive"
+}

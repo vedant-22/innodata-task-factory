@@ -1,0 +1,319 @@
+{
+  "active_minutes": 26.8,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 2
+  },
+  "base_failures": {
+    "tests/test_defer_prompts_context_setting.py::test_bad_default_map_value_reported_before_prompt": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_bad_envvar_value_reported_before_prompt": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_bare_flag_options_come_first_in_deferred_tier": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_bare_flag_prompt_is_deferred[missing_name]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_bare_flag_prompt_is_deferred[name_given]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_child_context_inherits_defer_prompts": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_context_constructor_accepts_defer_prompts": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_default_map_entry_still_prompts_in_deferred_tier": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[Command]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[Group]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[command_decorator]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[group_decorator]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[invoke]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[main]": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[make_context]": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_deferred_default_and_callback_see_later_params[default]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_deferred_default_and_callback_see_later_params[envvar]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_eager_prompt_keeps_eager_position": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_env_supplied_prompt_option_is_not_deferred[auto_envvar_prefix]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_env_supplied_prompt_option_is_not_deferred[envvar]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[empty]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[set]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[unset]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_failing_callback_reported_before_deferred_option_is_touched[default]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_failing_callback_reported_before_deferred_option_is_touched[default_map]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_group_setting_inherited_by_subcommand": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[absent]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[invoke_false]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[on]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[settings_false]": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[command_line]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[prompt_not_required]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[resilient_parsing]": {
+      "class": "missing_surface",
+      "message": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_order_inside_each_tier": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_subcommand_false_overrides_group_true": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_subcommand_true_under_plain_group": {
+      "class": "missing_surface",
+      "message": "assert 1 == 2\n +  where 1 = <Result AttributeError(\"'Context' object has no attribute 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_three_tier_example[off]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_defer_prompts_context_setting.py::test_three_tier_example[on]": {
+      "class": "missing_surface",
+      "message": "AssertionError: \nassert 1 == 0\n +  where 1 = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'defer_prompts'\")>.exit_code",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g2c3",
+  "counts": {
+    "f2p": 38,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--host'.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--host'.\n"
+      },
+      "title": "A missing required option is reported before the password prompt"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "Email [alice@example.com]: \nalice <alice@example.com>\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Email [alice@example.com]: \nalice <alice@example.com>\n"
+      },
+      "title": "A prompt default is computed from an option declared later whose value comes from an environment variable"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli login [OPTIONS] NAME\nTry 'cli login --help' for help.\n\nError: Missing argument 'NAME'.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli login [OPTIONS] NAME\nTry 'cli login --help' for help.\n\nError: Missing argument 'NAME'.\n"
+      },
+      "title": "The setting is inherited by a subcommand and defers a bare-flag prompt behind a missing argument"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "region=eu\nuser=bob\nToken: t0k\ntoken=t0k (PROMPT)\nuser=bob (ENVIRONMENT)\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "region=eu\nuser=bob\nToken: t0k\ntoken=t0k (PROMPT)\nuser=bob (ENVIRONMENT)\n"
+      },
+      "title": "Non-prompting callbacks run first, an env-supplied prompting option is not deferred, and the source is still PROMPT"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "prompts (Option.prompt_for_value, prompt_required=False flag-needs-value path)",
+        "is_eager and the callback evaluation order from iter_params_for_processing",
+        "MissingParameter / BadParameter error messages for other parameters",
+        "environment variables and default_map deciding whether a prompt is needed",
+        "callable defaults and parameter callbacks reading ctx.params",
+        "get_parameter_source (PROMPT)",
+        "context inheritance of the setting to subcommands",
+        "CliRunner input"
+      ],
+      "interface_kind": "changed default behind an opt-in",
+      "mechanism": "dispatch or lifecycle protocol",
+      "predicted_phase": "dispatch and lifecycle"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "context_setting": [
+        "Context.__init__(defer_prompts)"
+      ],
+      "kwarg": [
+        "iter_params_for_processing(deferred)"
+      ]
+    },
+    "interface_kind": "new context setting",
+    "mechanism": "dispatch or lifecycle protocol",
+    "phase": "dispatch and lifecycle",
+    "phase_profile": {
+      "dispatch and lifecycle": 97
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "opt_in_change"
+  },
+  "package_dir": "runs/click-cf19179e-s42-b1/packages/click-defer-prompts-context-setting",
+  "quarantined": [],
+  "repair_calls": 1,
+  "routes": [],
+  "task_id": "click-defer-prompts-context-setting"
+}

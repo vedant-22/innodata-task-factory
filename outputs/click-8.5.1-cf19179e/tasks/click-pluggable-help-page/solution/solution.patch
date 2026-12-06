@@ -1,0 +1,346 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..7ea5bb8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -38,6 +38,7 @@ from .exceptions import NoSuchCommand as NoSuchCommand
+ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
++from .formatting import HelpPage as HelpPage
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..04f3b0a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -32,6 +32,7 @@ from .exceptions import NoArgsIsHelpError
+ from .exceptions import NoSuchCommand
+ from .exceptions import UsageError
+ from .formatting import HelpFormatter
++from .formatting import HelpPage
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
+@@ -121,6 +122,45 @@ def _format_deprecated_suffix(deprecated: bool | str) -> str:
+     return ""
+ 
+ 
++def _make_help_page(command: Command, ctx: Context) -> HelpPage | None:
++    """Create the :class:`HelpPage` that renders ``command`` in ``ctx``,
++    or return ``None`` if the default help should be used.
++
++    The page class is the ``custom_help`` of the nearest command that
++    sets one, looking at the command itself first, then at the command
++    of each parent context. The page settings are the
++    ``custom_help_settings`` of every command from that one down to
++    ``command``, nearer commands overriding farther ones.
++
++    This is resolved on every call, so that changes to the attributes
++    and a command shared by several groups are picked up.
++
++    :param command: The command to render.
++    :param ctx: The context of that command.
++    """
++    page_cls = command.custom_help
++    # The settings of each visited command, nearest first.
++    layers = [command.custom_help_settings]
++    # The context normally belongs to the command, whose own attributes
++    # were read above, so the lookup continues with the parent context.
++    node = ctx.parent if ctx.command is command else ctx
++
++    while page_cls is None:
++        if node is None:
++            return None
++
++        page_cls = node.command.custom_help
++        layers.append(node.command.custom_help_settings)
++        node = node.parent
++
++    settings: dict[str, t.Any] = {}
++
++    for layer in reversed(layers):
++        settings.update(layer)
++
++    return page_cls(command, ctx, **settings)
++
++
+ def batch(iterable: cabc.Iterable[V], batch_size: int) -> list[tuple[V, ...]]:
+     return list(zip(*repeat(iter(iterable), batch_size), strict=False))
+ 
+@@ -984,6 +1024,17 @@ class Command:
+                         indicating that the command is deprecated and highlights
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value.
++    :param custom_help: A :class:`HelpPage` subclass that writes the help page
++        and the usage line of this command, and of its subcommands that do not
++        set their own. By default the page class of the nearest parent command
++        that sets one is used, or Click's default help if there is none.
++    :param custom_help_settings: A mapping of keyword arguments passed to the
++        page class when a page is created. It is added on top of the settings
++        of the parent commands, up to the one that sets the page class. It is
++        ignored if no page class is set.
++
++    .. versionchanged:: 8.6.0
++        Added the ``custom_help`` and ``custom_help_settings`` parameters.
+ 
+     .. versionchanged:: 8.2
+         This is the base class for all commands, not ``BaseCommand``.
+@@ -1032,6 +1083,8 @@ class Command:
+     no_args_is_help: bool
+     hidden: bool
+     deprecated: bool | str
++    custom_help: type[HelpPage] | None
++    custom_help_settings: cabc.Mapping[str, t.Any]
+ 
+     def __init__(
+         self,
+@@ -1047,7 +1100,14 @@ class Command:
+         no_args_is_help: bool = False,
+         hidden: bool = False,
+         deprecated: bool | str = False,
++        custom_help: type[HelpPage] | None = None,
++        custom_help_settings: cabc.Mapping[str, t.Any] | None = None,
+     ) -> None:
++        if custom_help is not None and not (
++            isinstance(custom_help, type) and issubclass(custom_help, HelpPage)
++        ):
++            raise TypeError("'custom_help' must be a subclass of 'HelpPage'.")
++
+         #: the name the command thinks it has.  Upon registering a command
+         #: on a :class:`Group` the group will default the command name
+         #: with this information.  You should instead use the
+@@ -1076,6 +1136,22 @@ class Command:
+         self.no_args_is_help = no_args_is_help
+         self.hidden = hidden
+         self.deprecated = deprecated
++        #: The :class:`HelpPage` class that writes the help page and the
++        #: usage line of this command and of its subcommands that do not
++        #: set their own, or ``None`` to use the one of the nearest parent
++        #: command. It is read every time help is rendered.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.custom_help = custom_help
++
++        if custom_help_settings is None:
++            custom_help_settings = {}
++
++        #: The keyword arguments passed to the :class:`HelpPage` class when
++        #: a page is created for this command or one of its subcommands.
++        #:
++        #: .. versionadded:: 8.6.0
++        self.custom_help_settings = custom_help_settings
+ 
+     def to_info_dict(self, ctx: Context) -> dict[str, t.Any]:
+         return {
+@@ -1094,10 +1170,21 @@ class Command:
+     def get_usage(self, ctx: Context) -> str:
+         """Formats the usage line into a string and returns it.
+ 
+-        Calls :meth:`format_usage` internally.
++        Calls :meth:`format_usage` internally. If ``custom_help`` is set
++        on this command or on a parent command, the usage line is written
++        by :meth:`HelpPage.format_usage` of a new page instead.
++
++        .. versionchanged:: 8.6.0
++            Uses the :class:`HelpPage` class selected with ``custom_help``.
+         """
++        page = _make_help_page(self, ctx)
+         formatter = ctx.make_formatter()
+-        self.format_usage(ctx, formatter)
++
++        if page is None:
++            self.format_usage(ctx, formatter)
++        else:
++            page.format_usage(formatter)
++
+         return formatter.getvalue().rstrip("\n")
+ 
+     def get_params(self, ctx: Context) -> list[Parameter]:
+@@ -1234,10 +1321,22 @@ class Command:
+     def get_help(self, ctx: Context) -> str:
+         """Formats the help into a string and returns it.
+ 
+-        Calls :meth:`format_help` internally.
++        Calls :meth:`format_help` internally. If ``custom_help`` is set
++        on this command or on a parent command, the help is written by
++        :meth:`HelpPage.format_help` of a new page instead, and
++        :meth:`format_help` is not called.
++
++        .. versionchanged:: 8.6.0
++            Uses the :class:`HelpPage` class selected with ``custom_help``.
+         """
++        page = _make_help_page(self, ctx)
+         formatter = ctx.make_formatter()
+-        self.format_help(ctx, formatter)
++
++        if page is None:
++            self.format_help(ctx, formatter)
++        else:
++            page.format_help(formatter)
++
+         return formatter.getvalue().rstrip("\n")
+ 
+     def get_short_help_str(self, limit: int = 45) -> str:
+@@ -1259,7 +1358,9 @@ class Command:
+     def format_help(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the help into the formatter if it exists.
+ 
+-        This is a low-level method called by :meth:`get_help`.
++        This is a low-level method called by :meth:`get_help`, unless a
++        :class:`HelpPage` class is selected with ``custom_help``. In that
++        case :meth:`HelpPage.format_help` writes the help instead.
+ 
+         This calls the following methods:
+ 
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..3e335ec 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,12 +1,17 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import typing as t
+ from contextlib import contextmanager
+ from gettext import gettext as _
+ 
+ from ._compat import term_len
+ from .parser import _split_opt
+ 
++if t.TYPE_CHECKING:
++    from .core import Command
++    from .core import Context
++
+ # Can force a width.  This is used by the test system
+ FORCED_WIDTH: int | None = None
+ 
+@@ -299,6 +304,128 @@ class HelpFormatter:
+         return "".join(self.buffer)
+ 
+ 
++class HelpPage:
++    """The help page of one command in one context. The page decides
++    which sections are written and in which order, the
++    :class:`HelpFormatter` passed to each method decides how the text is
++    laid out.
++
++    To customize the help page, subclass this and override
++    :meth:`format_help`, :meth:`format_usage` or one of the section
++    methods, then pass the subclass as ``custom_help`` to a
++    :class:`~click.Command` or :class:`~click.Group`. A group's page
++    class is also used for its subcommands that do not set their own.
++    Without any override the output is identical to Click's default
++    help.
++
++    .. code-block:: python
++
++        class Page(click.HelpPage):
++            def format_help(self, formatter):
++                self.format_help_text(formatter)
++                formatter.write_paragraph()
++                self.format_usage(formatter)
++                self.format_options(formatter)
++
++        @click.command(custom_help=Page, help="Greet someone.")
++        @click.option("--name", help="Who to greet.")
++        def cli(name):
++            click.echo(f"Hello {name}!")
++
++    A new page is created every time a help page or a usage line is
++    rendered, it is never reused.
++
++    :param command: The command to render.
++    :param ctx: The context of that command.
++    :param settings: Keyword settings collected from the
++        ``custom_help_settings`` of the command and of its parent
++        groups. A subclass may override ``__init__`` to declare the
++        settings it accepts as explicit keyword arguments, as long as it
++        still takes ``command`` and ``ctx`` first.
++
++    .. versionadded:: 8.6.0
++    """
++
++    command: Command
++    ctx: Context
++    settings: dict[str, t.Any]
++
++    def __init__(self, command: Command, ctx: Context, **settings: t.Any) -> None:
++        #: The :class:`~click.Command` rendered by this page.
++        self.command = command
++        #: The :class:`~click.Context` the command is rendered in.
++        self.ctx = ctx
++        #: The keyword settings given to the page, empty if there are none.
++        self.settings = settings
++
++    def format_usage(self, formatter: HelpFormatter) -> None:
++        """Writes the usage line into the formatter.
++
++        This is used on its own for :meth:`Command.get_usage()
++        <click.Command.get_usage>`, which also produces the usage line
++        shown above usage errors, and is the first step of
++        :meth:`format_help`.
++
++        Calls :meth:`Command.format_usage() <click.Command.format_usage>`
++        by default.
++        """
++        self.command.format_usage(self.ctx, formatter)
++
++    def format_help(self, formatter: HelpFormatter) -> None:
++        """Writes the whole help page into the formatter.
++
++        This calls the following methods, in this order:
++
++        -   :meth:`format_usage`
++        -   :meth:`format_help_text`
++        -   :meth:`format_arguments`
++        -   :meth:`format_options`
++        -   :meth:`format_epilog`
++
++        The command's own :meth:`Command.format_help()
++        <click.Command.format_help>` is not called.
++        """
++        self.format_usage(formatter)
++        self.format_help_text(formatter)
++        self.format_arguments(formatter)
++        self.format_options(formatter)
++        self.format_epilog(formatter)
++
++    def format_help_text(self, formatter: HelpFormatter) -> None:
++        """Writes the help text of the command into the formatter.
++
++        Calls :meth:`Command.format_help_text()
++        <click.Command.format_help_text>` by default.
++        """
++        self.command.format_help_text(self.ctx, formatter)
++
++    def format_arguments(self, formatter: HelpFormatter) -> None:
++        """Writes the positional arguments section into the formatter.
++
++        Calls :meth:`Command.format_arguments()
++        <click.Command.format_arguments>` by default.
++        """
++        self.command.format_arguments(self.ctx, formatter)
++
++    def format_options(self, formatter: HelpFormatter) -> None:
++        """Writes the options section into the formatter. For a
++        :class:`~click.Group` this also writes the list of its
++        subcommands, as the group's own method does.
++
++        Calls :meth:`Command.format_options()
++        <click.Command.format_options>` by default.
++        """
++        self.command.format_options(self.ctx, formatter)
++
++    def format_epilog(self, formatter: HelpFormatter) -> None:
++        """Writes the epilog of the command into the formatter.
++
++        Calls :meth:`Command.format_epilog()
++        <click.Command.format_epilog>` by default.
++        """
++        self.command.format_epilog(self.ctx, formatter)
++
++
+ def join_options(options: cabc.Iterable[str]) -> tuple[str, bool]:
+     """Given a list of option strings this joins them in the most appropriate
+     way and returns them in the form ``(formatted_string,

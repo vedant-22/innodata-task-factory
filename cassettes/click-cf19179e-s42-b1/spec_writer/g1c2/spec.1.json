@@ -1,0 +1,322 @@
+{
+  "attempt": 1,
+  "call": "spec",
+  "meta": {
+    "cost_usd": 2.086675,
+    "duration_ms": 275556,
+    "input_tokens": 539863,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 26,
+    "output_tokens": 28333,
+    "seconds": 278.7
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the spec writer of a coding task factory. You turn one feature idea for the repository in your\nworking directory into a precise, testable specification. Two other engineers will work from your\nspec without talking to you: one implements the feature, one writes the tests. Neither sees the\nother's work. If your spec leaves a behaviour open, they will choose differently and the task fails.\nSo state every observable behaviour exactly.\n\nThe repository is pallets/click at release 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It is checked out read-only\nin your working directory. Use Read, Glob and Grep to study the code that the feature touches and the\npublic API around it, so the interface you design fits the library's style and naming.\n\n## The feature idea\n```json\n{\n  \"grounding\": {\n    \"issue\": 3036,\n    \"kind\": \"issue\",\n    \"precedent\": \"list and tuple defaults already drive item-type inference and multi-value handling; 8.5.1 only documented that set and frozenset are not recognised and fall back to STRING.\",\n    \"stance\": \"supportive\"\n  },\n  \"id\": \"g1c2\",\n  \"interaction_surfaces\": [\n    \"Parameter.type_cast_value aggregation for multiple=True and nargs=-1\",\n    \"type inference from default (convert_type / _guess_type)\",\n    \"environment variable splitting (value_from_envvar)\",\n    \"default_map values\",\n    \"required check via value_is_missing and MissingParameter\",\n    \"show_default rendering in help output\",\n    \"parameter callbacks\",\n    \"multi flags with flag_value and their lazy empty default\"\n  ],\n  \"interface_kind\": \"new kwarg\",\n  \"mechanism\": \"conversion or validation rule\",\n  \"new_names\": [\n    \"container\"\n  ],\n  \"phase_group\": \"parsing and conversion\",\n  \"predicted_phase\": \"conversion and validation\",\n  \"screen\": {\n    \"novelty_pre\": {\n      \"info\": {},\n      \"name_hits\": {},\n      \"names_checked\": [\n        \"container\"\n      ],\n      \"pr_title_hits\": []\n    },\n    \"passed\": true,\n    \"rejects\": [],\n    \"verdict\": {\n      \"breaks_existing\": false,\n      \"exists_already\": false,\n      \"feasible\": true,\n      \"id\": \"g1c2\",\n      \"is_feature\": true,\n      \"realism\": 5,\n      \"reason\": \"No container keyword exists; multi-value params always produce tuples. It is opt-in and deterministic to test, but the scope is slightly sprawling (set-default type inference, show_default rendering) and the maintainer answer is likely 'use a callback'.\",\n      \"risky\": false\n    }\n  },\n  \"size\": \"M\",\n  \"summary\": \"Add a `container` keyword to `Parameter` (so both `Option` and `Argument`) accepting `tuple`, `list`, `set` or `frozenset`; `None` keeps today's tuple. It is only valid on multi-value parameters (`multiple=True` or `nargs=-1`) and is rejected at construction otherwise. `type_cast_value` then returns the per-item-converted values in that container for every source (command line, split envvar, `default_map`, default), including the empty container when nothing is given; set containers collapse duplicates after conversion (for example after case-insensitive `Choice` normalisation, or tuples from `multiple=True, nargs=2`). When `type` is omitted and the default is a `set` or `frozenset`, the item type is inferred from its elements if they share one recognised type, instead of falling back to `STRING`. `required=True` treats an empty container as missing, callbacks and the command receive the container, and `show_default` renders a set default as a sorted comma-separated list like list defaults instead of its `repr`. Without `container`, set and frozenset defaults behave exactly as they do now.\",\n  \"title\": \"container= for multi-value parameters: collect into list, set or frozenset\",\n  \"why_not_bugfix\": \"Existing tests and the 8.5.1 docs pin the current result (set and frozenset defaults become a tuple of strings), so that is defined behaviour. Returning another container type and inferring item types from set defaults is a new capability that only applies when the new keyword is passed.\"\n}\n```\n\n## What to produce\nA JSON object that matches the given schema.\n- `slug`: short snake_case name for the task, for example `option_value_aliases`.\n- `title`: one line, written like a feature request title.\n- `context`: 3 to 6 sentences. Who needs this and why, what is missing today, the gist of the solution.\n  Plain words. Never cite an issue or pull request number. Never name files or internal functions.\n- `task_kind`: `additive` when the feature only adds new surface (new class, new keyword argument,\n  new method, new setting) and nothing that exists changes. `opt_in_change` when an existing argument\n  gets new behaviour that only happens when the user opts in through a new switch.\n- `requirements`: 5 to 12 items with ids R1, R2, ... Each one is a single observable behaviour in the\n  form \"GIVEN ... WHEN ... THEN ...\". Kinds: `happy`, `edge`, `error`, `interaction`.\n  At least 2 must be of kind `interaction`, each on a different existing surface of the library\n  (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). Name the surface in `surface`. For other kinds, `surface` may be empty.\n- `public_interface`: every new public name, with its full signature and where it is importable from.\n- `examples`: at least 2, at most 4. Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code.\n  The factory runs every example on the original code and on the implementation. On the\n  implementation the output must match exactly. On the original code it must differ.\n- `out_of_scope`: things a reader might expect that this task does not ask for.\n\n## Rules that decide whether the task survives\n1. The feature must not exist yet at this commit, and must not be a bug fix. It adds a capability.\n2. Every existing test must keep passing. Existing behaviour may change only behind a new opt-in.\n3. Exact text: whenever the feature prints, raises or formats something, give the exact message or\n   format in the requirement text (quote it). Tests may only assert what you state. Anything you do not\n   state, tests will not check, so a requirement that says \"shows an error\" without the text is weak.\n   For errors, say which exception or exit code and the exact message.\n4. Deterministic and offline: no network, no real terminal, pager, editor, colours, clipboard,\n   timing, threads or platform-specific behaviour. Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines.\n5. Never tell the implementer which files or functions to change. Describe behaviour and interface only.\n6. Respect the repository rules below. They are given to the implementer too.\n   - click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it.\n\n7. Keep the scope to what a strong engineer implements in one sitting: roughly 40 to 250 changed lines\n   of library code.\n8. Interaction requirements are the heart of the task: they say how the new feature behaves together\n   with an existing mechanism (for example \"the value can also come from default_map\", \"the new\n   setting is inherited by subcommands\", \"the help output shows ...\"). Make them concrete.\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "expected_exit_code": {
+                "type": "integer"
+              },
+              "expected_output": {
+                "type": "string"
+              },
+              "input": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "code",
+              "argv",
+              "env",
+              "input",
+              "expected_output",
+              "expected_exit_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_interface": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "signature",
+              "description"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^R[0-9]+$",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "happy",
+                  "edge",
+                  "error",
+                  "interaction"
+                ],
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "surface"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "type": "string"
+        },
+        "task_kind": {
+          "enum": [
+            "additive",
+            "opt_in_change"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "context",
+        "task_kind",
+        "requirements",
+        "public_interface",
+        "examples",
+        "out_of_scope"
+      ],
+      "type": "object"
+    },
+    "system": "You write precise, testable feature specifications. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "564efe3f7ce3c6b2b685db1846c53cd2269a9578dd483bb25ec4ae6c19cf01f9",
+  "response": {
+    "context": "Multi-value parameters (options with `multiple=True` and arguments with `nargs=-1`) always hand the command a tuple. Authors who want a list, or a set with duplicates removed, must write a callback for every such parameter. A set or frozenset default is also not understood today: its item type is not inferred and the help page shows its `repr`. This task adds an opt-in `container` keyword on parameters that picks the collection type (`tuple`, `list`, `set` or `frozenset`) the converted values are delivered in, whatever source they come from. When `container` is given, a set or frozenset default also drives item-type inference and is shown in help as a sorted comma-separated list. Parameters that do not pass `container` behave exactly as before.",
+    "examples": [
+      {
+        "argv": [
+          "--color",
+          "RED",
+          "--color",
+          "red",
+          "--color",
+          "Green"
+        ],
+        "code": "import click\n\n\n@click.command()\n@click.option(\n    \"--color\",\n    \"colors\",\n    multiple=True,\n    type=click.Choice([\"red\", \"green\"], case_sensitive=False),\n    container=frozenset,\n)\ndef cli(colors):\n    click.echo(f\"{type(colors).__name__} {sorted(colors)}\")\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "frozenset ['green', 'red']\n",
+        "input": null,
+        "title": "Frozenset container collapses duplicates after case-insensitive Choice conversion"
+      },
+      {
+        "argv": [
+          "--help"
+        ],
+        "code": "import click\n\n\n@click.command(context_settings={\"terminal_width\": 80})\n@click.option(\n    \"--port\",\n    \"ports\",\n    multiple=True,\n    container=set,\n    default={8080, 443, 80},\n    show_default=True,\n    help=\"Ports to scan.\",\n)\ndef cli(ports):\n    click.echo(sorted(ports))\n",
+        "env": {},
+        "expected_exit_code": 0,
+        "expected_output": "Usage: cli [OPTIONS]\n\nOptions:\n  --port INTEGER  Ports to scan.  [default: 80, 443, 8080]\n  --help          Show this message and exit.\n",
+        "input": null,
+        "title": "Set default infers INT and is shown sorted in help"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\n@click.command()\n@click.option(\"--tag\", \"tags\", multiple=True, required=True, container=list)\ndef cli(tags):\n    click.echo(repr(tags))\n",
+        "env": {},
+        "expected_exit_code": 2,
+        "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--tag'.\n",
+        "input": null,
+        "title": "Required option with a list container is missing when empty"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\ndef describe(ctx, param, value):\n    return f\"{type(value).__name__} {value!r} sum={sum(value)}\"\n\n\n@click.command()\n@click.argument(\n    \"nums\",\n    nargs=-1,\n    type=int,\n    envvar=\"NUMS\",\n    container=list,\n    callback=describe,\n)\ndef cli(nums):\n    click.echo(nums)\n",
+        "env": {
+          "NUMS": "3 1 3"
+        },
+        "expected_exit_code": 0,
+        "expected_output": "list [3, 1, 3] sum=7\n",
+        "input": null,
+        "title": "Variadic argument from an environment variable arrives as a list in the callback"
+      }
+    ],
+    "out_of_scope": [
+      "Any change for parameters that do not pass `container`: set and frozenset defaults still infer STRING, still produce a tuple of strings, and still show their `repr` in help.",
+      "Changing `to_info_dict()` output: no `container` key is added and the reported `default` is unchanged.",
+      "Other collection types: `dict`, `collections.deque`, subclasses of the four builtins, or arbitrary callables are rejected, not supported.",
+      "`container` on single-value parameters or on fixed `nargs` greater than 1 without `multiple=True`; the inner tuples of `multiple=True, nargs=2` are never converted to the container.",
+      "Inferring a `click.Tuple` type from a set default whose elements are tuples; such a default falls back to STRING.",
+      "A friendly error for converted items that are not hashable with a set or frozenset container; no specific behaviour is required.",
+      "A deterministic item order when a set or frozenset default is delivered in a `list` or `tuple` container.",
+      "Prompt support for multi-value options, shell completion changes, and a context-wide or command-wide default for `container`.",
+      "Documentation and changelog updates."
+    ],
+    "public_interface": [
+      {
+        "description": "New keyword argument `container` on the parameter base class, importable as `click.Parameter` / `click.core.Parameter`. It must be passed by keyword. Because `click.Option`, `click.Argument`, `@click.option(...)` and `@click.argument(...)` forward extra keyword arguments to the base class, all four accept `container=` as well. `None` (the default) keeps today's tuple result and today's handling of set defaults. One of the builtin classes `tuple`, `list`, `set`, `frozenset` selects the collection the converted values are delivered in; it is only allowed when `multiple=True` or `nargs=-1`.",
+        "name": "click.Parameter (container keyword)",
+        "signature": "Parameter(param_decls=None, type=None, required=False, default=UNSET, callback=None, nargs=None, multiple=False, metavar=None, expose_value=True, is_eager=False, envvar=None, shell_complete=None, deprecated=False, help=None, container: type[tuple] | type[list] | type[set] | type[frozenset] | None = None)"
+      },
+      {
+        "description": "New instance attribute on every `click.Option` and `click.Argument`. Holds the class passed as `container=` at construction, or `None` when it was not passed.",
+        "name": "click.Parameter.container",
+        "signature": "container: type[tuple] | type[list] | type[set] | type[frozenset] | None"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN an option created with `multiple=True` and `container=C`, where C is one of the builtin classes `list`, `set`, `frozenset` or `tuple`, WHEN values are given on the command line, THEN the command function receives a value whose exact type is C (`type(value) is C`) holding the per-item converted values. `list` and `tuple` keep command-line order and keep duplicates: `--n 2 --n 1 --n 2` with `type=int, container=list` gives `[2, 1, 2]`; with `container=set` it gives `{1, 2}`. The same holds for the parameter's own `default` (e.g. `default=[\"b\", \"a\", \"b\"], container=set` with no arguments gives `{\"a\", \"b\"}`). The parameter exposes the class as `param.container`. When `container` is omitted or `None`, `param.container is None` and the result is a tuple exactly as before."
+      },
+      {
+        "id": "R2",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN an argument created with `nargs=-1` and `container=C` (C in `list`, `set`, `frozenset`, `tuple`), WHEN the command is invoked with positional values, THEN the command receives them, converted per item, in a value of exact type C. Example: `click.argument(\"nums\", nargs=-1, type=int, container=list)` invoked with `3 1 3` gives `[3, 1, 3]`; with `container=frozenset` it gives `frozenset({1, 3})`."
+      },
+      {
+        "id": "R3",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN a multi-value parameter with `container=C` and no value from any source (no default, or `default=None`), WHEN the command is invoked without that parameter, THEN the command receives the empty container `C()`: `[]` for `list`, `set()` for `set`, `frozenset()` for `frozenset`, `()` for `tuple`. Calling `param.type_cast_value(ctx, None)` directly also returns `C()`, and `param.type_cast_value(ctx, [\"1\", \"2\", \"1\"])` on a `type=int, container=set` option returns `{1, 2}`."
+      },
+      {
+        "id": "R4",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN a `set` or `frozenset` container, WHEN several given values become equal only after type conversion, THEN they collapse to one element: `multiple=True, type=click.Choice([\"red\", \"green\"], case_sensitive=False), container=set` with `--color RED --color red --color Green` gives `{\"red\", \"green\"}`. GIVEN `multiple=True` with `nargs=2` (or a tuple type such as `type=(str, int)`), THEN only the outer collection uses the container and each item stays a tuple: `--pair a 1 --pair a 1 --pair b 2` with `type=(str, int)` gives `{(\"a\", 1), (\"b\", 2)}` for `container=set` and `[(\"a\", 1), (\"a\", 1), (\"b\", 2)]` for `container=list`."
+      },
+      {
+        "id": "R5",
+        "kind": "error",
+        "surface": "",
+        "text": "GIVEN `container` is passed when constructing an `Option` or `Argument` (directly or through the `@click.option` / `@click.argument` decorators), WHEN the value is not `None` and is not exactly one of the four builtin classes `tuple`, `list`, `set`, `frozenset` (for example `dict`, `collections.deque`, a subclass of `list`, the string `\"list\"`, or an instance such as `[]`), THEN construction raises `TypeError` with the exact message `'container' must be tuple, list, set, or frozenset.` WHEN the value is one of the four classes but the parameter is not multi-value (`multiple` is false and `nargs` is not `-1`, including a fixed `nargs=2` without `multiple`), THEN construction raises `TypeError` with the exact message `'container' is only valid with 'multiple=True' or 'nargs=-1'.` The first check takes precedence when both apply. `container=None` is accepted on every parameter."
+      },
+      {
+        "id": "R6",
+        "kind": "happy",
+        "surface": "",
+        "text": "GIVEN a non-flag option or an argument created with `container` set to any of the four classes, with `type` omitted and a `default` that is a `set` or `frozenset` instance, WHEN the parameter is constructed, THEN its item type is inferred from the elements: if every element has exactly the same class (`type(x)`, no subclass matching) and that class is `str`, `int`, `float` or `bool`, `param.type` is `click.STRING`, `click.INT`, `click.FLOAT` or `click.BOOL` respectively; in every other case (empty set, elements of different classes such as `{1, \"a\"}` or `{1, 2.5}`, tuples, any other class) `param.type` is `click.STRING`. So `click.Option([\"--port\"], multiple=True, container=set, default={80, 443})` has `type is click.INT`, yields `{80, 443}` when nothing is passed, `{22}` for `--port 22`, and `--port x` exits with code 2 and prints the line `Error: Invalid value for '--port': 'x' is not a valid integer.` An explicit `type` always wins, and flag options keep taking their type from `flag_value`. With a `list` or `tuple` container the order of items coming from a set default is unspecified. Without `container` nothing changes: `click.Option([\"-a\"], default={1, 2}).type is click.STRING` and `click.types.convert_type(None, {1, 2}) is click.STRING`."
+      },
+      {
+        "id": "R7",
+        "kind": "interaction",
+        "surface": "environment variables",
+        "text": "GIVEN a multi-value parameter with `envvar` and `container=C`, WHEN the value comes from the environment variable, THEN it is split exactly as today (on whitespace by default), converted per item, and delivered as C. `click.option(\"--tag\", \"tags\", multiple=True, envvar=\"TAGS\", container=set)` with `TAGS=\"b a b\"` gives `{\"a\", \"b\"}`; with `container=list` it gives `[\"b\", \"a\", \"b\"]`. `click.argument(\"nums\", nargs=-1, type=int, envvar=\"NUMS\", container=list)` with `NUMS=\"3 1 3\"` gives `[3, 1, 3]`. `click.option(\"--pair\", \"pairs\", multiple=True, nargs=2, envvar=\"PAIRS\", container=set)` with `PAIRS=\"a 1 a 1 b 2\"` gives `{(\"a\", \"1\"), (\"b\", \"2\")}`. Command-line values still take precedence over the environment variable."
+      },
+      {
+        "id": "R8",
+        "kind": "interaction",
+        "surface": "default_map",
+        "text": "GIVEN a multi-value option with `container=C` and a context `default_map` entry for it that is a list, tuple, set or frozenset, WHEN the option is not given on the command line or by environment variable, THEN the entry is converted per item and delivered as C: `click.option(\"--tag\", \"tags\", multiple=True, container=set)` with `default_map={\"tags\": [\"b\", \"a\", \"b\"]}` gives `{\"a\", \"b\"}`, and with `container=list` gives `[\"b\", \"a\", \"b\"]`. `ctx.get_parameter_source(\"tags\")` is still `ParameterSource.DEFAULT_MAP`."
+      },
+      {
+        "id": "R9",
+        "kind": "interaction",
+        "surface": "required check and MissingParameter error messages",
+        "text": "GIVEN a multi-value parameter with `required=True` and `container=C` for any of the four classes, WHEN no value is supplied by any source so the result would be the empty container, THEN it is treated as missing: `MissingParameter` is raised, the command exits with code 2 and prints the usual message, e.g. `Error: Missing option '--tag'.` for `click.option(\"--tag\", \"tags\", multiple=True, required=True, container=list)` and `Error: Missing argument 'NAMES...'.` for `click.argument(\"names\", nargs=-1, required=True, container=set)`. `param.value_is_missing(C())` returns `True` and returns `False` for a non-empty instance of C. When at least one value is supplied the command runs normally."
+      },
+      {
+        "id": "R10",
+        "kind": "interaction",
+        "surface": "help output (show_default)",
+        "text": "GIVEN an option created with `container` set to any of the four classes whose default value is a `set` or `frozenset`, WHEN the default is shown in help (`show_default=True` on the option, or `show_default=True` on the context), THEN it is rendered like a list default: the elements ordered with `sorted(default)` and joined as `\", \".join(str(x) for x in ...)`; if the elements cannot be compared with each other (`sorted` raises `TypeError`) they are ordered with `sorted(default, key=str)` instead. So `default={8080, 443, 80}` shows `[default: 80, 443, 8080]`, `default=frozenset({\"b\", \"a\"})` shows `[default: a, b]`, and `opt.get_help_extra(ctx)[\"default\"]` is that same string (`\"80, 443, 8080\"`). An empty set default shows no `default:` entry at all and `get_help_extra` has no `\"default\"` key. A string `show_default` is still shown verbatim in parentheses. Without `container` the rendering is unchanged, e.g. `default={\"git\"}, type=set, show_default=True` still shows `[default: {'git'}]`."
+      },
+      {
+        "id": "R11",
+        "kind": "interaction",
+        "surface": "parameter callbacks",
+        "text": "GIVEN a multi-value parameter with `container=C` and a `callback`, WHEN the parameter is processed (for any source, including when nothing is given), THEN the callback is called with the already-built value of exact type C (the empty `C()` when nothing is given), after duplicates were collapsed for set containers. Whatever the callback returns is passed to the command function and stored in `ctx.params` unchanged; it is not re-wrapped into C (a callback returning `sorted(value)` for a set container makes the command receive a list)."
+      },
+      {
+        "id": "R12",
+        "kind": "interaction",
+        "surface": "multi flags with flag_value",
+        "text": "GIVEN a flag option that is also `multiple=True` with `container=C`, e.g. `click.option(\"-v\", \"levels\", multiple=True, flag_value=\"v\", container=C)` or `click.option(\"-f\", multiple=True, is_flag=True, container=C)`, WHEN the flag is not passed and no default is declared, THEN the command receives the empty container `C()` (`[]` for `list`, `set()` for `set`) instead of `()`. WHEN the flag is passed twice (`-v -v`), THEN `container=list` gives `[\"v\", \"v\"]` and `container=set` gives `{\"v\"}`; for the boolean flag `-f -f` gives `[True, True]` with `list` and `{True}` with `set`."
+      }
+    ],
+    "slug": "multi_value_container",
+    "task_kind": "additive",
+    "title": "Add a `container=` keyword to multi-value parameters to collect values into a list, set or frozenset"
+  },
+  "role": "spec_writer",
+  "task_id": "g1c2"
+}

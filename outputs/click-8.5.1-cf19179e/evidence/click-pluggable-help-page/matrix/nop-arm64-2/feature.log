@@ -1,0 +1,243 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                                           [100%]
+=================================== FAILURES ===================================
+_________________ test_keywords_are_stored_as_plain_attributes _________________
+tests/test_pluggable_help_page.py:12: in test_keywords_are_stored_as_plain_attributes
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________ test_each_get_help_and_get_usage_call_builds_one_new_page ___________
+tests/test_pluggable_help_page.py:107: in test_each_get_help_and_get_usage_call_builds_one_new_page
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________ test_base_page_renders_identically_to_default[group-help] ___________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_________ test_base_page_renders_identically_to_default[group-no-args] _________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+___________ test_base_page_renders_identically_to_default[sub-help] ____________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+________ test_base_page_renders_identically_to_default[sub-missing-arg] ________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_________ test_base_page_renders_identically_to_default[sub-bad-value] _________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+________ test_base_page_renders_identically_to_default[nested-no-args] _________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+________ test_base_page_renders_identically_to_default[no-such-command] ________
+tests/test_pluggable_help_page.py:239: in test_base_page_renders_identically_to_default
+    paged = runner.invoke(build(custom_help=click.HelpPage), args)
+                                            ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+________ test_base_page_delegates_each_section_to_the_command_in_order _________
+tests/test_pluggable_help_page.py:279: in test_base_page_delegates_each_section_to_the_command_in_order
+    (click.HelpPage,),
+     ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________ test_group_commands_listing_belongs_to_page_format_options __________
+tests/test_pluggable_help_page.py:331: in test_group_commands_listing_belongs_to_page_format_options
+    class OptionsOnly(click.HelpPage):
+                      ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_______________ test_help_output_is_exactly_what_the_page_wrote ________________
+tests/test_pluggable_help_page.py:370: in test_help_output_is_exactly_what_the_page_wrote
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_________ test_group_page_supplies_usage_line_above_errors_and_in_help _________
+tests/test_pluggable_help_page.py:428: in test_group_page_supplies_usage_line_above_errors_and_in_help
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_________________ test_no_args_help_is_page_rendered[command] __________________
+tests/test_pluggable_help_page.py:466: in test_no_args_help_is_page_rendered
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________________ test_no_args_help_is_page_rendered[group] ___________________
+tests/test_pluggable_help_page.py:466: in test_no_args_help_is_page_rendered
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_____________________ test_group_without_arguments_example _____________________
+tests/test_pluggable_help_page.py:508: in test_group_without_arguments_example
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_________ test_subcommand_without_own_page_uses_group_page_everywhere __________
+tests/test_pluggable_help_page.py:552: in test_subcommand_without_own_page_uses_group_page_everywhere
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________________ test_nearest_context_with_page_class_wins ___________________
+tests/test_pluggable_help_page.py:620: in test_nearest_context_with_page_class_wins
+    page_a = make_page("PAGE-A")
+             ^^^^^^^^^^^^^^^^^^^
+tests/test_pluggable_help_page.py:614: in make_page
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________________ test_page_class_is_resolved_at_render_time __________________
+tests/test_pluggable_help_page.py:677: in test_page_class_is_resolved_at_render_time
+    page_a = make_page("PAGE-A")
+             ^^^^^^^^^^^^^^^^^^^
+tests/test_pluggable_help_page.py:671: in make_page
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+____________ test_without_any_page_on_the_chain_output_is_unchanged ____________
+tests/test_pluggable_help_page.py:728: in test_without_any_page_on_the_chain_output_is_unchanged
+    original_init = click.HelpPage.__init__
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+______ test_settings_are_merged_from_page_owner_down_to_rendered_command _______
+tests/test_pluggable_help_page.py:767: in test_settings_are_merged_from_page_owner_down_to_rendered_command
+    class Page(click.HelpPage):
+               ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+____________ test_subcommand_with_base_page_restores_default_layout ____________
+tests/test_pluggable_help_page.py:886: in test_subcommand_with_base_page_restores_default_layout
+    original_init = click.HelpPage.__init__
+                    ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________________ test_page_receives_formatter_from_context ___________________
+tests/test_pluggable_help_page.py:964: in test_page_receives_formatter_from_context
+    custom_help=click.HelpPage,
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+________________ test_command_section_override_is_used_by_page _________________
+tests/test_pluggable_help_page.py:1031: in test_command_section_override_is_used_by_page
+    custom_help=click.HelpPage,
+                ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+__________ test_command_format_help_override_and_direct_format_calls ___________
+tests/test_pluggable_help_page.py:1080: in test_command_format_help_override_and_direct_format_calls
+    build(cls=OverridingCommand, custom_help=click.HelpPage), ["--help"]
+                                             ^^^^^^^^^^^^^^
+src/click/__init__.py:144: in __getattr__
+    raise AttributeError(name)
+E   AttributeError: HelpPage
+_______ test_invalid_custom_help_is_rejected_at_construction[dict-class] _______
+tests/test_pluggable_help_page.py:1178: in test_invalid_custom_help_is_rejected_at_construction
+    assert str(excinfo.value) == message, how
+E   AssertionError: Command
+E   assert "Command.__in...'custom_help'" == "'custom_help...f 'HelpPage'."
+E     
+E     - 'custom_help' must be a subclass of 'HelpPage'.
+E     + Command.__init__() got an unexpected keyword argument 'custom_help'
+_________ test_invalid_custom_help_is_rejected_at_construction[string] _________
+tests/test_pluggable_help_page.py:1178: in test_invalid_custom_help_is_rejected_at_construction
+    assert str(excinfo.value) == message, how
+E   AssertionError: Command
+E   assert "Command.__in...'custom_help'" == "'custom_help...f 'HelpPage'."
+E     
+E     - 'custom_help' must be a subclass of 'HelpPage'.
+E     + Command.__init__() got an unexpected keyword argument 'custom_help'
+____ test_invalid_custom_help_is_rejected_at_construction[object-instance] _____
+tests/test_pluggable_help_page.py:1178: in test_invalid_custom_help_is_rejected_at_construction
+    assert str(excinfo.value) == message, how
+E   AssertionError: Command
+E   assert "Command.__in...'custom_help'" == "'custom_help...f 'HelpPage'."
+E     
+E     - 'custom_help' must be a subclass of 'HelpPage'.
+E     + Command.__init__() got an unexpected keyword argument 'custom_help'
+______________________________ test_bafc14eac0771 ______________________________
+tests/test_safc14eac0771.py:6: in test_bafc14eac0771
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_pluggable_help_page.py::test_keywords_are_stored_as_plain_attributes
+FAILED tests/test_pluggable_help_page.py::test_each_get_help_and_get_usage_call_builds_one_new_page
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[group-help]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[group-no-args]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-help]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-missing-arg]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-bad-value]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[nested-no-args]
+FAILED tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[no-such-command]
+FAILED tests/test_pluggable_help_page.py::test_base_page_delegates_each_section_to_the_command_in_order
+FAILED tests/test_pluggable_help_page.py::test_group_commands_listing_belongs_to_page_format_options
+FAILED tests/test_pluggable_help_page.py::test_help_output_is_exactly_what_the_page_wrote
+FAILED tests/test_pluggable_help_page.py::test_group_page_supplies_usage_line_above_errors_and_in_help
+FAILED tests/test_pluggable_help_page.py::test_no_args_help_is_page_rendered[command]
+FAILED tests/test_pluggable_help_page.py::test_no_args_help_is_page_rendered[group]
+FAILED tests/test_pluggable_help_page.py::test_group_without_arguments_example
+FAILED tests/test_pluggable_help_page.py::test_subcommand_without_own_page_uses_group_page_everywhere
+FAILED tests/test_pluggable_help_page.py::test_nearest_context_with_page_class_wins
+FAILED tests/test_pluggable_help_page.py::test_page_class_is_resolved_at_render_time
+FAILED tests/test_pluggable_help_page.py::test_without_any_page_on_the_chain_output_is_unchanged
+FAILED tests/test_pluggable_help_page.py::test_settings_are_merged_from_page_owner_down_to_rendered_command
+FAILED tests/test_pluggable_help_page.py::test_subcommand_with_base_page_restores_default_layout
+FAILED tests/test_pluggable_help_page.py::test_page_receives_formatter_from_context
+FAILED tests/test_pluggable_help_page.py::test_command_section_override_is_used_by_page
+FAILED tests/test_pluggable_help_page.py::test_command_format_help_override_and_direct_format_calls
+FAILED tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[dict-class]
+FAILED tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[string]
+FAILED tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[object-instance]
+FAILED tests/test_safc14eac0771.py::test_bafc14eac0771 - assert False
+29 failed, 1 passed in 0.34s

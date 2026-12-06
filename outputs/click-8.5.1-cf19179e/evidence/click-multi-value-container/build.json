@@ -1,0 +1,482 @@
+{
+  "active_minutes": 23.9,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 1
+  },
+  "base_failures": {
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_container_omitted_or_none_keeps_tuple": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[frozenset]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...r 'nargs=-1'.\"\n  \n  - 'container' is only valid with 'multiple=True' or 'nargs=-1'.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[list]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...r 'nargs=-1'.\"\n  \n  - 'container' is only valid with 'multiple=True' or 'nargs=-1'.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[set]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...r 'nargs=-1'.\"\n  \n  - 'container' is only valid with 'multiple=True' or 'nargs=-1'.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[tuple]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...r 'nargs=-1'.\"\n  \n  - 'container' is only valid with 'multiple=True' or 'nargs=-1'.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[list-from-list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[tuple-from-tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_envvar_argument_and_pairs_use_container": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_help_renders_set_default_sorted": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[deque]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[dict]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-instance]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-subclass]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[object-class]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[set-instance]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[str-class]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[string-name]": {
+      "class": "missing_surface",
+      "message": "assert \"Parameter.__...t 'container'\" == \"'container' ...or frozenset.\"\n  \n  - 'container' must be tuple, list, set, or frozenset.\n  + Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_port_help_example": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[list]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[tuple]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_required_list_option_missing_example": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_infers_int_and_precedence_rules": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-and-int]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[complex]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[empty-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[float-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-float]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-str]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-subclass]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[str-frozenset]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[str-set]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    },
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[tuples]": {
+      "class": "missing_surface",
+      "message": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g1c2",
+  "counts": {
+    "f2p": 71,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "frozenset ['green', 'red']\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "frozenset ['green', 'red']\n"
+      },
+      "title": "Frozenset container collapses duplicates after case-insensitive Choice conversion"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "Usage: cli [OPTIONS]\n\nOptions:\n  --port INTEGER  Ports to scan.  [default: 80, 443, 8080]\n  --help          Show this message and exit.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Usage: cli [OPTIONS]\n\nOptions:\n  --port INTEGER  Ports to scan.  [default: 80, 443, 8080]\n  --help          Show this message and exit.\n"
+      },
+      "title": "Set default infers INT and is shown sorted in help"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 2,
+      "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--tag'.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--tag'.\n"
+      },
+      "title": "Required option with a list container is missing when empty"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Parameter.__init__() got an unexpected keyword argument 'container'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "list [3, 1, 3] sum=7\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "list [3, 1, 3] sum=7\n"
+      },
+      "title": "Variadic argument from an environment variable arrives as a list in the callback"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "Parameter.type_cast_value aggregation for multiple=True and nargs=-1",
+        "type inference from default (convert_type / _guess_type)",
+        "environment variable splitting (value_from_envvar)",
+        "default_map values",
+        "required check via value_is_missing and MissingParameter",
+        "show_default rendering in help output",
+        "parameter callbacks",
+        "multi flags with flag_value and their lazy empty default"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "conversion or validation rule",
+      "predicted_phase": "conversion and validation"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "kwarg": [
+        "Parameter.__init__(container)"
+      ]
+    },
+    "interface_kind": "new kwarg",
+    "mechanism": "conversion or validation rule",
+    "phase": "dispatch and lifecycle",
+    "phase_profile": {
+      "conversion and validation": 71,
+      "dispatch and lifecycle": 76
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "additive"
+  },
+  "package_dir": "runs/click-cf19179e-s42-b1/packages/click-multi-value-container",
+  "quarantined": [],
+  "repair_calls": 0,
+  "routes": [],
+  "task_id": "click-multi-value-container"
+}

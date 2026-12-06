@@ -1,0 +1,10 @@
+..............................................................F          [100%]
+=================================== FAILURES ===================================
+______________________________ test_bdfcfe8e6120f ______________________________
+tests/test_sdfcfe8e6120f.py:6: in test_bdfcfe8e6120f
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_sdfcfe8e6120f.py::test_bdfcfe8e6120f - assert False
+1 failed, 62 passed in 0.08s

@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-defer-prompts-context-setting"
+version = "1.0.0"
+description = "Add a `defer_prompts` context setting so options prompt only after every non-interactive parameter has been processed"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "dispatch and lifecycle", "dispatch or lifecycle protocol"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "additive"
+mechanism = "dispatch or lifecycle protocol"
+phase = "dispatch and lifecycle"
+interface_kind = "new context setting"
+difficulty = "L"
+run_id = "click-cf19179e-s42-b1"
+seed = 42
+f2p_count = 38
+p2p_count = 2434
+spec_sha256 = "486bca50d61f5a03e9767e03a269636e72f0bd85434eae7aaf96b4d8e4eef84d"
+patch_sha256 = "5bd28bf9e18ac29fc813877795a76074f6557b41b5ba9a7a07c248eba09b50a7"
+tests_sha256 = "f1f2b6336811ae24456041847cf4b89b631fa98ded5906f4400e32d6ae82ca3f"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

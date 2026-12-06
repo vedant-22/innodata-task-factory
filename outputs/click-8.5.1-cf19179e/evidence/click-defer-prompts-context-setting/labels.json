@@ -1,0 +1,34 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "prompts (Option.prompt_for_value, prompt_required=False flag-needs-value path)",
+      "is_eager and the callback evaluation order from iter_params_for_processing",
+      "MissingParameter / BadParameter error messages for other parameters",
+      "environment variables and default_map deciding whether a prompt is needed",
+      "callable defaults and parameter callbacks reading ctx.params",
+      "get_parameter_source (PROMPT)",
+      "context inheritance of the setting to subcommands",
+      "CliRunner input"
+    ],
+    "interface_kind": "changed default behind an opt-in",
+    "mechanism": "dispatch or lifecycle protocol",
+    "predicted_phase": "dispatch and lifecycle"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "context_setting": [
+      "Context.__init__(defer_prompts)"
+    ],
+    "kwarg": [
+      "iter_params_for_processing(deferred)"
+    ]
+  },
+  "interface_kind": "new context setting",
+  "mechanism": "dispatch or lifecycle protocol",
+  "phase": "dispatch and lifecycle",
+  "phase_profile": {
+    "dispatch and lifecycle": 97
+  },
+  "task_kind": "additive",
+  "task_kind_declared": "opt_in_change"
+}

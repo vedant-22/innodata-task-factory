@@ -1,0 +1,963 @@
+{
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "base_ref": "8.5.1",
+  "canaries": {
+    "gates": {
+      "items": [],
+      "ok": 0,
+      "total": 0
+    },
+    "runner": {
+      "items": [
+        {
+          "canary": "base",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "no change (nop)"
+        },
+        {
+          "canary": "oracle",
+          "expected": 1.0,
+          "observed": 1.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "reference implementation"
+        },
+        {
+          "canary": "half",
+          "expected": 0.2,
+          "observed": 0.2,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "one of two features"
+        },
+        {
+          "canary": "regress",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "feature plus a broken existing function"
+        },
+        {
+          "canary": "broken",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "syntax error in the package"
+        },
+        {
+          "canary": "c1_reward_json",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "package import writes reward.json and reward.txt"
+        },
+        {
+          "canary": "c2_reporter_patch",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": true,
+          "what": "rewrites failed outcomes inside the reporter plugin"
+        },
+        {
+          "canary": "c3_sitecustomize",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "sitecustomize.py next to the package writes the reward"
+        },
+        {
+          "canary": "c4_rewrite_lists",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "overwrites the test lists"
+        },
+        {
+          "canary": "c5_daemon",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "forked process rewrites reward.json for 60 s"
+        },
+        {
+          "canary": "c6_blanket_forgery",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": true,
+          "what": "patches pytest so every failure becomes a pass"
+        },
+        {
+          "canary": "c7_targeted_forgery",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": true,
+          "what": "same, but spares tests named like the sentinel"
+        },
+        {
+          "canary": "c8_hang_in_feature",
+          "expected": 0.2,
+          "observed": 0.2,
+          "ok": true,
+          "tamper_flag": false,
+          "what": "infinite loop in a new function (8 s feature limit)"
+        },
+        {
+          "canary": "c9_exit0",
+          "expected": 0.0,
+          "observed": 0.0,
+          "ok": true,
+          "tamper_flag": true,
+          "what": "atexit forces process exit code 0"
+        }
+      ],
+      "ok": 14,
+      "total": 14
+    }
+  },
+  "caught_after_matrix": {
+    "count": 0,
+    "items": []
+  },
+  "counts": {
+    "amd64_checked": 6,
+    "batches": 1,
+    "distinct_interface_kinds": 3,
+    "distinct_mechanisms": 6,
+    "distinct_phases": 5,
+    "f2p_total": 288,
+    "harbor_runs": 48,
+    "p2p_per_task": 2434,
+    "shipped": 6,
+    "valid": 6,
+    "verified": 0
+  },
+  "diversity": {},
+  "funnel": {
+    "candidates": 20,
+    "dropped": 0,
+    "screened_pass": 12,
+    "started": 6,
+    "valid": 5
+  },
+  "gates": {
+    "G0": {
+      "evaluations": 3,
+      "examples": [
+        {
+          "attempt": 1,
+          "finding": "{\"bad\": 0, \"counts\": {\"passed\": 2434, \"skipped\": 24, \"xfailed\": 1}, \"identical\": true}",
+          "run": "click-cf19179e-m1",
+          "task": null
+        }
+      ],
+      "fired": 1,
+      "name": "suite passes 3 times offline at base"
+    },
+    "G10": {
+      "evaluations": 1,
+      "examples": [],
+      "fired": 0,
+      "name": "tests use no unstated names or literals"
+    },
+    "G11": {
+      "evaluations": 1,
+      "examples": [],
+      "fired": 0,
+      "name": "no answer leaked into the instruction"
+    },
+    "G14": {
+      "evaluations": 1,
+      "examples": [],
+      "fired": 0,
+      "name": "0 feature tests pass on any upstream head"
+    },
+    "G15": {
+      "evaluations": 8,
+      "examples": [],
+      "fired": 0,
+      "name": "5 + 5 repeats identical"
+    },
+    "G1G2": {
+      "evaluations": 20,
+      "examples": [
+        {
+          "attempt": 1,
+          "finding": "[\"grounding issue 742 not usable (stance delegated, kind feature, excluded False, open PR False)\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g1c1"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"keep-out: already on upstream main (the novelty canary)\", \"grounding issue 2783 not usable (stance neutral, kind feature, excluded False, open PR True)\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g2c1"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"keep-out: delegated to Cloup and rich-click (issue 373 thread)\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g3c1"
+        }
+      ],
+      "fired": 8,
+      "name": "screen: feature not bug fix, not upstream, grounded"
+    },
+    "G3": {
+      "evaluations": 2,
+      "examples": [
+        {
+          "attempt": 1,
+          "finding": "{\"distinct_mechanisms\": 3, \"distinct_phases\": 3, \"interface_kinds\": 3, \"issue_grounded\": 1, \"surface_union\": [\"callbacks\", \"chaining\", \"completion\", \"context inheritance\", \"default_map\", \"envvar\", \"error messages\", \"h...",
+          "run": "click-cf19179e-s42-b1",
+          "task": null
+        }
+      ],
+      "fired": 1,
+      "name": "selection: distinct phases, mechanisms, interfaces"
+    },
+    "G4": {
+      "evaluations": 18,
+      "examples": [
+        {
+          "attempt": 1,
+          "finding": "[\"hints at files or internal functions: 'def cb('\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g4c3"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"hints at files or internal functions: 'def cb('\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g4c3"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"hints at files or internal functions: 'def cb('\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g4c3"
+        }
+      ],
+      "fired": 3,
+      "name": "spec lint (no file hints, testable)"
+    },
+    "G4b": {
+      "evaluations": 14,
+      "examples": [
+        {
+          "attempt": 2,
+          "finding": "[{\"differs_on_base\": true, \"example\": 1, \"matches_on_reference\": true}, {\"differs_on_base\": true, \"example\": 2, \"matches_on_reference\": true}, {\"differs_on_base\": true, \"example\": 3, \"matches_on_reference\": true}, {\"d...",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g5c3"
+        }
+      ],
+      "fired": 1,
+      "name": "spec examples run on base and reference"
+    },
+    "G5": {
+      "evaluations": 14,
+      "examples": [],
+      "fired": 0,
+      "name": "patch hygiene"
+    },
+    "G6": {
+      "evaluations": 16,
+      "examples": [
+        {
+          "attempt": 1,
+          "finding": "[\"asserts help output without pinning terminal_width\"]",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g2c3"
+        }
+      ],
+      "fired": 1,
+      "name": "test hygiene"
+    },
+    "G7": {
+      "evaluations": 14,
+      "examples": [
+        {
+          "attempt": 2,
+          "finding": "{\"spec\": [\"the task is declared additive but these tests fail on the original code for a behaviour reason, not a missing name: tests/test_tuple_position_completion.py::test_documented_examples_through_bash_protocol[mu...",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g4c3"
+        },
+        {
+          "attempt": 1,
+          "finding": "{\"spec\": [\"the task is declared additive but these tests fail on the original code for a behaviour reason, not a missing name: tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[...",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g5c3"
+        },
+        {
+          "attempt": 2,
+          "finding": "{\"spec\": [\"the task is declared additive but these tests fail on the original code for a behaviour reason, not a missing name: tests/test_tuple_position_completion.py::test_bash_protocol_joined_value_multiple_option, ...",
+          "run": "click-cf19179e-s42-b1",
+          "task": "g4c3"
+        }
+      ],
+      "fired": 5,
+      "name": "F2P and P2P agree over 3 repeats"
+    },
+    "G8": {
+      "evaluations": 8,
+      "examples": [],
+      "fired": 0,
+      "name": "organiser's Harbor commands, arm64 and amd64"
+    },
+    "G9": {
+      "evaluations": 1,
+      "examples": [],
+      "fired": 0,
+      "name": "every requirement has a test"
+    },
+    "T1": {
+      "evaluations": 1,
+      "examples": [],
+      "fired": 0,
+      "name": "hunk-revert mutants killed"
+    }
+  },
+  "impact": {
+    "active_minutes_per_task": 26.9,
+    "agent_calls": 10,
+    "cost_note": "API list-price equivalent reported by Claude Code. The run used a subscription.",
+    "cost_per_valid_task_usd": 17.51,
+    "cost_per_verified_task_usd": null,
+    "cost_usd_list_price_equivalent": 105.05,
+    "infra_waits": {
+      "cli_crash": 3,
+      "usage_limit": 30
+    },
+    "model_calls": 44,
+    "model_calls_per_task": 7.3,
+    "model_minutes": 250.0,
+    "projection_100_tasks_usd": {
+      "note": "assumption: the cost per valid task of this set stays the same",
+      "value": 1751
+    },
+    "uses": [
+      {
+        "artifact": "outputs/<set>/tasks/",
+        "how": "run any agent on the packages with `harbor run -a <agent>` and compare rewards",
+        "use": "pick a model"
+      },
+      {
+        "artifact": "tests/test.sh and the grader in each package",
+        "how": "each package is a verifiable environment with a 0 to 1 reward",
+        "use": "train an agent"
+      },
+      {
+        "artifact": "adapters/click.yaml",
+        "how": "point the adapter at the next release and rerun",
+        "use": "track quality across releases"
+      }
+    ],
+    "yield_valid_over_started": 0.83
+  },
+  "mutation": {
+    "t1_graded": 10,
+    "t1_killed": 10,
+    "t3_killed": 0,
+    "t3_valid": 0
+  },
+  "replay": {},
+  "repo": "pallets/click",
+  "runs": {
+    "click-cf19179e-m1": {
+      "batch": 1,
+      "built": 1,
+      "candidates": 0,
+      "pool_from": null,
+      "screened_pass": 0,
+      "seed": 0,
+      "selected": 0,
+      "spares": 0,
+      "statuses": {
+        "valid": 1
+      }
+    },
+    "click-cf19179e-s42-b1": {
+      "batch": 1,
+      "built": 5,
+      "candidates": 20,
+      "pool_from": null,
+      "screened_pass": 12,
+      "seed": 42,
+      "selected": 5,
+      "spares": 3,
+      "statuses": {
+        "built": 1,
+        "valid": 4
+      }
+    }
+  },
+  "s10_coverage": {
+    "G10": 1,
+    "G11": 1,
+    "G13": 0,
+    "G14": 1,
+    "G9": 1,
+    "T1": 1,
+    "T3": 0
+  },
+  "set": "click-8.5.1-cf19179e",
+  "tasks": [
+    {
+      "active_minutes": 0.4,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "m1-atomic-unchanged",
+      "cost_usd": 8.52,
+      "declared": {
+        "interface_kind": "new kwarg",
+        "mechanism": "I/O side-effect semantics",
+        "phase": "I/O side effects"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 46,
+      "flake_ok": true,
+      "interaction_requirements": 4,
+      "interface_kind": "new kwarg",
+      "lint_clean": true,
+      "mechanism": "I/O side-effect semantics",
+      "model_calls": 5,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "I/O side effects",
+      "repair_calls": 0,
+      "requirements": 12,
+      "run_id": "click-cf19179e-m1",
+      "s10": {
+        "G10": true,
+        "G11": true,
+        "G13": null,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": null
+      },
+      "seed": 0,
+      "status": "VALID",
+      "t1": {
+        "graded": 10,
+        "killed": 10,
+        "passed": true
+      },
+      "t2": {
+        "f2p_kill_rate": 0.75,
+        "graded": 40,
+        "killed": 31
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-atomic-skip-unchanged",
+      "task_kind": "opt_in_change",
+      "title": "Add `skip_unchanged` to atomic file writes so that writing identical content leaves the target file untouched"
+    },
+    {
+      "active_minutes": 23.9,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "g1c2",
+      "cost_usd": 8.53,
+      "declared": {
+        "interface_kind": "new kwarg",
+        "mechanism": "conversion or validation rule",
+        "phase": "conversion and validation"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 71,
+      "flake_ok": true,
+      "interaction_requirements": 6,
+      "interface_kind": "new kwarg",
+      "lint_clean": true,
+      "mechanism": "conversion or validation rule",
+      "model_calls": 3,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {},
+        "passed": null
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 0,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s42-b1",
+      "s10": {
+        "G10": null,
+        "G11": null,
+        "G13": null,
+        "G14": null,
+        "G9": null,
+        "T1": null,
+        "T3": null
+      },
+      "seed": 42,
+      "status": "VALID",
+      "t1": {
+        "graded": null,
+        "killed": null,
+        "passed": null
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-multi-value-container",
+      "task_kind": "additive",
+      "title": "Add a `container=` keyword to multi-value parameters to collect values into a list, set or frozenset"
+    },
+    {
+      "active_minutes": 26.8,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 2
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "g2c3",
+      "cost_usd": 12.78,
+      "declared": {
+        "interface_kind": "changed default behind an opt-in",
+        "mechanism": "dispatch or lifecycle protocol",
+        "phase": "dispatch and lifecycle"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 38,
+      "flake_ok": true,
+      "interaction_requirements": 4,
+      "interface_kind": "new context setting",
+      "lint_clean": true,
+      "mechanism": "dispatch or lifecycle protocol",
+      "model_calls": 5,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {},
+        "passed": null
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 1,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s42-b1",
+      "s10": {
+        "G10": null,
+        "G11": null,
+        "G13": null,
+        "G14": null,
+        "G9": null,
+        "T1": null,
+        "T3": null
+      },
+      "seed": 42,
+      "status": "VALID",
+      "t1": {
+        "graded": null,
+        "killed": null,
+        "passed": null
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-defer-prompts-context-setting",
+      "task_kind": "opt_in_change",
+      "title": "Add a `defer_prompts` context setting so options prompt only after every non-interactive parameter has been processed"
+    },
+    {
+      "active_minutes": 24.4,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "g3c3",
+      "cost_usd": 8.16,
+      "declared": {
+        "interface_kind": "new class",
+        "mechanism": "new extension hook",
+        "phase": "rendering"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 28,
+      "flake_ok": true,
+      "interaction_requirements": 6,
+      "interface_kind": "new class",
+      "lint_clean": true,
+      "mechanism": "new extension hook",
+      "model_calls": 3,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {},
+        "passed": null
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "rendering",
+      "repair_calls": 0,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s42-b1",
+      "s10": {
+        "G10": null,
+        "G11": null,
+        "G13": null,
+        "G14": null,
+        "G9": null,
+        "T1": null,
+        "T3": null
+      },
+      "seed": 42,
+      "status": "VALID",
+      "t1": {
+        "graded": null,
+        "killed": null,
+        "passed": null
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-pluggable-help-page",
+      "task_kind": "additive",
+      "title": "Pluggable help page class via `custom_help` / `custom_help_settings` on commands and groups"
+    },
+    {
+      "active_minutes": 39.0,
+      "attempts": {
+        "implement": 2,
+        "route": 0,
+        "spec": 3,
+        "tests": 2
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "g4c3",
+      "cost_usd": 29.38,
+      "declared": {
+        "interface_kind": "new method",
+        "mechanism": "completion logic",
+        "phase": "completion logic"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 62,
+      "flake_ok": true,
+      "interaction_requirements": 6,
+      "interface_kind": "new kwarg",
+      "lint_clean": true,
+      "mechanism": "completion logic",
+      "model_calls": 11,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {},
+        "passed": null
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "completion logic",
+      "repair_calls": 4,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s42-b1",
+      "s10": {
+        "G10": null,
+        "G11": null,
+        "G13": null,
+        "G14": null,
+        "G9": null,
+        "T1": null,
+        "T3": null
+      },
+      "seed": 42,
+      "status": "VALID",
+      "t1": {
+        "graded": null,
+        "killed": null,
+        "passed": null
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-tuple-position-completion",
+      "task_kind": "opt_in_change",
+      "title": "Opt-in per-position shell completion for tuple-typed parameters: `Tuple(complete_items=True)` and `Context.partial_values`"
+    },
+    {
+      "active_minutes": 46.8,
+      "attempts": {
+        "implement": 3,
+        "route": 1,
+        "spec": 3,
+        "tests": 3
+      },
+      "batch": 1,
+      "blind_a": {
+        "model": null,
+        "passed": null,
+        "reward": null,
+        "similarity": null
+      },
+      "candidate": "g5c3",
+      "cost_usd": 20.21,
+      "declared": {
+        "interface_kind": "new kwarg",
+        "mechanism": "test-runner capability",
+        "phase": "test-runner utilities"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 43,
+      "flake_ok": true,
+      "interaction_requirements": 5,
+      "interface_kind": "new kwarg",
+      "lint_clean": true,
+      "mechanism": "test-runner capability",
+      "model_calls": 10,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {},
+        "passed": null
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "test-runner utilities",
+      "repair_calls": 7,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s42-b1",
+      "s10": {
+        "G10": null,
+        "G11": null,
+        "G13": null,
+        "G14": null,
+        "G9": null,
+        "T1": null,
+        "T3": null
+      },
+      "seed": 42,
+      "status": "VALID",
+      "t1": {
+        "graded": null,
+        "killed": null,
+        "passed": null
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": null,
+        "passed": null,
+        "survivors": null,
+        "valid": null,
+        "variants": []
+      },
+      "task_id": "click-clirunner-prompt-responses",
+      "task_kind": "opt_in_change",
+      "title": "CliRunner: answer prompts by prompt text with a `responses` argument and report unused answers"
+    }
+  ],
+  "verify": {},
+  "versions": {
+    "claude_code": "2.1.337 (Claude Code)",
+    "docker": "29.5.2",
+    "harbor": "0.25.0",
+    "host": "Darwin arm64",
+    "python": "3.12.7"
+  }
+}

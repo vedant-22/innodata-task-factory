@@ -1,0 +1,31 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "click.prompt and click.confirm through the patched visible and hidden prompt functions",
+      "Option(prompt=True) with hide_input and confirmation_prompt",
+      "retry loop after a type conversion error in prompt",
+      "positional `input` stream fallback and EOF turning into Abort with exit code 1",
+      "Result.output / Result.stdout echo of answers",
+      "echo_stdin mode of the runner"
+    ],
+    "interface_kind": "new kwarg",
+    "mechanism": "test-runner capability",
+    "predicted_phase": "test-runner utilities"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "kwarg": [
+      "CliRunner.invoke(responses)",
+      "CliRunner.isolation(responses)",
+      "Result.__init__(unused_responses)"
+    ]
+  },
+  "interface_kind": "new kwarg",
+  "mechanism": "test-runner capability",
+  "phase": "test-runner utilities",
+  "phase_profile": {
+    "test-runner utilities": 209
+  },
+  "task_kind": "opt_in_change",
+  "task_kind_declared": "opt_in_change"
+}

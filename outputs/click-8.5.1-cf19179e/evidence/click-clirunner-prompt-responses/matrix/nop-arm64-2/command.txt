@@ -1,0 +1,1 @@
+harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-2 --no-delete -y

@@ -1,0 +1,103 @@
+{
+  "R1": [
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[frozenset]",
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[set]",
+    "tests/test_multi_value_container.py::test_container_omitted_or_none_keeps_tuple",
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[frozenset]",
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[list]",
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[set]",
+    "tests/test_multi_value_container.py::test_option_multiple_values_use_container[tuple]"
+  ],
+  "R10": [
+    "tests/test_multi_value_container.py::test_help_renders_set_default_sorted",
+    "tests/test_multi_value_container.py::test_port_help_example"
+  ],
+  "R11": [
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[frozenset]",
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[list]",
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[set]",
+    "tests/test_multi_value_container.py::test_callback_receives_container_and_result_not_rewrapped[tuple]",
+    "tests/test_multi_value_container.py::test_envvar_argument_and_pairs_use_container"
+  ],
+  "R12": [
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[frozenset]",
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[list]",
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[set]",
+    "tests/test_multi_value_container.py::test_multiple_flag_uses_container[tuple]"
+  ],
+  "R2": [
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[frozenset]",
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[list]",
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[set]",
+    "tests/test_multi_value_container.py::test_argument_nargs_minus_one_uses_container[tuple]",
+    "tests/test_multi_value_container.py::test_envvar_argument_and_pairs_use_container"
+  ],
+  "R3": [
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[frozenset]",
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[list]",
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[set]",
+    "tests/test_multi_value_container.py::test_no_value_gives_empty_container[tuple]"
+  ],
+  "R4": [
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[frozenset]",
+    "tests/test_multi_value_container.py::test_choice_values_collapse_after_conversion[set]",
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[frozenset]",
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[list]",
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[set]",
+    "tests/test_multi_value_container.py::test_multiple_tuple_items_stay_tuples[tuple]"
+  ],
+  "R5": [
+    "tests/test_multi_value_container.py::test_container_omitted_or_none_keeps_tuple",
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[frozenset]",
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[list]",
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[set]",
+    "tests/test_multi_value_container.py::test_container_requires_multi_value_parameter[tuple]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[deque]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[dict]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-instance]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[list-subclass]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[object-class]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[set-instance]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[str-class]",
+    "tests/test_multi_value_container.py::test_invalid_container_value_rejected[string-name]"
+  ],
+  "R6": [
+    "tests/test_multi_value_container.py::test_port_help_example",
+    "tests/test_multi_value_container.py::test_set_default_infers_int_and_precedence_rules",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-and-int]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[bool-set]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[complex]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[empty-set]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[float-set]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-float]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-and-str]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-frozenset]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-set]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[int-subclass]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[str-frozenset]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[str-set]",
+    "tests/test_multi_value_container.py::test_set_default_item_type_inference[tuples]"
+  ],
+  "R7": [
+    "tests/test_multi_value_container.py::test_envvar_argument_and_pairs_use_container",
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[frozenset]",
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[list]",
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[set]",
+    "tests/test_multi_value_container.py::test_envvar_option_values_use_container[tuple]"
+  ],
+  "R8": [
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-set]",
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[frozenset-from-tuple]",
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[list-from-list]",
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-frozenset]",
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[set-from-list]",
+    "tests/test_multi_value_container.py::test_default_map_entry_uses_container[tuple-from-tuple]"
+  ],
+  "R9": [
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[frozenset]",
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[list]",
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[set]",
+    "tests/test_multi_value_container.py::test_required_empty_container_is_missing[tuple]",
+    "tests/test_multi_value_container.py::test_required_list_option_missing_example"
+  ]
+}

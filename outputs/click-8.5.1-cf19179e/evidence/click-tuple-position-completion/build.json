@@ -1,0 +1,435 @@
+{
+  "active_minutes": 17.6,
+  "attempts": {
+    "implement": 2,
+    "route": 0,
+    "spec": 3,
+    "tests": 2
+  },
+  "base_failures": {
+    "tests/test_tuple_position_completion.py::test_bash_protocol_joined_value_multiple_option": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_bash_protocol_path_element_marker": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_bash_protocol_subcommand_callback_uses_first_value": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result AttributeError(\"'Context' object has no attribute 'partial_values'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_bash_protocol_tuple_argument_with_flag_path_marker": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_bash_protocol_tuple_option_second_value": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_choice_position_items_are_plain": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_choice_with_nargs_two_keeps_words_and_sets_partial_values": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '<context has no partial_values attribute>' == ('a',)",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_command_target_has_empty_partial_values[after-complete-tuple-option]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_command_target_has_empty_partial_values[option-names]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_complete_items_does_not_change_conversion": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_complete_items_does_not_change_info_dict_name_or_arity": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_complete_items_is_writable_and_positional": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert [] == ['a', 'b']\n  \n  Right contains 2 more items, first extra item: 'a'\n  Use -v to get more diff",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[argument-nargs3]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'partial_values'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[opted-in-tuple-option]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[option-nargs2-first]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'partial_values'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[option-nargs2-second]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'partial_values'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_group_subcommand_names_have_empty_partial_values": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_inferred_tuple_types_do_not_opt_in": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Tuple' object has no attribute 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_joined_option_value_completes_first_position": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_joined_value_new_occurrence_of_multiple_option": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_lone_equals_completes_first_position": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_multiple_option_restarts_each_occurrence[new-occurrence-empty]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_multiple_option_restarts_each_occurrence[new-occurrence-one-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[default]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Tuple' object has no attribute 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[explicit-false]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[literal]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Tuple' object has no attribute 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_option_partial_values_are_not_converted": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_option_partial_values_are_raw_typed_values[no-values-yet]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_option_partial_values_are_raw_typed_values[unvalidated-first-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_option_partial_values_keep_order_for_three_values": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_partial_values_default_on_new_contexts": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'partial_values'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_partial_values_empty_in_normal_invocation": {
+      "class": "missing_surface",
+      "message": "assert 1 == 0\n +  where 1 = <Result AttributeError(\"'Context' object has no attribute 'partial_values'\")>.exit_code",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_partial_values_is_writable_and_per_context": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Context' object has no attribute 'partial_values'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[dir-only-path]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[file]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[path]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_single_value_argument_target_has_empty_partial_values": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '<context has no partial_values attribute>' == ()",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_single_value_option_has_empty_partial_values": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '<context has no partial_values attribute>' == ()",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_subcommand_counts_only_its_own_tokens": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_subcommand_first_position_after_parent_tokens": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_after_other_argument[first-position]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_after_other_argument[second-position]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_complete_or_not_yet_target": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[dash-value-after-double-dash]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[double-dash-then-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[equals-option-then-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[flag-then-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[nargs2-option-then-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[only-option-tokens]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[short-option-then-value]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-double-dash]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-flag]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-short-option]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_option_complete_after_last_value": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[first-position]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[second-position-prefix]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[second-position]": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_shell_complete_direct_call": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_shell_complete_no_completion_types_and_out_of_range": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_tuple_shell_complete_passes_ctx_param_incomplete_through": {
+      "class": "missing_surface",
+      "message": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+      "outcome": "failed"
+    },
+    "tests/test_tuple_position_completion.py::test_variadic_argument_target_has_empty_partial_values": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '<context has no partial_values attribute>' == ()",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g4c3",
+  "counts": {
+    "f2p": 61,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "plain,x\nplain,y\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "plain,x\nplain,y\n"
+      },
+      "title": "Second value of an opted-in tuple option completes from the second element type"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "file,sr\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "file,sr\n"
+      },
+      "title": "Opted-in tuple argument with an interspersed flag: the Path slot returns a file marker"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: 'Context' object has no attribute 'partial_values'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "plain,milan\nplain,turin\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "plain,milan\nplain,turin\n"
+      },
+      "title": "Custom callback in a subcommand completes the second value from the first via ctx.partial_values"
+    },
+    {
+      "base": {
+        "exception": "TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "plain,b\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "plain,b\n"
+      },
+      "title": "A new occurrence of a multiple opted-in tuple option written as --pair=<incomplete> restarts at position 0"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "nargs option detection in _is_incomplete_option",
+        "multiple=True repeated occurrences",
+        "nargs>1 arguments with interspersed options and the -- marker",
+        "resilient parsing dropping partial multi-value values",
+        "Choice / Path / File element completions and CompletionItem types",
+        "custom Parameter shell_complete callbacks",
+        "--opt=value splitting in _resolve_incomplete"
+      ],
+      "interface_kind": "new method",
+      "mechanism": "completion logic",
+      "predicted_phase": "completion logic"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "kwarg": [
+        "Tuple.__init__(complete_items)"
+      ],
+      "method": [
+        "Tuple.shell_complete"
+      ]
+    },
+    "interface_kind": "new kwarg",
+    "mechanism": "completion logic",
+    "phase": "completion logic",
+    "phase_profile": {
+      "completion logic": 163,
+      "conversion and validation": 22,
+      "dispatch and lifecycle": 20
+    },
+    "task_kind": "opt_in_change",
+    "task_kind_declared": "opt_in_change"
+  },
+  "package_dir": "runs/click-cf19179e-s42-b1/packages/click-tuple-position-completion",
+  "quarantined": [],
+  "repair_calls": 4,
+  "routes": [],
+  "task_id": "click-tuple-position-completion"
+}

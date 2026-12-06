@@ -1,0 +1,1 @@
+harbor run -p runs/click-cf19179e-s42-b1/packages/click-tuple-position-completion -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-tuple-position-completion/harbor/oracle-arm64-1 --no-delete -y

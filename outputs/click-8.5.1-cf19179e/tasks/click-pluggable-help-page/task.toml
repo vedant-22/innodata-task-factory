@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-pluggable-help-page"
+version = "1.0.0"
+description = "Pluggable help page class via `custom_help` / `custom_help_settings` on commands and groups"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "rendering", "new extension hook"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "additive"
+mechanism = "new extension hook"
+phase = "rendering"
+interface_kind = "new class"
+difficulty = "L"
+run_id = "click-cf19179e-s42-b1"
+seed = 42
+f2p_count = 28
+p2p_count = 2434
+spec_sha256 = "75992f0cefa12df6cc33ab9b7d0f8cc33ff03415e607acc2927cd60923c6ed3d"
+patch_sha256 = "ca09142f261f1813033bf9bf718d0707b2633d8a52b88c9b18ecce625b678253"
+tests_sha256 = "43d53b6d951fc2676918aa4d02d06f37d35f3e174e2633f567c171b5a015433d"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

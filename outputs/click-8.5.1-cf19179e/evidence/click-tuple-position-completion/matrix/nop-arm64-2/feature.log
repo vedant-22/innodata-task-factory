@@ -1,0 +1,501 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F          [100%]
+=================================== FAILURES ===================================
+__________ test_tuple_option_completes_each_position[first-position] ___________
+tests/test_tuple_position_completion.py:119: in test_tuple_option_completes_each_position
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                     ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________ test_tuple_option_completes_each_position[second-position] __________
+tests/test_tuple_position_completion.py:119: in test_tuple_option_completes_each_position
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                     ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______ test_tuple_option_completes_each_position[second-position-prefix] _______
+tests/test_tuple_position_completion.py:119: in test_tuple_option_completes_each_position
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                     ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_________________ test_tuple_option_complete_after_last_value __________________
+tests/test_tuple_position_completion.py:125: in test_tuple_option_complete_after_last_value
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                     ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_________________ test_bash_protocol_tuple_option_second_value _________________
+tests/test_tuple_position_completion.py:136: in test_bash_protocol_tuple_option_second_value
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________________ test_tuple_shell_complete_direct_call _____________________
+tests/test_tuple_position_completion.py:154: in test_tuple_shell_complete_direct_call
+    t = click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+________ test_tuple_shell_complete_passes_ctx_param_incomplete_through _________
+tests/test_tuple_position_completion.py:168: in test_tuple_shell_complete_passes_ctx_param_incomplete_through
+    t = click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+________ test_tuple_shell_complete_no_completion_types_and_out_of_range ________
+tests/test_tuple_position_completion.py:191: in test_tuple_shell_complete_no_completion_types_and_out_of_range
+    mixed = click.Tuple([str, int, click.Choice(["p", "q"])], complete_items=True)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_________________ test_partial_values_default_on_new_contexts __________________
+tests/test_tuple_position_completion.py:216: in test_partial_values_default_on_new_contexts
+    assert ctx.partial_values == ()
+           ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'partial_values'
+_______________ test_partial_values_is_writable_and_per_context ________________
+tests/test_tuple_position_completion.py:227: in test_partial_values_is_writable_and_per_context
+    assert parent.partial_values == ()
+           ^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'partial_values'
+________________ test_partial_values_empty_in_normal_invocation ________________
+tests/test_tuple_position_completion.py:245: in test_partial_values_empty_in_normal_invocation
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result AttributeError("'Context' object has no attribute 'partial_values'")>.exit_code
+__________ test_single_value_argument_target_has_empty_partial_values __________
+tests/test_tuple_position_completion.py:262: in test_single_value_argument_target_has_empty_partial_values
+    assert log[-1] == ()
+E   AssertionError: assert '<context has no partial_values attribute>' == ()
+____________ test_variadic_argument_target_has_empty_partial_values ____________
+tests/test_tuple_position_completion.py:278: in test_variadic_argument_target_has_empty_partial_values
+    assert log[-1] == ()
+E   AssertionError: assert '<context has no partial_values attribute>' == ()
+__________ test_command_target_has_empty_partial_values[option-names] __________
+tests/test_tuple_position_completion.py:288: in test_command_target_has_empty_partial_values
+    cli = _RecordingCommand("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                         ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__ test_command_target_has_empty_partial_values[after-complete-tuple-option] ___
+tests/test_tuple_position_completion.py:288: in test_command_target_has_empty_partial_values
+    cli = _RecordingCommand("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                         ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________ test_group_subcommand_names_have_empty_partial_values _____________
+tests/test_tuple_position_completion.py:299: in test_group_subcommand_names_have_empty_partial_values
+    commands=[click.Command("sub", params=[click.Option(["--pair"], type=_pair())])],
+                                                                         ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________ test_non_opted_in_tuple_gives_no_completions[default] _____________
+tests/test_tuple_position_completion.py:322: in test_non_opted_in_tuple_gives_no_completions
+    assert param.type.complete_items is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Tuple' object has no attribute 'complete_items'
+_________ test_non_opted_in_tuple_gives_no_completions[explicit-false] _________
+tests/test_tuple_position_completion.py:317: in test_non_opted_in_tuple_gives_no_completions
+    param = click.Option(["--pair"], type=_non_opted_pair(kind))
+                                          ^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:93: in _non_opted_pair
+    return click.Tuple(list(choices), complete_items=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________ test_non_opted_in_tuple_gives_no_completions[literal] _____________
+tests/test_tuple_position_completion.py:322: in test_non_opted_in_tuple_gives_no_completions
+    assert param.type.complete_items is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Tuple' object has no attribute 'complete_items'
+___________________ test_inferred_tuple_types_do_not_opt_in ____________________
+tests/test_tuple_position_completion.py:335: in test_inferred_tuple_types_do_not_opt_in
+    assert literal.type.complete_items is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Tuple' object has no attribute 'complete_items'
+_________ test_complete_items_does_not_change_info_dict_name_or_arity __________
+tests/test_tuple_position_completion.py:344: in test_complete_items_does_not_change_info_dict_name_or_arity
+    on = click.Tuple([str, int], complete_items=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+________________ test_complete_items_does_not_change_conversion ________________
+tests/test_tuple_position_completion.py:356: in test_complete_items_does_not_change_conversion
+    @click.option("--pair", type=click.Tuple([str, int], complete_items=True))
+                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+________________ test_complete_items_is_writable_and_positional ________________
+tests/test_tuple_position_completion.py:374: in test_complete_items_is_writable_and_positional
+    assert _words(cli, ["--pair"], "") == ["a", "b"]
+E   AssertionError: assert [] == ['a', 'b']
+E     
+E     Right contains 2 more items, first extra item: 'a'
+E     Use -v to get more diff
+________ test_option_partial_values_are_raw_typed_values[no-values-yet] ________
+tests/test_tuple_position_completion.py:401: in test_option_partial_values_are_raw_typed_values
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_rec_pair(log))])
+                                                                     ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+___ test_option_partial_values_are_raw_typed_values[unvalidated-first-value] ___
+tests/test_tuple_position_completion.py:401: in test_option_partial_values_are_raw_typed_values
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_rec_pair(log))])
+                                                                     ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_________________ test_option_partial_values_are_not_converted _________________
+tests/test_tuple_position_completion.py:410: in test_option_partial_values_are_not_converted
+    t = click.Tuple([int, _RecordingChoice(["x", "y"], log)], complete_items=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________ test_option_partial_values_keep_order_for_three_values ____________
+tests/test_tuple_position_completion.py:420: in test_option_partial_values_keep_order_for_three_values
+    trip = click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______________ test_single_value_option_has_empty_partial_values _______________
+tests/test_tuple_position_completion.py:442: in test_single_value_option_has_empty_partial_values
+    assert log[-1]["partial_values"] == ()
+E   AssertionError: assert '<context has no partial_values attribute>' == ()
+________ test_choice_with_nargs_two_keeps_words_and_sets_partial_values ________
+tests/test_tuple_position_completion.py:454: in test_choice_with_nargs_two_keeps_words_and_sets_partial_values
+    assert log[-1]["partial_values"] == ("a",)
+E   AssertionError: assert '<context has no partial_values attribute>' == ('a',)
+_____ test_multiple_option_restarts_each_occurrence[new-occurrence-empty] ______
+tests/test_tuple_position_completion.py:473: in test_multiple_option_restarts_each_occurrence
+    params=[click.Option(["--pair"], multiple=True, type=_rec_pair(log))],
+                                                         ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+___ test_multiple_option_restarts_each_occurrence[new-occurrence-one-value] ____
+tests/test_tuple_position_completion.py:473: in test_multiple_option_restarts_each_occurrence
+    params=[click.Option(["--pair"], multiple=True, type=_rec_pair(log))],
+                                                         ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______________ test_joined_option_value_completes_first_position _______________
+tests/test_tuple_position_completion.py:486: in test_joined_option_value_completes_first_position
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_rec_pair(log))])
+                                                                     ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________________ test_lone_equals_completes_first_position ___________________
+tests/test_tuple_position_completion.py:495: in test_lone_equals_completes_first_position
+    cli = click.Command("cli", params=[click.Option(["--pair"], type=_pair())])
+                                                                     ^^^^^^^
+tests/test_tuple_position_completion.py:75: in _pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_____________ test_joined_value_new_occurrence_of_multiple_option ______________
+tests/test_tuple_position_completion.py:504: in test_joined_value_new_occurrence_of_multiple_option
+    params=[click.Option(["--pair"], multiple=True, type=_rec_pair(log))],
+                                                         ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_______________ test_bash_protocol_joined_value_multiple_option ________________
+tests/test_tuple_position_completion.py:518: in test_bash_protocol_joined_value_multiple_option
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+___________ test_tuple_argument_after_other_argument[first-position] ___________
+tests/test_tuple_position_completion.py:552: in test_tuple_argument_after_other_argument
+    cli = _r8_cli(log)
+          ^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:537: in _r8_cli
+    params=[click.Argument(["name"]), click.Argument(["pair"], type=_rec_pair(log))],
+                                                                    ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________ test_tuple_argument_after_other_argument[second-position] ___________
+tests/test_tuple_position_completion.py:552: in test_tuple_argument_after_other_argument
+    cli = _r8_cli(log)
+          ^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:537: in _r8_cli
+    params=[click.Argument(["name"]), click.Argument(["pair"], type=_rec_pair(log))],
+                                                                    ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+________________ test_tuple_argument_complete_or_not_yet_target ________________
+tests/test_tuple_position_completion.py:561: in test_tuple_argument_complete_or_not_yet_target
+    cli = _r8_cli(log)
+          ^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:537: in _r8_cli
+    params=[click.Argument(["name"]), click.Argument(["pair"], type=_rec_pair(log))],
+                                                                    ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__ test_tuple_argument_counts_only_positional_tokens[value-then-short-option] __
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__ test_tuple_argument_counts_only_positional_tokens[short-option-then-value] __
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______ test_tuple_argument_counts_only_positional_tokens[flag-then-value] ______
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______ test_tuple_argument_counts_only_positional_tokens[value-then-flag] ______
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_ test_tuple_argument_counts_only_positional_tokens[nargs2-option-then-value] __
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_ test_tuple_argument_counts_only_positional_tokens[equals-option-then-value] __
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__ test_tuple_argument_counts_only_positional_tokens[double-dash-then-value] ___
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__ test_tuple_argument_counts_only_positional_tokens[value-then-double-dash] ___
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_ test_tuple_argument_counts_only_positional_tokens[dash-value-after-double-dash] _
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____ test_tuple_argument_counts_only_positional_tokens[only-option-tokens] _____
+tests/test_tuple_position_completion.py:607: in test_tuple_argument_counts_only_positional_tokens
+    click.Argument(["pair"], type=_rec_pair(log)),
+                                  ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+___________ test_bash_protocol_tuple_argument_with_flag_path_marker ____________
+tests/test_tuple_position_completion.py:622: in test_bash_protocol_tuple_argument_with_flag_path_marker
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________________ test_subcommand_counts_only_its_own_tokens __________________
+tests/test_tuple_position_completion.py:651: in test_subcommand_counts_only_its_own_tokens
+    cli = _r10_cli(log)
+          ^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:643: in _r10_cli
+    click.Command("book", params=[click.Argument(["route"], type=_rec_pair(log))])
+                                                                 ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______________ test_subcommand_first_position_after_parent_tokens ______________
+tests/test_tuple_position_completion.py:663: in test_subcommand_first_position_after_parent_tokens
+    cli = _r10_cli(log)
+          ^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:643: in _r10_cli
+    click.Command("book", params=[click.Argument(["route"], type=_rec_pair(log))])
+                                                                 ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+___________ test_bash_protocol_subcommand_callback_uses_first_value ____________
+tests/test_tuple_position_completion.py:691: in test_bash_protocol_subcommand_callback_uses_first_value
+    assert result.exit_code == 0
+E   assert 1 == 0
+E    +  where 1 = <Result AttributeError("'Context' object has no attribute 'partial_values'")>.exit_code
+____ test_custom_callback_wins_and_sees_partial_values[option-nargs2-first] ____
+tests/test_tuple_position_completion.py:728: in test_custom_callback_wins_and_sees_partial_values
+    assert _words(cli, args, incomplete) == expect
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:19: in _words
+    return [item.value for item in _complete(cli, args, incomplete)]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:15: in _complete
+    return comp.get_completions(list(args), incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/shell_completion.py:365: in get_completions
+    return obj.shell_complete(ctx, incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2879: in shell_complete
+    results = self._custom_shell_complete(ctx, self, incomplete)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:718: in cb
+    return [",".join(ctx.partial_values) + "|" + incomplete]
+                     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'partial_values'
+___ test_custom_callback_wins_and_sees_partial_values[option-nargs2-second] ____
+tests/test_tuple_position_completion.py:728: in test_custom_callback_wins_and_sees_partial_values
+    assert _words(cli, args, incomplete) == expect
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:19: in _words
+    return [item.value for item in _complete(cli, args, incomplete)]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:15: in _complete
+    return comp.get_completions(list(args), incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/shell_completion.py:365: in get_completions
+    return obj.shell_complete(ctx, incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2879: in shell_complete
+    results = self._custom_shell_complete(ctx, self, incomplete)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:718: in cb
+    return [",".join(ctx.partial_values) + "|" + incomplete]
+                     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'partial_values'
+______ test_custom_callback_wins_and_sees_partial_values[argument-nargs3] ______
+tests/test_tuple_position_completion.py:728: in test_custom_callback_wins_and_sees_partial_values
+    assert _words(cli, args, incomplete) == expect
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:19: in _words
+    return [item.value for item in _complete(cli, args, incomplete)]
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:15: in _complete
+    return comp.get_completions(list(args), incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/shell_completion.py:365: in get_completions
+    return obj.shell_complete(ctx, incomplete)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:2879: in shell_complete
+    results = self._custom_shell_complete(ctx, self, incomplete)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:718: in cb
+    return [",".join(ctx.partial_values) + "|" + incomplete]
+                     ^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'partial_values'
+___ test_custom_callback_wins_and_sees_partial_values[opted-in-tuple-option] ___
+tests/test_tuple_position_completion.py:725: in test_custom_callback_wins_and_sees_partial_values
+    param = click.Option(["--pair"], type=_rec_pair(log), shell_complete=cb)
+                                          ^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:82: in _rec_pair
+    return click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________________ test_path_like_element_keeps_marker[path] ___________________
+tests/test_tuple_position_completion.py:763: in test_path_like_element_keeps_marker
+    items = _complete(_job_cli(second), ["--job", "build"], "sr")
+                      ^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:742: in _job_cli
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______________ test_path_like_element_keeps_marker[dir-only-path] ______________
+tests/test_tuple_position_completion.py:763: in test_path_like_element_keeps_marker
+    items = _complete(_job_cli(second), ["--job", "build"], "sr")
+                      ^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:742: in _job_cli
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+__________________ test_path_like_element_keeps_marker[file] ___________________
+tests/test_tuple_position_completion.py:763: in test_path_like_element_keeps_marker
+    items = _complete(_job_cli(second), ["--job", "build"], "sr")
+                      ^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:742: in _job_cli
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+_____________________ test_choice_position_items_are_plain _____________________
+tests/test_tuple_position_completion.py:771: in test_choice_position_items_are_plain
+    items = _complete(_job_cli(click.Path()), ["--job"], "")
+                      ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:742: in _job_cli
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+____________________ test_bash_protocol_path_element_marker ____________________
+tests/test_tuple_position_completion.py:780: in test_bash_protocol_path_element_marker
+    cli = _job_cli(click.Path())
+          ^^^^^^^^^^^^^^^^^^^^^^
+tests/test_tuple_position_completion.py:742: in _job_cli
+    type=click.Tuple(
+E   TypeError: Tuple.__init__() got an unexpected keyword argument 'complete_items'
+______________________________ test_be42774b6d991 ______________________________
+tests/test_se42774b6d991.py:6: in test_be42774b6d991
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[first-position]
+FAILED tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[second-position]
+FAILED tests/test_tuple_position_completion.py::test_tuple_option_completes_each_position[second-position-prefix]
+FAILED tests/test_tuple_position_completion.py::test_tuple_option_complete_after_last_value
+FAILED tests/test_tuple_position_completion.py::test_bash_protocol_tuple_option_second_value
+FAILED tests/test_tuple_position_completion.py::test_tuple_shell_complete_direct_call
+FAILED tests/test_tuple_position_completion.py::test_tuple_shell_complete_passes_ctx_param_incomplete_through
+FAILED tests/test_tuple_position_completion.py::test_tuple_shell_complete_no_completion_types_and_out_of_range
+FAILED tests/test_tuple_position_completion.py::test_partial_values_default_on_new_contexts
+FAILED tests/test_tuple_position_completion.py::test_partial_values_is_writable_and_per_context
+FAILED tests/test_tuple_position_completion.py::test_partial_values_empty_in_normal_invocation
+FAILED tests/test_tuple_position_completion.py::test_single_value_argument_target_has_empty_partial_values
+FAILED tests/test_tuple_position_completion.py::test_variadic_argument_target_has_empty_partial_values
+FAILED tests/test_tuple_position_completion.py::test_command_target_has_empty_partial_values[option-names]
+FAILED tests/test_tuple_position_completion.py::test_command_target_has_empty_partial_values[after-complete-tuple-option]
+FAILED tests/test_tuple_position_completion.py::test_group_subcommand_names_have_empty_partial_values
+FAILED tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[default]
+FAILED tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[explicit-false]
+FAILED tests/test_tuple_position_completion.py::test_non_opted_in_tuple_gives_no_completions[literal]
+FAILED tests/test_tuple_position_completion.py::test_inferred_tuple_types_do_not_opt_in
+FAILED tests/test_tuple_position_completion.py::test_complete_items_does_not_change_info_dict_name_or_arity
+FAILED tests/test_tuple_position_completion.py::test_complete_items_does_not_change_conversion
+FAILED tests/test_tuple_position_completion.py::test_complete_items_is_writable_and_positional
+FAILED tests/test_tuple_position_completion.py::test_option_partial_values_are_raw_typed_values[no-values-yet]
+FAILED tests/test_tuple_position_completion.py::test_option_partial_values_are_raw_typed_values[unvalidated-first-value]
+FAILED tests/test_tuple_position_completion.py::test_option_partial_values_are_not_converted
+FAILED tests/test_tuple_position_completion.py::test_option_partial_values_keep_order_for_three_values
+FAILED tests/test_tuple_position_completion.py::test_single_value_option_has_empty_partial_values
+FAILED tests/test_tuple_position_completion.py::test_choice_with_nargs_two_keeps_words_and_sets_partial_values
+FAILED tests/test_tuple_position_completion.py::test_multiple_option_restarts_each_occurrence[new-occurrence-empty]
+FAILED tests/test_tuple_position_completion.py::test_multiple_option_restarts_each_occurrence[new-occurrence-one-value]
+FAILED tests/test_tuple_position_completion.py::test_joined_option_value_completes_first_position
+FAILED tests/test_tuple_position_completion.py::test_lone_equals_completes_first_position
+FAILED tests/test_tuple_position_completion.py::test_joined_value_new_occurrence_of_multiple_option
+FAILED tests/test_tuple_position_completion.py::test_bash_protocol_joined_value_multiple_option
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_after_other_argument[first-position]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_after_other_argument[second-position]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_complete_or_not_yet_target
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-short-option]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[short-option-then-value]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[flag-then-value]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-flag]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[nargs2-option-then-value]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[equals-option-then-value]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[double-dash-then-value]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[value-then-double-dash]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[dash-value-after-double-dash]
+FAILED tests/test_tuple_position_completion.py::test_tuple_argument_counts_only_positional_tokens[only-option-tokens]
+FAILED tests/test_tuple_position_completion.py::test_bash_protocol_tuple_argument_with_flag_path_marker
+FAILED tests/test_tuple_position_completion.py::test_subcommand_counts_only_its_own_tokens
+FAILED tests/test_tuple_position_completion.py::test_subcommand_first_position_after_parent_tokens
+FAILED tests/test_tuple_position_completion.py::test_bash_protocol_subcommand_callback_uses_first_value
+FAILED tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[option-nargs2-first]
+FAILED tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[option-nargs2-second]
+FAILED tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[argument-nargs3]
+FAILED tests/test_tuple_position_completion.py::test_custom_callback_wins_and_sees_partial_values[opted-in-tuple-option]
+FAILED tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[path]
+FAILED tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[dir-only-path]
+FAILED tests/test_tuple_position_completion.py::test_path_like_element_keeps_marker[file]
+FAILED tests/test_tuple_position_completion.py::test_choice_position_items_are_plain
+FAILED tests/test_tuple_position_completion.py::test_bash_protocol_path_element_marker
+FAILED tests/test_se42774b6d991.py::test_be42774b6d991 - assert False
+62 failed, 1 passed in 1.03s

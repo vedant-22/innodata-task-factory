@@ -1,0 +1,328 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..7d0ca64 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -228,6 +228,95 @@ def make_input_stream(
+     return io.BytesIO(input)
+ 
+ 
++class _PromptResponses:
++    """Scripted answers for the prompts made while
++    :meth:`CliRunner.isolation` is active, looked up by prompt text.
++
++    ``responses`` is validated and copied when the object is created, so
++    invalid values raise :exc:`TypeError` before anything runs, and the
++    caller's mapping and the lists inside it are never modified.
++
++    Calling the object with the text of a prompt returns the answer for
++    that prompt, or ``None`` if the prompt has to read the input stream.
++
++    :param responses: The ``responses`` argument of :meth:`CliRunner.invoke`
++        or :meth:`CliRunner.isolation`.
++
++    .. versionadded:: 8.6.0
++    """
++
++    _callback: cabc.Callable[[str], str | None] | None
++    _pending: list[tuple[str, list[str]]]
++
++    def __init__(
++        self,
++        responses: cabc.Mapping[str, str | cabc.Sequence[str]]
++        | cabc.Callable[[str], str | None]
++        | None,
++    ) -> None:
++        self._callback = None
++        # The answers that are not consumed yet, for each key in the
++        # iteration order of the mapping.
++        self._pending = []
++
++        if responses is None:
++            return
++
++        # A mapping is checked first, it stays a mapping even if the object
++        # is callable as well.
++        if isinstance(responses, cabc.Mapping):
++            for key, value in responses.items():
++                answers: list[str]
++
++                if isinstance(value, str):
++                    answers = [value]
++                elif isinstance(value, (list, tuple)) and all(
++                    isinstance(item, str) for item in value
++                ):
++                    answers = list(value)
++                else:
++                    raise TypeError(
++                        f"The response for {key!r} must be a string or a list of"
++                        " strings."
++                    )
++
++                self._pending.append((key, answers))
++        elif callable(responses):
++            self._callback = responses
++        else:
++            raise TypeError("'responses' must be a mapping or a callable.")
++
++    def __call__(self, text: str) -> str | None:
++        """Return the answer for the prompt that writes ``text``, without
++        its trailing line break, or ``None`` if there is no answer.
++
++        For a mapping, the first entry whose key is a substring of ``text``
++        and that has an answer left supplies its next answer.
++        """
++        answer: str | None = None
++
++        if self._callback is not None:
++            answer = self._callback(text)
++        else:
++            for key, answers in self._pending:
++                if answers and key in text:
++                    answer = answers.pop(0)
++                    break
++
++        if answer is None:
++            return None
++
++        # Same as for a line that is read from the input stream.
++        return answer.rstrip("\r\n")
++
++    def unused(self) -> list[str]:
++        """Return the keys of the mapping that still have at least one
++        answer left, in the iteration order of the mapping. This is always
++        empty for a callable.
++        """
++        return [key for key, answers in self._pending if answers]
++
++
+ class Result:
+     """Holds the captured result of an invoked CLI script.
+ 
+@@ -241,6 +330,13 @@ class Result:
+     :param exception: The exception that happened if one did.
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
++    :param unused_responses: The keys of the ``responses`` mapping passed to
++        :meth:`CliRunner.invoke` that still had at least one unconsumed answer
++        when the invocation ended, in the iteration order of the mapping. It
++        is stored as a list, which is empty if no mapping was passed.
++
++    .. versionchanged:: 8.6.0
++        Added ``unused_responses``.
+ 
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+@@ -258,6 +354,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    unused_responses: list[str]
+ 
+     def __init__(
+         self,
+@@ -269,6 +366,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        unused_responses: cabc.Iterable[str] | None = None,
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +376,9 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.unused_responses = (
++            [] if unused_responses is None else list(unused_responses)
++        )
+ 
+     @property
+     def output(self) -> str:
+@@ -400,6 +501,9 @@ class CliRunner:
+         input: str | bytes | t.IO[t.Any] | None = None,
+         env: cabc.Mapping[str, str | None] | None = None,
+         color: bool = False,
++        responses: cabc.Mapping[str, str | cabc.Sequence[str]]
++        | cabc.Callable[[str], str | None]
++        | None = None,
+     ) -> cabc.Generator[tuple[io.BytesIO, io.BytesIO, io.BytesIO]]:
+         """A context manager that sets up the isolation for invoking of a
+         command line tool.  This sets up `<stdin>` with the given input data
+@@ -413,6 +517,17 @@ class CliRunner:
+         :param env: the environment overrides as dictionary.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param responses: scripted answers for :func:`~click.prompt` and
++            :func:`~click.confirm`, looked up by prompt text. Either a
++            mapping from a substring of the prompt text to one answer or
++            a list of answers, or a callable that takes the prompt text
++            and returns the answer or ``None``. A prompt without an answer
++            reads the next line of ``input``. See :meth:`invoke` for the
++            details. Invalid values raise :exc:`TypeError` when the
++            context is entered.
++
++        .. versionchanged:: 8.6.0
++            Added the ``responses`` parameter.
+ 
+         .. versionadded:: 8.2
+             An additional output stream is returned, which is a mix of
+@@ -428,6 +543,15 @@ class CliRunner:
+         .. versionchanged:: 4.0
+             Added the ``color`` parameter.
+         """
++        # Validate the scripted answers before any global state is replaced,
++        # so that invalid ``responses`` raise with nothing to restore.
++        # ``invoke`` passes the script it already validated, to report what
++        # is left of it when the invocation ends.
++        if isinstance(responses, _PromptResponses):
++            scripted = responses
++        else:
++            scripted = _PromptResponses(responses)
++
+         bytes_input = make_input_stream(input, self.charset)
+         echo_input = None
+ 
+@@ -470,13 +594,24 @@ class CliRunner:
+             errors="backslashreplace",
+         )
+ 
+-        @_pause_echo(echo_input)  # type: ignore
+-        def visible_input(prompt: str | None = None) -> str:
+-            sys.stdout.write(prompt or "")
++        def read_answer(prompt: str | None) -> str:
++            # A scripted answer takes the place of a line of input and
++            # consumes nothing from the input stream. Without one the
++            # prompt reads the next line, as it does without ``responses``.
++            val = scripted(prompt or "")
++
++            if val is not None:
++                return val
++
+             try:
+-                val = next(text_input).rstrip("\r\n")
++                return next(text_input).rstrip("\r\n")
+             except StopIteration as e:
+                 raise EOFError() from e
++
++        @_pause_echo(echo_input)  # type: ignore
++        def visible_input(prompt: str | None = None) -> str:
++            sys.stdout.write(prompt or "")
++            val = read_answer(prompt)
+             sys.stdout.write(f"{val}\n")
+             sys.stdout.flush()
+             return val
+@@ -485,10 +620,7 @@ class CliRunner:
+         def hidden_input(prompt: str | None = None) -> str:
+             sys.stdout.write(f"{prompt or ''}\n")
+             sys.stdout.flush()
+-            try:
+-                return next(text_input).rstrip("\r\n")
+-            except StopIteration as e:
+-                raise EOFError() from e
++            return read_answer(prompt)
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def _getchar(echo: bool) -> str:
+@@ -600,6 +732,9 @@ class CliRunner:
+         env: cabc.Mapping[str, str | None] | None = None,
+         catch_exceptions: bool | None = None,
+         color: bool = False,
++        responses: cabc.Mapping[str, str | cabc.Sequence[str]]
++        | cabc.Callable[[str], str | None]
++        | None = None,
+         **extra: t.Any,
+     ) -> Result:
+         """Invokes a command in an isolated environment.  The arguments are
+@@ -609,6 +744,34 @@ class CliRunner:
+ 
+         This returns a :class:`Result` object.
+ 
++        Prompts can be answered by their text with ``responses``, instead
++        of by line order with ``input``. A prompt is every single request
++        for a line made by :func:`~click.prompt` or :func:`~click.confirm`,
++        called directly or through an option. Each retry and each
++        confirmation prompt counts separately. The prompt text is the
++        complete string the prompt writes, such as ``"Name: "``,
++        ``"Size [M]: "`` or ``"Continue? [y/N]: "``. It contains ANSI style
++        codes only if ``color`` is enabled.
++
++        -   A mapping maps a substring of the prompt text to one answer, or
++            to a list of answers that are consumed front to back. For each
++            prompt the entries are tried in the order of the mapping. The
++            first entry whose key is in the prompt text, compared case
++            sensitively, and that has an answer left supplies its next
++            answer. The mapping and its lists are not modified.
++        -   A callable is called once for each prompt with the prompt text.
++            It returns the answer, or ``None`` if it has none.
++
++        Trailing line breaks are stripped from an answer, and an empty
++        string is an empty line. An answer is written to the output the
++        same way as a line read from ``input``: a visible prompt shows it
++        after the prompt text, a hidden prompt does not show it. A prompt
++        without an answer reads the next line of ``input``.
++
++        The keys of a mapping that still have answers left when the
++        invocation ends are listed in the ``unused_responses`` attribute of
++        the :class:`Result`, to check that every scripted prompt was shown.
++
+         :param cli: the command to invoke
+         :param args: the arguments to invoke. It may be given as an iterable
+                      or a string. When given as string it will be interpreted
+@@ -622,6 +785,18 @@ class CliRunner:
+         :param extra: the keyword arguments to pass to :meth:`main`.
+         :param color: whether the output should contain color codes. The
+                       application can still override this explicitly.
++        :param responses: scripted answers for prompts, as a mapping from a
++            substring of the prompt text to one answer or a list of answers,
++            or as a callable that takes the prompt text. It is not passed
++            to :meth:`main`. Anything else, or a mapping with a value that
++            is not a string or a list or tuple of strings, raises
++            :exc:`TypeError` before the command runs.
++
++        .. versionchanged:: 8.6.0
++            Added the ``responses`` parameter. A keyword argument with this
++            name is used by the runner and is no longer passed to
++            :meth:`main` with the other ``extra`` keyword arguments. The
++            result object has the ``unused_responses`` attribute.
+ 
+         .. versionadded:: 8.2
+             The result object has the ``output_bytes`` attribute with
+@@ -649,6 +824,11 @@ class CliRunner:
+         if catch_exceptions is None:
+             catch_exceptions = self.catch_exceptions
+ 
++        # Validate and copy the scripted answers first. Invalid ``responses``
++        # raise here, before fd capture starts and before isolation replaces
++        # the standard streams, so there is nothing to restore.
++        scripted = _PromptResponses(responses) if responses is not None else None
++
+         # Set up fd capture before isolation replaces sys.stdout and sys.stderr.
+         cap_out: _FDCapture | None = None
+         cap_err: _FDCapture | None = None
+@@ -662,7 +842,17 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
+-        with self.isolation(input=input, env=env, color=color) as outstreams:
++        # ``responses`` is only passed on when it is used, so that a subclass
++        # overriding ``isolation`` without the parameter keeps working for
++        # invocations that do not script any answers.
++        if scripted is None:
++            isolation = self.isolation(input=input, env=env, color=color)
++        else:
++            isolation = self.isolation(
++                input=input, env=env, color=color, responses=scripted
++            )
++
++        with isolation as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+             # while fd 1/2 are redirected to the capture tmpfile.
+@@ -735,6 +925,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            unused_responses=scripted.unused() if scripted is not None else None,
+         )
+ 
+     @contextlib.contextmanager

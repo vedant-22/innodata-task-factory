@@ -1,0 +1,226 @@
+{
+  "g15": {
+    "nop": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "oracle": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "g8": {
+    "lint": {
+      "clean": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    "passed": true,
+    "runs": [
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-1/2026-12-06__13-51-59/click-pluggable-help-page__Y83bQSp/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 77.3
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-2/2026-12-06__13-53-10/click-pluggable-help-page__3TiBAfW/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 70.6
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-arm64-3/2026-12-06__13-54-20/click-pluggable-help-page__yH8ikKv/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 84.8
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 28,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-1/2026-12-06__13-55-44/click-pluggable-help-page__c7C4SGz/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 69.1
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 28,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-2/2026-12-06__13-56-50/click-pluggable-help-page__fiRTRxk/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 66.5
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 28,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-arm64-3/2026-12-06__13-57-57/click-pluggable-help-page__j4JHHXu/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 91.6
+      },
+      {
+        "agent": "nop",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/nop-amd64-1/2026-12-06__14-00-06/click-pluggable-help-page__achFyfM/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 148.1
+      },
+      {
+        "agent": "oracle",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 28,
+          "feature_total": 28,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-pluggable-help-page/harbor/oracle-amd64-1/2026-12-06__14-02-37/click-pluggable-help-page__6EAX3WX/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 142.1
+      }
+    ]
+  },
+  "parity": {
+    "fast": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "harbor": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "ok": true
+  },
+  "runner_sha_ok": true,
+  "valid": true
+}

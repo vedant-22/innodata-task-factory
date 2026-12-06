@@ -1,0 +1,265 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e04d1cd 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2206,6 +2206,11 @@ def _check_iter(value: cabc.Iterable[V]) -> cabc.Iterator[V]:
+     return iter(value)
+ 
+ 
++# The collection classes a multi-value parameter can deliver its values in.
++# See the ``container`` argument of :class:`Parameter`.
++_CONTAINER_TYPES: tuple[type[t.Any], ...] = (tuple, list, set, frozenset)
++
++
+ class Parameter(ABC):
+     r"""A parameter to a command comes in two versions: they are either
+     :class:`Option`\s or :class:`Argument`\s.  Other subclasses are currently
+@@ -2255,6 +2260,19 @@ class Parameter(ABC):
+                         cannot be required, a ValueError will be raised otherwise.
+     :param help: the help string. It is dedented and get a deprecated label if
+         appropriate.
++    :param container: the collection class the values of a multi-value
++        parameter (``multiple=True`` or ``nargs=-1``) are delivered in. One of
++        ``tuple``, ``list``, ``set`` or ``frozenset``, and it must be passed by
++        keyword. Values are converted per item first, whatever source they
++        come from, so a ``set`` or ``frozenset`` drops the values that are
++        equal after conversion. Only the outer collection is affected: with
++        ``multiple=True`` and ``nargs>1``, each item stays a tuple. With a
++        container, a ``set`` or ``frozenset`` default is also used to infer
++        the item type and is shown sorted in the help page. ``None``, the
++        default, keeps the tuple.
++
++    .. versionchanged:: 8.6.0
++        Added the ``container`` parameter.
+ 
+     .. versionchanged:: 8.5.1
+         New ``help`` parameter to replace the one from :class:`Option` and
+@@ -2324,6 +2342,13 @@ class Parameter(ABC):
+     )
+     deprecated: bool | str
+     help: str | None
++    container: (
++        type[tuple[t.Any, ...]]
++        | type[list[t.Any]]
++        | type[set[t.Any]]
++        | type[frozenset[t.Any]]
++        | None
++    )
+ 
+     def __init__(
+         self,
+@@ -2352,11 +2377,36 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        *,
++        container: type[tuple[t.Any, ...]]
++        | type[list[t.Any]]
++        | type[set[t.Any]]
++        | type[frozenset[t.Any]]
++        | None = None,
+     ) -> None:
++        # Only the exact builtin classes are accepted: no subclass, no other
++        # collection and no instance. Compare by identity so that an arbitrary
++        # object is never hashed or asked for equality.
++        if container is not None and not any(
++            container is container_type for container_type in _CONTAINER_TYPES
++        ):
++            raise TypeError("'container' must be tuple, list, set, or frozenset.")
++
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+         )
+-        self.type: types.ParamType[t.Any] = types.convert_type(type, default)
++
++        if (
++            type is None
++            and container is not None
++            and isinstance(default, (set, frozenset))
++        ):
++            # ``convert_type`` does not look inside a set default. With a
++            # container, the set is a collection of items like a list is, so
++            # the item type is inferred from its elements.
++            self.type: types.ParamType[t.Any] = types._guess_set_item_type(default)
++        else:
++            self.type = types.convert_type(type, default)
+ 
+         # Default nargs to what the type tells us if we have that
+         # information available.
+@@ -2366,10 +2416,18 @@ class Parameter(ABC):
+             else:
+                 nargs = 1
+ 
++        # A container collects the values of a parameter that takes any number
++        # of them. A fixed ``nargs`` without ``multiple`` stays a tuple.
++        if container is not None and not multiple and nargs != -1:
++            raise TypeError(
++                "'container' is only valid with 'multiple=True' or 'nargs=-1'."
++            )
++
+         self.required = required
+         self.callback = callback
+         self.nargs = nargs
+         self.multiple = multiple
++        self.container = container
+         self.expose_value = expose_value
+         self.default = default
+         # Whether the user passed ``default`` explicitly to the constructor. Captured
+@@ -2566,10 +2624,23 @@ class Parameter(ABC):
+     def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
+         """Convert and validate a value against the parameter's
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.
++
++        The converted values of a multi-value parameter are collected in its
++        :attr:`container`, or in a tuple if it has none.
++
++        .. versionchanged:: 8.6.0
++            Multi-value parameters return their :attr:`container` if it is set.
+         """
++        # The collection a multi-value parameter delivers its values in. Only
++        # the outermost collection uses it: with ``multiple`` and ``nargs``
++        # combined, each item stays a tuple.
++        container: t.Callable[..., t.Any] = (
++            tuple if self.container is None else self.container
++        )
++
+         if value is None:
+             if self.multiple or self.nargs == -1:
+-                return ()
++                return container()
+             else:
+                 return value
+ 
+@@ -2592,9 +2663,10 @@ class Parameter(ABC):
+                 return self.type(value, param=self, ctx=ctx)
+ 
+         elif self.nargs == -1:
++            collect: t.Callable[..., t.Any] = tuple if self.multiple else container
+ 
+-            def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+-                return tuple(self.type(x, self, ctx) for x in check_iter(value))
++            def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...] or container
++                return collect(self.type(x, self, ctx) for x in check_iter(value))
+ 
+         else:  # nargs > 1
+ 
+@@ -2615,7 +2687,7 @@ class Parameter(ABC):
+                 return tuple(self.type(x, self, ctx) for x in value)
+ 
+         if self.multiple:
+-            return tuple(convert(x) for x in check_iter(value))
++            return container(convert(x) for x in check_iter(value))
+ 
+         return convert(value)
+ 
+@@ -2625,7 +2697,8 @@ class Parameter(ABC):
+         - it is :attr:`UNSET`,
+         - or if it is an empty sequence while the parameter is suppose to have
+           non-single value (i.e. :attr:`nargs` is not ``1`` or :attr:`multiple` is
+-          set).
++          set),
++        - or if it is an empty instance of the parameter's :attr:`container`.
+ 
+         :meta private:
+         """
+@@ -2635,6 +2708,15 @@ class Parameter(ABC):
+         if (self.nargs != 1 or self.multiple) and value == ():
+             return True
+ 
++        # A container is only set on multi-value parameters. Its empty instance
++        # stands for "no value", like the empty tuple above.
++        if (
++            self.container is not None
++            and isinstance(value, self.container)
++            and len(value) == 0
++        ):
++            return True
++
+         return False
+ 
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+@@ -2657,7 +2739,7 @@ class Parameter(ABC):
+         # which `value_is_missing` would not detect.
+         if value is UNSET:
+             if self.multiple or self.nargs == -1:
+-                value = ()
++                value = () if self.container is None else self.container()
+         else:
+             value = self.type_cast_value(ctx, value)
+ 
+@@ -2924,7 +3006,8 @@ class Option(Parameter):
+     :param multiple: if this is set to `True` then the argument is accepted
+                      multiple times and recorded.  This is similar to ``nargs``
+                      in how it works but supports arbitrary number of
+-                     arguments.
++                     arguments.  The values are recorded in a tuple, or in
++                     the ``container`` described in :class:`Parameter`.
+     :param count: this flag makes an option increment an integer.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+@@ -3468,6 +3551,19 @@ class Option(Parameter):
+                 default_string = f"({self.show_default})"
+             elif isinstance(default_value, (list, tuple)):
+                 default_string = ", ".join(str(d) for d in default_value)
++            elif self.container is not None and isinstance(
++                default_value, (set, frozenset)
++            ):
++                # With a container, a set default is a collection of items like
++                # a list is. A set has no order of its own, so it is sorted to
++                # keep the help page stable. Elements that cannot be compared
++                # with each other are ordered by their string form instead.
++                try:
++                    default_items = sorted(default_value)
++                except TypeError:
++                    default_items = sorted(default_value, key=str)
++
++                default_string = ", ".join(str(d) for d in default_items)
+             elif isinstance(default_value, enum.Enum):
+                 default_string = default_value.name
+             elif inspect.isfunction(default_value):
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..041c9f3 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1343,6 +1343,41 @@ def _guess_type(
+     return type(item)
+ 
+ 
++def _guess_set_item_type(default: set[t.Any] | frozenset[t.Any]) -> ParamType[t.Any]:
++    """Infer the item type of a multi-value parameter from a ``set`` or
++    ``frozenset`` *default*.
++
++    A set has no first item to look at, so all its elements are inspected.
++    They must all be of the exact same class (subclasses do not match), and
++    that class must be ``str``, ``int``, ``float`` or ``bool``. Everything
++    else (an empty set, mixed classes, tuples, any other class) falls back to
++    :data:`STRING`.
++
++    Only parameters that opt in with ``container`` use this.
++    :func:`convert_type` keeps treating a set default as an opaque value.
++    """
++    item_types = [type(item) for item in default]
++
++    if not item_types:
++        return STRING
++
++    item_type = item_types[0]
++
++    if any(other is not item_type for other in item_types):
++        return STRING
++
++    if item_type is int:
++        return INT
++
++    if item_type is float:
++        return FLOAT
++
++    if item_type is bool:
++        return BOOL
++
++    return STRING
++
++
+ @t.overload
+ def convert_type(ty: None, default: None = None) -> StringParamType: ...
+ @t.overload

@@ -1,0 +1,267 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                                 [100%]
+=================================== FAILURES ===================================
+________________ test_context_constructor_accepts_defer_prompts ________________
+tests/test_defer_prompts_context_setting.py:26: in test_context_constructor_accepts_defer_prompts
+    assert click.Context(cmd).defer_prompts is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'defer_prompts'
+______ test_defer_prompts_accepted_wherever_context_settings_are[Command] ______
+tests/test_defer_prompts_context_setting.py:79: in test_defer_prompts_accepted_wherever_context_settings_are
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_______ test_defer_prompts_accepted_wherever_context_settings_are[Group] _______
+tests/test_defer_prompts_context_setting.py:79: in test_defer_prompts_accepted_wherever_context_settings_are
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_ test_defer_prompts_accepted_wherever_context_settings_are[command_decorator] _
+tests/test_defer_prompts_context_setting.py:79: in test_defer_prompts_accepted_wherever_context_settings_are
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+__ test_defer_prompts_accepted_wherever_context_settings_are[group_decorator] __
+tests/test_defer_prompts_context_setting.py:79: in test_defer_prompts_accepted_wherever_context_settings_are
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+___ test_defer_prompts_accepted_wherever_context_settings_are[make_context] ____
+tests/test_defer_prompts_context_setting.py:68: in test_defer_prompts_accepted_wherever_context_settings_are
+    ctx = cli.make_context("cli", [], defer_prompts=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'
+_______ test_defer_prompts_accepted_wherever_context_settings_are[main] ________
+tests/test_defer_prompts_context_setting.py:73: in test_defer_prompts_accepted_wherever_context_settings_are
+    cli.main([], prog_name="cli", standalone_mode=False, defer_prompts=True)
+src/click/core.py:1559: in main
+    with self.make_context(prog_name, args, **extra) as ctx:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'
+______ test_defer_prompts_accepted_wherever_context_settings_are[invoke] _______
+tests/test_defer_prompts_context_setting.py:76: in test_defer_prompts_accepted_wherever_context_settings_are
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+__________________ test_child_context_inherits_defer_prompts ___________________
+tests/test_defer_prompts_context_setting.py:91: in test_child_context_inherits_defer_prompts
+    parent = click.Context(group, defer_prompts=parent_value)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'
+_____________ test_missing_required_option_and_password_prompt[on] _____________
+tests/test_defer_prompts_context_setting.py:130: in test_missing_required_option_and_password_prompt
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_______ test_missing_required_option_and_password_prompt[settings_false] _______
+tests/test_defer_prompts_context_setting.py:130: in test_missing_required_option_and_password_prompt
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+________ test_missing_required_option_and_password_prompt[invoke_false] ________
+tests/test_defer_prompts_context_setting.py:130: in test_missing_required_option_and_password_prompt
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+___________ test_missing_required_option_and_password_prompt[absent] ___________
+tests/test_defer_prompts_context_setting.py:138: in test_missing_required_option_and_password_prompt
+    assert click.Context(cli).defer_prompts is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Context' object has no attribute 'defer_prompts'
+_________________________ test_three_tier_example[on] __________________________
+tests/test_defer_prompts_context_setting.py:175: in test_three_tier_example
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_________________________ test_three_tier_example[off] _________________________
+tests/test_defer_prompts_context_setting.py:175: in test_three_tier_example
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_________________________ test_order_inside_each_tier __________________________
+tests/test_defer_prompts_context_setting.py:206: in test_order_inside_each_tier
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+________ test_option_that_does_not_prompt_is_not_deferred[command_line] ________
+tests/test_defer_prompts_context_setting.py:243: in test_option_that_does_not_prompt_is_not_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+____ test_option_that_does_not_prompt_is_not_deferred[prompt_not_required] _____
+tests/test_defer_prompts_context_setting.py:243: in test_option_that_does_not_prompt_is_not_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_____ test_option_that_does_not_prompt_is_not_deferred[resilient_parsing] ______
+tests/test_defer_prompts_context_setting.py:236: in test_option_that_does_not_prompt_is_not_deferred
+    cli.make_context("cli", [], resilient_parsing=True)
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'defer_prompts'
+_______________ test_bare_flag_prompt_is_deferred[missing_name] ________________
+tests/test_defer_prompts_context_setting.py:270: in test_bare_flag_prompt_is_deferred
+    assert result.exit_code == exit_code
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+________________ test_bare_flag_prompt_is_deferred[name_given] _________________
+tests/test_defer_prompts_context_setting.py:270: in test_bare_flag_prompt_is_deferred
+    assert result.exit_code == exit_code
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+______________ test_bare_flag_options_come_first_in_deferred_tier ______________
+tests/test_defer_prompts_context_setting.py:286: in test_bare_flag_options_come_first_in_deferred_tier
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+____________________ test_eager_prompt_keeps_eager_position ____________________
+tests/test_defer_prompts_context_setting.py:302: in test_eager_prompt_keeps_eager_position
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+__ test_failing_callback_reported_before_deferred_option_is_touched[default] ___
+tests/test_defer_prompts_context_setting.py:335: in test_failing_callback_reported_before_deferred_option_is_touched
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_ test_failing_callback_reported_before_deferred_option_is_touched[default_map] _
+tests/test_defer_prompts_context_setting.py:335: in test_failing_callback_reported_before_deferred_option_is_touched
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+___________ test_env_supplied_prompt_option_is_not_deferred[envvar] ____________
+tests/test_defer_prompts_context_setting.py:372: in test_env_supplied_prompt_option_is_not_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_____ test_env_supplied_prompt_option_is_not_deferred[auto_envvar_prefix] ______
+tests/test_defer_prompts_context_setting.py:372: in test_env_supplied_prompt_option_is_not_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+________ test_env_value_decides_whether_prompt_option_is_deferred[set] _________
+tests/test_defer_prompts_context_setting.py:407: in test_env_value_decides_whether_prompt_option_is_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_______ test_env_value_decides_whether_prompt_option_is_deferred[empty] ________
+tests/test_defer_prompts_context_setting.py:407: in test_env_value_decides_whether_prompt_option_is_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_______ test_env_value_decides_whether_prompt_option_is_deferred[unset] ________
+tests/test_defer_prompts_context_setting.py:407: in test_env_value_decides_whether_prompt_option_is_deferred
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_________________ test_bad_envvar_value_reported_before_prompt _________________
+tests/test_defer_prompts_context_setting.py:427: in test_bad_envvar_value_reported_before_prompt
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+____________ test_default_map_entry_still_prompts_in_deferred_tier _____________
+tests/test_defer_prompts_context_setting.py:451: in test_default_map_entry_still_prompts_in_deferred_tier
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+______________ test_bad_default_map_value_reported_before_prompt _______________
+tests/test_defer_prompts_context_setting.py:467: in test_bad_default_map_value_reported_before_prompt
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_________ test_deferred_default_and_callback_see_later_params[default] _________
+tests/test_defer_prompts_context_setting.py:505: in test_deferred_default_and_callback_see_later_params
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+_________ test_deferred_default_and_callback_see_later_params[envvar] __________
+tests/test_defer_prompts_context_setting.py:505: in test_deferred_default_and_callback_see_later_params
+    assert result.exit_code == 0, result.output
+E   AssertionError: 
+E   assert 1 == 0
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+__________________ test_group_setting_inherited_by_subcommand __________________
+tests/test_defer_prompts_context_setting.py:534: in test_group_setting_inherited_by_subcommand
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+__________________ test_subcommand_false_overrides_group_true __________________
+tests/test_defer_prompts_context_setting.py:562: in test_subcommand_false_overrides_group_true
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result TypeError("Context.__init__() got an unexpected keyword argument 'defer_prompts'")>.exit_code
+____________________ test_subcommand_true_under_plain_group ____________________
+tests/test_defer_prompts_context_setting.py:592: in test_subcommand_true_under_plain_group
+    assert result.exit_code == 2
+E   assert 1 == 2
+E    +  where 1 = <Result AttributeError("'Context' object has no attribute 'defer_prompts'")>.exit_code
+______________________________ test_b92fe7c712348 ______________________________
+tests/test_s92fe7c712348.py:6: in test_b92fe7c712348
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_defer_prompts_context_setting.py::test_context_constructor_accepts_defer_prompts
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[Command]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[Group]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[command_decorator]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[group_decorator]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[make_context]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[main]
+FAILED tests/test_defer_prompts_context_setting.py::test_defer_prompts_accepted_wherever_context_settings_are[invoke]
+FAILED tests/test_defer_prompts_context_setting.py::test_child_context_inherits_defer_prompts
+FAILED tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[on]
+FAILED tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[settings_false]
+FAILED tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[invoke_false]
+FAILED tests/test_defer_prompts_context_setting.py::test_missing_required_option_and_password_prompt[absent]
+FAILED tests/test_defer_prompts_context_setting.py::test_three_tier_example[on]
+FAILED tests/test_defer_prompts_context_setting.py::test_three_tier_example[off]
+FAILED tests/test_defer_prompts_context_setting.py::test_order_inside_each_tier
+FAILED tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[command_line]
+FAILED tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[prompt_not_required]
+FAILED tests/test_defer_prompts_context_setting.py::test_option_that_does_not_prompt_is_not_deferred[resilient_parsing]
+FAILED tests/test_defer_prompts_context_setting.py::test_bare_flag_prompt_is_deferred[missing_name]
+FAILED tests/test_defer_prompts_context_setting.py::test_bare_flag_prompt_is_deferred[name_given]
+FAILED tests/test_defer_prompts_context_setting.py::test_bare_flag_options_come_first_in_deferred_tier
+FAILED tests/test_defer_prompts_context_setting.py::test_eager_prompt_keeps_eager_position
+FAILED tests/test_defer_prompts_context_setting.py::test_failing_callback_reported_before_deferred_option_is_touched[default]
+FAILED tests/test_defer_prompts_context_setting.py::test_failing_callback_reported_before_deferred_option_is_touched[default_map]
+FAILED tests/test_defer_prompts_context_setting.py::test_env_supplied_prompt_option_is_not_deferred[envvar]
+FAILED tests/test_defer_prompts_context_setting.py::test_env_supplied_prompt_option_is_not_deferred[auto_envvar_prefix]
+FAILED tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[set]
+FAILED tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[empty]
+FAILED tests/test_defer_prompts_context_setting.py::test_env_value_decides_whether_prompt_option_is_deferred[unset]
+FAILED tests/test_defer_prompts_context_setting.py::test_bad_envvar_value_reported_before_prompt
+FAILED tests/test_defer_prompts_context_setting.py::test_default_map_entry_still_prompts_in_deferred_tier
+FAILED tests/test_defer_prompts_context_setting.py::test_bad_default_map_value_reported_before_prompt
+FAILED tests/test_defer_prompts_context_setting.py::test_deferred_default_and_callback_see_later_params[default]
+FAILED tests/test_defer_prompts_context_setting.py::test_deferred_default_and_callback_see_later_params[envvar]
+FAILED tests/test_defer_prompts_context_setting.py::test_group_setting_inherited_by_subcommand
+FAILED tests/test_defer_prompts_context_setting.py::test_subcommand_false_overrides_group_true
+FAILED tests/test_defer_prompts_context_setting.py::test_subcommand_true_under_plain_group
+FAILED tests/test_s92fe7c712348.py::test_b92fe7c712348 - assert False
+39 failed, 1 passed in 0.27s

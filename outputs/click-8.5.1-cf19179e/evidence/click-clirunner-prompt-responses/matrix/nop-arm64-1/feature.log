@@ -1,0 +1,360 @@
+FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF.F                            [100%]
+=================================== FAILURES ===================================
+___ test_mapping_answers_prompts_by_substring_of_prompt_text[string-values] ____
+tests/test_clirunner_prompt_responses.py:85: in test_mapping_answers_prompts_by_substring_of_prompt_text
+    assert result.exception is None
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'responses'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'responses'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'responses'")>.exception
+___ test_mapping_answers_prompts_by_substring_of_prompt_text[one-item-lists] ___
+tests/test_clirunner_prompt_responses.py:85: in test_mapping_answers_prompts_by_substring_of_prompt_text
+    assert result.exception is None
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'responses'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'responses'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'responses'")>.exception
+__________ test_responses_keyword_not_forwarded_but_other_extras_are ___________
+tests/test_clirunner_prompt_responses.py:108: in test_responses_keyword_not_forwarded_but_other_extras_are
+    assert result.exception is None
+E   assert TypeError("Context.__init__() got an unexpected keyword argument 'responses'") is None
+E    +  where TypeError("Context.__init__() got an unexpected keyword argument 'responses'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'responses'")>.exception
+____________ test_answers_consumed_front_to_back_on_reprompt[list] _____________
+tests/test_clirunner_prompt_responses.py:132: in test_answers_consumed_front_to_back_on_reprompt
+    assert result.output == (
+E   AssertionError: assert '' == 'Age: abc\nEr... 42\nage=42\n'
+E     
+E     - Age: abc
+E     - Error: 'abc' is not a valid integer.
+E     - Age: 42
+E     - age=42
+____________ test_answers_consumed_front_to_back_on_reprompt[tuple] ____________
+tests/test_clirunner_prompt_responses.py:132: in test_answers_consumed_front_to_back_on_reprompt
+    assert result.output == (
+E   AssertionError: assert '' == 'Age: abc\nEr... 42\nage=42\n'
+E     
+E     - Age: abc
+E     - Error: 'abc' is not a valid integer.
+E     - Age: 42
+E     - age=42
+___________ test_hidden_and_confirmation_prompts_matched_on_own_text ___________
+tests/test_clirunner_prompt_responses.py:155: in test_hidden_and_confirmation_prompts_matched_on_own_text
+    assert result.output == (
+E   AssertionError: assert '' == 'Password: \n...n: \npw=two\n'
+E     
+E     - Password: 
+E     - Repeat for confirmation: 
+E     - Error: The two entered values do not match.
+E     - Password: 
+E     - Repeat for confirmation: 
+E     - pw=two
+_________________ test_unanswered_prompt_reads_next_input_line _________________
+tests/test_clirunner_prompt_responses.py:173: in test_unanswered_prompt_reads_next_input_line
+    assert result.output == "First: A\nSecond: B\nThird: C\nABC\n"
+E   AssertionError: assert '' == 'First: A\nSe...ird: C\nABC\n'
+E     
+E     - First: A
+E     - Second: B
+E     - Third: C
+E     - ABC
+______________ test_unanswered_prompt_aborts_when_input_runs_out _______________
+tests/test_clirunner_prompt_responses.py:184: in test_unanswered_prompt_aborts_when_input_runs_out
+    assert isinstance(result.exception, SystemExit)
+E   assert False
+E    +  where False = isinstance(TypeError("Context.__init__() got an unexpected keyword argument 'responses'"), SystemExit)
+E    +    where TypeError("Context.__init__() got an unexpected keyword argument 'responses'") = <Result TypeError("Context.__init__() got an unexpected keyword argument 'responses'")>.exception
+___ test_entries_tried_in_order_skipping_exhausted_and_empty_key_matches_all ___
+tests/test_clirunner_prompt_responses.py:196: in test_entries_tried_in_order_skipping_exhausted_and_empty_key_matches_all
+    assert result.output == (
+E   AssertionError: assert '' == 'First name: ...ace, London\n'
+E     
+E     - First name: Ada
+E     - Last name: Lovelace
+E     - City: London
+E     - Ada Lovelace, London
+_____________ test_earlier_key_wins_and_matching_is_case_sensitive _____________
+tests/test_clirunner_prompt_responses.py:210: in test_earlier_key_wins_and_matching_is_case_sensitive
+    assert result.output == (
+E   AssertionError: assert '' == 'First name: ...ace, London\n'
+E     
+E     - First name: Ada
+E     - Last name: Lovelace
+E     - City: London
+E     - Ada Lovelace, London
+____ test_trailing_newlines_stripped_and_empty_answer_takes_default[plain] _____
+tests/test_clirunner_prompt_responses.py:232: in test_trailing_newlines_stripped_and_empty_answer_takes_default
+    assert result.output == "Name: Alice\nSize [M]: \nAlice M\n"
+E   AssertionError: assert '' == 'Name: Alice\...: \nAlice M\n'
+E     
+E     - Name: Alice
+E     - Size [M]: 
+E     - Alice M
+______ test_trailing_newlines_stripped_and_empty_answer_takes_default[lf] ______
+tests/test_clirunner_prompt_responses.py:232: in test_trailing_newlines_stripped_and_empty_answer_takes_default
+    assert result.output == "Name: Alice\nSize [M]: \nAlice M\n"
+E   AssertionError: assert '' == 'Name: Alice\...: \nAlice M\n'
+E     
+E     - Name: Alice
+E     - Size [M]: 
+E     - Alice M
+_____ test_trailing_newlines_stripped_and_empty_answer_takes_default[crlf] _____
+tests/test_clirunner_prompt_responses.py:232: in test_trailing_newlines_stripped_and_empty_answer_takes_default
+    assert result.output == "Name: Alice\nSize [M]: \nAlice M\n"
+E   AssertionError: assert '' == 'Name: Alice\...: \nAlice M\n'
+E     
+E     - Name: Alice
+E     - Size [M]: 
+E     - Alice M
+______ test_callable_responses_called_once_per_prompt_with_none_fallback _______
+tests/test_clirunner_prompt_responses.py:259: in test_callable_responses_called_once_per_prompt_with_none_fallback
+    assert seen == ["Favorite color (red, blue): ", "Size [M]: ", "Submit? [Y/n]: "]
+E   AssertionError: assert [] == ['Favorite co...mit? [Y/n]: ']
+E     
+E     Right contains 3 more items, first extra item: 'Favorite color (red, blue): '
+E     Use -v to get more diff
+_________ test_prompt_text_ansi_codes_follow_color_setting[color-off] __________
+tests/test_clirunner_prompt_responses.py:285: in test_prompt_text_ansi_codes_follow_color_setting
+    assert seen == [expected_text]
+E   AssertionError: assert [] == ['Name: ']
+E     
+E     Right contains one more item: 'Name: '
+E     Use -v to get more diff
+__________ test_prompt_text_ansi_codes_follow_color_setting[color-on] __________
+tests/test_clirunner_prompt_responses.py:285: in test_prompt_text_ansi_codes_follow_color_setting
+    assert seen == [expected_text]
+E   AssertionError: assert [] == ['\x1b[31mName\x1b[0m: ']
+E     
+E     Right contains one more item: '\x1b[31mName\x1b[0m: '
+E     Use -v to get more diff
+____ test_unused_responses_lists_leftover_keys_and_mapping_is_not_modified _____
+tests/test_clirunner_prompt_responses.py:311: in test_unused_responses_lists_leftover_keys_and_mapping_is_not_modified
+    assert first.output == expected
+E   AssertionError: assert '' == 'Name: Alice\...Alice is 42\n'
+E     
+E     - Name: Alice
+E     - Age: abc
+E     - Error: 'abc' is not a valid integer.
+E     - Age: 42
+E     - Alice is 42
+____________ test_unused_responses_empty_without_responses[omitted] ____________
+tests/test_clirunner_prompt_responses.py:338: in test_unused_responses_empty_without_responses
+    assert result.unused_responses == []
+           ^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'unused_responses'
+_____________ test_unused_responses_empty_without_responses[none] ______________
+tests/test_clirunner_prompt_responses.py:336: in test_unused_responses_empty_without_responses
+    assert result.output == "Name: Bob\nname=Bob\n"
+E   AssertionError: assert '' == 'Name: Bob\nname=Bob\n'
+E     
+E     - Name: Bob
+E     - name=Bob
+___________ test_result_constructor_stores_unused_responses_as_list ____________
+tests/test_clirunner_prompt_responses.py:347: in test_result_constructor_stores_unused_responses_as_list
+    assert plain.unused_responses == []
+           ^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Result' object has no attribute 'unused_responses'
+_______ test_envvar_value_skips_prompt_and_answer_is_unused[envvar-set] ________
+tests/test_clirunner_prompt_responses.py:389: in test_envvar_value_skips_prompt_and_answer_is_unused
+    assert result.output == expected_output
+E   AssertionError: assert '' == 'name=Bob\n'
+E     
+E     - name=Bob
+______ test_envvar_value_skips_prompt_and_answer_is_unused[envvar-unset] _______
+tests/test_clirunner_prompt_responses.py:389: in test_envvar_value_skips_prompt_and_answer_is_unused
+    assert result.output == expected_output
+E   AssertionError: assert '' == 'Name: Alice\nname=Alice\n'
+E     
+E     - Name: Alice
+E     - name=Alice
+_________________ test_unused_reported_when_invocation_aborts __________________
+tests/test_clirunner_prompt_responses.py:408: in test_unused_reported_when_invocation_aborts
+    assert result.stdout == "Age: abc\nError: 'abc' is not a valid integer.\nAge: "
+E   AssertionError: assert '' == 'Age: abc\nEr...teger.\nAge: '
+E     
+E     - Age: abc
+E     - Error: 'abc' is not a valid integer.
+E     - Age:
+_______________ test_err_prompt_writes_scripted_answer_to_stderr _______________
+tests/test_clirunner_prompt_responses.py:424: in test_err_prompt_writes_scripted_answer_to_stderr
+    assert result.stderr == "Token: abc\n"
+E   AssertionError: assert '' == 'Token: abc\n'
+E     
+E     - Token: abc
+________________ test_isolation_answers_prompts_from_responses _________________
+tests/test_clirunner_prompt_responses.py:432: in test_isolation_answers_prompts_from_responses
+    with runner.isolation(responses={"Name": "Alice", "Sure": "y"}) as (
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.isolation() got an unexpected keyword argument 'responses'
+__________ test_isolation_falls_back_to_input_and_yields_byte_streams __________
+tests/test_clirunner_prompt_responses.py:450: in test_isolation_falls_back_to_input_and_yields_byte_streams
+    with runner.isolation(input="Bob\n", responses={"Sure": "y"}) as streams:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:301: in helper
+    return _GeneratorContextManager(func, args, kwds)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.12/contextlib.py:105: in __init__
+    self.gen = func(*args, **kwds)
+               ^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.isolation() got an unexpected keyword argument 'responses'
+_________ test_invoke_rejects_invalid_responses_before_running[string] _________
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_____ test_invoke_rejects_invalid_responses_before_running[list-of-pairs] ______
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______ test_invoke_rejects_invalid_responses_before_running[int-value] ________
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_____ test_invoke_rejects_invalid_responses_before_running[list-with-int] ______
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+_______ test_invoke_rejects_invalid_responses_before_running[none-value] _______
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+__ test_invoke_rejects_invalid_responses_before_running[later-tuple-with-int] __
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+___ test_invoke_rejects_invalid_responses_before_running[repr-formatted-key] ___
+tests/test_clirunner_prompt_responses.py:477: in test_invoke_rejects_invalid_responses_before_running
+    with pytest.raises(TypeError) as excinfo:
+         ^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'TypeError'>
+__________ test_isolation_rejects_invalid_responses_on_enter[string] ___________
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == "'responses' ...r a callable."
+E     
+E     - 'responses' must be a mapping or a callable.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+_______ test_isolation_rejects_invalid_responses_on_enter[list-of-pairs] _______
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == "'responses' ...r a callable."
+E     
+E     - 'responses' must be a mapping or a callable.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+_________ test_isolation_rejects_invalid_responses_on_enter[int-value] _________
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == 'The response...t of strings.'
+E     
+E     - The response for 'Age' must be a string or a list of strings.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+_______ test_isolation_rejects_invalid_responses_on_enter[list-with-int] _______
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == 'The response...t of strings.'
+E     
+E     - The response for 'Age' must be a string or a list of strings.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+________ test_isolation_rejects_invalid_responses_on_enter[none-value] _________
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == 'The response...t of strings.'
+E     
+E     - The response for 'Age' must be a string or a list of strings.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+___ test_isolation_rejects_invalid_responses_on_enter[later-tuple-with-int] ____
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == 'The response...t of strings.'
+E     
+E     - The response for 'Age' must be a string or a list of strings.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+____ test_isolation_rejects_invalid_responses_on_enter[repr-formatted-key] _____
+tests/test_clirunner_prompt_responses.py:502: in test_isolation_rejects_invalid_responses_on_enter
+    assert str(excinfo.value) == message
+E   assert "CliRunner.is...t 'responses'" == 'The response...t of strings.'
+E     
+E     - The response for "it's" must be a string or a list of strings.
+E     + CliRunner.isolation() got an unexpected keyword argument 'responses'
+_________________ test_callable_mapping_is_treated_as_mapping __________________
+tests/test_clirunner_prompt_responses.py:535: in test_callable_mapping_is_treated_as_mapping
+    assert result.output == "Name: Alice\ngot=Alice\n"
+E   AssertionError: assert '' == 'Name: Alice\ngot=Alice\n'
+E     
+E     - Name: Alice
+E     - got=Alice
+__________________ test_echo_stdin_shows_scripted_answer_once __________________
+tests/test_clirunner_prompt_responses.py:554: in test_echo_stdin_shows_scripted_answer_once
+    assert result.output == "Name: Alice\nCity: Paris\nAlice Paris\n"
+E   AssertionError: assert '' == 'Name: Alice\...Alice Paris\n'
+E     
+E     - Name: Alice
+E     - City: Paris
+E     - Alice Paris
+___________ test_hidden_confirm_and_unmatched_prompt_with_unused_key ___________
+tests/test_clirunner_prompt_responses.py:580: in test_hidden_confirm_and_unmatched_prompt_with_unused_key
+    assert result.output == (
+E   AssertionError: assert '' == 'User: bob\nP... bob:s3cret\n'
+E     
+E     - User: bob
+E     - Password: 
+E     - Repeat for confirmation: 
+E     - Save credentials? [y/N]: y
+E     - saved bob:s3cret
+______________________________ test_b168df4846e4f ______________________________
+tests/test_s168df4846e4f.py:6: in test_b168df4846e4f
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[string-values]
+FAILED tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[one-item-lists]
+FAILED tests/test_clirunner_prompt_responses.py::test_responses_keyword_not_forwarded_but_other_extras_are
+FAILED tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[list]
+FAILED tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[tuple]
+FAILED tests/test_clirunner_prompt_responses.py::test_hidden_and_confirmation_prompts_matched_on_own_text
+FAILED tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_reads_next_input_line
+FAILED tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_aborts_when_input_runs_out
+FAILED tests/test_clirunner_prompt_responses.py::test_entries_tried_in_order_skipping_exhausted_and_empty_key_matches_all
+FAILED tests/test_clirunner_prompt_responses.py::test_earlier_key_wins_and_matching_is_case_sensitive
+FAILED tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[plain]
+FAILED tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[lf]
+FAILED tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[crlf]
+FAILED tests/test_clirunner_prompt_responses.py::test_callable_responses_called_once_per_prompt_with_none_fallback
+FAILED tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-off]
+FAILED tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-on]
+FAILED tests/test_clirunner_prompt_responses.py::test_unused_responses_lists_leftover_keys_and_mapping_is_not_modified
+FAILED tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[omitted]
+FAILED tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[none]
+FAILED tests/test_clirunner_prompt_responses.py::test_result_constructor_stores_unused_responses_as_list
+FAILED tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-set]
+FAILED tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-unset]
+FAILED tests/test_clirunner_prompt_responses.py::test_unused_reported_when_invocation_aborts
+FAILED tests/test_clirunner_prompt_responses.py::test_err_prompt_writes_scripted_answer_to_stderr
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_answers_prompts_from_responses
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_falls_back_to_input_and_yields_byte_streams
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[string]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-of-pairs]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[int-value]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-with-int]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[none-value]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[later-tuple-with-int]
+FAILED tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[repr-formatted-key]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[string]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-of-pairs]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[int-value]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-with-int]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[none-value]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[later-tuple-with-int]
+FAILED tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[repr-formatted-key]
+FAILED tests/test_clirunner_prompt_responses.py::test_callable_mapping_is_treated_as_mapping
+FAILED tests/test_clirunner_prompt_responses.py::test_echo_stdin_shows_scripted_answer_once
+FAILED tests/test_clirunner_prompt_responses.py::test_hidden_confirm_and_unmatched_prompt_with_unused_key
+FAILED tests/test_s168df4846e4f.py::test_b168df4846e4f - assert False
+44 failed, 1 passed in 0.53s

@@ -1,0 +1,270 @@
+{
+  "active_minutes": 24.4,
+  "attempts": {
+    "implement": 1,
+    "route": 0,
+    "spec": 1,
+    "tests": 1
+  },
+  "base_failures": {
+    "tests/test_pluggable_help_page.py::test_base_page_delegates_each_section_to_the_command_in_order": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[group-help]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[group-no-args]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[nested-no-args]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[no-such-command]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-bad-value]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-help]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_base_page_renders_identically_to_default[sub-missing-arg]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_command_format_help_override_and_direct_format_calls": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_command_section_override_is_used_by_page": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_each_get_help_and_get_usage_call_builds_one_new_page": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_group_commands_listing_belongs_to_page_format_options": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_group_page_supplies_usage_line_above_errors_and_in_help": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_group_without_arguments_example": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_help_output_is_exactly_what_the_page_wrote": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[dict-class]": {
+      "class": "missing_surface",
+      "message": "AssertionError: Command\nassert \"Command.__in...'custom_help'\" == \"'custom_help...f 'HelpPage'.\"\n  \n  - 'custom_help' must be a subclass of 'HelpPage'.\n  + Command.__init__() got an unexpected keyword argument 'custom_help'",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[object-instance]": {
+      "class": "missing_surface",
+      "message": "AssertionError: Command\nassert \"Command.__in...'custom_help'\" == \"'custom_help...f 'HelpPage'.\"\n  \n  - 'custom_help' must be a subclass of 'HelpPage'.\n  + Command.__init__() got an unexpected keyword argument 'custom_help'",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_invalid_custom_help_is_rejected_at_construction[string]": {
+      "class": "missing_surface",
+      "message": "AssertionError: Command\nassert \"Command.__in...'custom_help'\" == \"'custom_help...f 'HelpPage'.\"\n  \n  - 'custom_help' must be a subclass of 'HelpPage'.\n  + Command.__init__() got an unexpected keyword argument 'custom_help'",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_keywords_are_stored_as_plain_attributes": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_nearest_context_with_page_class_wins": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_no_args_help_is_page_rendered[command]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_no_args_help_is_page_rendered[group]": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_page_class_is_resolved_at_render_time": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_page_receives_formatter_from_context": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_settings_are_merged_from_page_owner_down_to_rendered_command": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_subcommand_with_base_page_restores_default_layout": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_subcommand_without_own_page_uses_group_page_everywhere": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    },
+    "tests/test_pluggable_help_page.py::test_without_any_page_on_the_chain_output_is_unchanged": {
+      "class": "missing_surface",
+      "message": "AttributeError: HelpPage",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g3c3",
+  "counts": {
+    "f2p": 28,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "AttributeError: HelpPage",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "  Greet someone.\n\nUsage: cli [OPTIONS]\n\nOptions:\n  --name TEXT  Who to greet.\n  --help       Show this message and exit.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "  Greet someone.\n\nUsage: cli [OPTIONS]\n\nOptions:\n  --name TEXT  Who to greet.\n  --help       Show this message and exit.\n"
+      },
+      "title": "Reordered sections on a single command via --help"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: HelpPage",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 2,
+      "expected_output": "USAGE: cli greet\nTry 'cli greet --help' for help.\n\nError: Missing argument 'NAME'.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "USAGE: cli greet\nTry 'cli greet --help' for help.\n\nError: Missing argument 'NAME'.\n"
+      },
+      "title": "Group page and settings inherited by a subcommand for the usage line above an error"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: HelpPage",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "== Database (fancy) ==\nUsage: cli db migrate [OPTIONS]\n\nOptions:\n  --force  Overwrite.\n  --help   Show this message and exit.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "== Database (fancy) ==\nUsage: cli db migrate [OPTIONS]\n\nOptions:\n  --force  Overwrite.\n  --help   Show this message and exit.\n"
+      },
+      "title": "Settings merged along three levels, nearest command wins"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: HelpPage",
+        "exit_code": null,
+        "output": null
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 2,
+      "expected_output": "Run: cli <command>\n\n  Manage things.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  init    Create a project.\n  status  Show the status.\n\nSee the manual for more.\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 2,
+        "output": "Run: cli <command>\n\n  Manage things.\n\nOptions:\n  --help  Show this message and exit.\n\nCommands:\n  init    Create a project.\n  status  Show the status.\n\nSee the manual for more.\n"
+      },
+      "title": "Group called without arguments shows the page-rendered help"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "--help eager option output",
+        "usage line in UsageError output (ctx.get_usage)",
+        "no_args_is_help / NoArgsIsHelpError",
+        "group-to-subcommand inheritance through the context chain",
+        "Context.make_formatter / formatter_class / terminal_width",
+        "existing Command.format_* overrides"
+      ],
+      "interface_kind": "new class",
+      "mechanism": "new extension hook",
+      "predicted_phase": "rendering"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "class": [
+        "HelpPage"
+      ],
+      "kwarg": [
+        "Command.__init__(custom_help)",
+        "Command.__init__(custom_help_settings)"
+      ]
+    },
+    "interface_kind": "new class",
+    "mechanism": "new extension hook",
+    "phase": "rendering",
+    "phase_profile": {
+      "dispatch and lifecycle": 76,
+      "other": 1,
+      "rendering": 162
+    },
+    "task_kind": "additive",
+    "task_kind_declared": "additive"
+  },
+  "package_dir": "runs/click-cf19179e-s42-b1/packages/click-pluggable-help-page",
+  "quarantined": [],
+  "repair_calls": 0,
+  "routes": [],
+  "task_id": "click-pluggable-help-page"
+}

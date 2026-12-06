@@ -1,0 +1,135 @@
+uv run factory --repo adapters/click.yaml replay --set outputs/click-8.5.1-cf19179e/ 
+15:48:27 run click-cf19179e-m1 mode=replay factory=cc79eb0e86-54121d7c51
+15:49:48 S0 ingest  run 1/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  80.59s
+15:51:15 S0 ingest  run 2/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  87.82s
+15:52:34 S0 ingest  run 3/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  78.97s
+15:52:34 S0 ingest  G0 pass  {'passed': 2434, 'xfailed': 1, 'skipped': 24}  identical=True
+15:52:35 [m1-atomic-unchanged] start: Atomic file output that leaves the target untouched when the content did not change
+15:52:35 [m1-atomic-unchanged] S5 spec attempt 1: 12 requirements, G4 pass
+15:52:35 [m1-atomic-unchanged] S7 tests attempt 1: 46 cases, G6 pass
+15:52:35 [m1-atomic-unchanged] S6 implement attempt 1: 140 changed lines, G5 pass
+15:55:10 [m1-atomic-unchanged]     S8 base run 1: 0/46 feature passed, 154.4s
+15:57:35 [m1-atomic-unchanged]     S8 base run 2: 0/46 feature passed, 145.53s
+15:57:40 [m1-atomic-unchanged]     S8 base run 3: 0/46 feature passed, 4.73s
+15:57:44 [m1-atomic-unchanged]     S8 reference run 1: 46/46 feature passed, 4.33s
+15:57:53 [m1-atomic-unchanged]     S8 reference run 2: 46/46 feature passed, 8.36s
+15:58:01 [m1-atomic-unchanged]     S8 reference run 3: 46/46 feature passed, 8.56s
+15:58:12 [m1-atomic-unchanged] S8 round 1: f2p=46 p2p=2434 agree=True disagreements=0 examples_bad=[]
+15:58:12 [m1-atomic-unchanged] packaged click-atomic-skip-unchanged (dc416db9f416)
+15:58:12 done: 0 valid of 1; model calls this process 0, drift 0
+15:58:12 run click-cf19179e-s42-b1 mode=replay factory=cc79eb0e86-54121d7c51
+15:58:20 S0 ingest  run 1/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  8.09s
+15:58:29 S0 ingest  run 2/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  8.29s
+15:58:37 S0 ingest  run 3/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  8.39s
+15:58:37 S0 ingest  G0 pass  {'passed': 2434, 'xfailed': 1, 'skipped': 24}  identical=True
+15:58:37 S1 map: 74 issues, 16 usable as grounding
+15:58:37 S2 ideate parsing and conversion: 4 candidates
+15:58:37 S2 ideate errors and completion: 4 candidates
+15:58:37 S2 ideate rendering and introspection: 4 candidates
+15:58:37 S2 ideate value sources and command lifecycle: 4 candidates
+15:58:37 S2 ideate I/O and the test runner: 4 candidates
+15:58:41 S3 screen: 12 of 20 passed
+15:58:41 S4 select: ['g4c3', 'g5c3', 'g2c3', 'g1c2', 'g3c3'] spares ['g4c2', 'g5c2', 'g2c2'] checks {'distinct_mechanisms': 5, 'distinct_phases': 5, 'interface_kinds': 4, 'issue_grounded': 2, 'surface_union': ['CliRunner', 'callbacks', 'chaining', 'completion', 'context inheritance', 'default_map', 'envvar', 'error messages', 'help output', 'parameter source', 'prompt'], 'surfaces': {'g4c3': ['callbacks', 'completion'], 'g5c3': ['CliRunner', 'error messages', 'prompt'], 'g2c3': ['CliRunner', 'callbacks', 'chaining', 'context inheritance', 'default_map', 'envvar', 'error messages', 'parameter source', 'prompt'], 'g1c2': ['callbacks', 'default_map', 'envvar', 'help output'], 'g3c3': ['chaining', 'context inheritance', 'error messages', 'help output']}, 'violations': []}
+15:58:41 [g4c3] start: Per-position completion for multi-value parameters: `Tuple.shell_complete` and `Context.partial_values`
+15:58:41 [g4c3] S5 spec attempt 1: 12 requirements, G4 fail ["hints at files or internal functions: 'def cb('"]
+15:58:41 [g4c3] S5 spec attempt 2: 12 requirements, G4 pass
+15:58:41 [g4c3] S7 tests attempt 1: 45 cases, G6 pass
+15:58:42 [g4c3] S6 implement attempt 1: 183 changed lines, G5 pass
+15:58:43 [g5c3] start: Scripted prompt responses keyed on prompt text in CliRunner
+15:58:43 [g5c3] S5 spec attempt 1: 12 requirements, G4 pass
+15:58:43 [g5c3] S7 tests attempt 1: 30 cases, G6 pass
+15:58:44 [g5c3] S6 implement attempt 1: 207 changed lines, G5 pass
+15:58:45 [g2c3] start: `defer_prompts` context setting: prompt only after every non-interactive parameter has been processed
+15:58:45 [g2c3] S5 spec attempt 1: 12 requirements, G4 pass
+15:58:45 [g2c3] S7 tests attempt 1: 38 cases, G6 fail ['asserts help output without pinning terminal_width']
+15:58:45 [g2c3] S7 tests attempt 2: 38 cases, G6 pass
+15:58:46 [g2c3] S6 implement attempt 1: 97 changed lines, G5 pass
+15:58:51 [g4c3]     S8 base run 1: 0/54 feature passed, 8.84s
+15:58:55 [g5c3]     S8 base run 1: 0/42 feature passed, 11.01s
+15:58:59 [g2c3]     S8 base run 1: 0/38 feature passed, 13.2s
+15:59:08 [g4c3]     S8 base run 2: 0/54 feature passed, 17.08s
+15:59:12 [g5c3]     S8 base run 2: 0/42 feature passed, 17.18s
+15:59:16 [g2c3]     S8 base run 2: 0/38 feature passed, 17.29s
+15:59:54 [g4c3]     S8 base run 3: 0/54 feature passed, 46.0s
+15:59:58 [g5c3]     S8 base run 3: 0/42 feature passed, 45.73s
+16:00:02 [g2c3]     S8 base run 3: 0/38 feature passed, 45.5s
+16:00:39 [g4c3]     S8 reference run 1: 54/54 feature passed, 45.37s
+16:00:43 [g5c3]     S8 reference run 1: 42/42 feature passed, 45.41s
+16:00:47 [g2c3]     S8 reference run 1: 38/38 feature passed, 45.15s
+16:01:26 [g4c3]     S8 reference run 2: 54/54 feature passed, 46.99s
+16:01:30 [g5c3]     S8 reference run 2: 42/42 feature passed, 46.74s
+16:01:34 [g2c3]     S8 reference run 2: 38/38 feature passed, 47.05s
+16:02:12 [g4c3]     S8 reference run 3: 54/54 feature passed, 45.4s
+16:02:16 [g5c3]     S8 reference run 3: 42/42 feature passed, 45.49s
+16:02:20 [g2c3]     S8 reference run 3: 38/38 feature passed, 45.37s
+16:03:28 [g4c3] S8 round 1: f2p=54 p2p=2434 agree=False disagreements=0 examples_bad=[]
+16:03:28 [g4c3]   route round 1: spec=1 tests=0 patch=0
+16:03:28 [g4c3] S5 spec attempt 3: 12 requirements, G4 pass
+16:03:28 [g4c3] S7 tests attempt 2: 52 cases, G6 pass
+16:03:28 [g5c3] S8 round 1: f2p=42 p2p=2434 agree=False disagreements=0 examples_bad=[]
+16:03:28 [g5c3]   route round 1: spec=1 tests=0 patch=0
+16:03:28 [g5c3] S5 spec attempt 2: 12 requirements, G4 pass
+16:03:28 [g5c3] S7 tests attempt 2: 31 cases, G6 pass
+16:03:28 [g2c3] S8 round 1: f2p=38 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:03:28 [g4c3] S6 implement attempt 2: 205 changed lines, G5 pass
+16:03:29 [g2c3] packaged click-defer-prompts-context-setting (8fa43aa76f6d)
+16:03:29 [g1c2] start: container= for multi-value parameters: collect into list, set or frozenset
+16:03:29 [g1c2] S5 spec attempt 1: 12 requirements, G4 pass
+16:03:29 [g1c2] S7 tests attempt 1: 71 cases, G6 pass
+16:03:29 [g5c3] S6 implement attempt 2: 209 changed lines, G5 pass
+16:03:29 [g1c2] S6 implement attempt 1: 147 changed lines, G5 pass
+16:04:45 [g4c3]     S8 base run 1: 0/61 feature passed, 76.37s
+16:04:49 [g5c3]     S8 base run 1: 0/43 feature passed, 80.26s
+16:04:55 [g1c2]     S8 base run 1: 0/71 feature passed, 85.34s
+16:06:11 [g4c3]     S8 base run 2: 0/61 feature passed, 85.84s
+16:06:17 [g5c3]     S8 base run 2: 0/43 feature passed, 87.73s
+16:06:26 [g1c2]     S8 base run 2: 0/71 feature passed, 91.73s
+16:06:35 [g4c3]     S8 base run 3: 0/61 feature passed, 24.35s
+16:06:41 [g5c3]     S8 base run 3: 0/43 feature passed, 24.28s
+16:06:51 [g1c2]     S8 base run 3: 0/71 feature passed, 24.51s
+16:08:02 [g4c3]     S8 reference run 1: 61/61 feature passed, 87.28s
+16:08:07 [g5c3]     S8 reference run 1: 43/43 feature passed, 85.58s
+16:08:13 [g1c2]     S8 reference run 1: 71/71 feature passed, 81.66s
+16:09:14 [g4c3]     S8 reference run 2: 61/61 feature passed, 71.7s
+16:09:20 [g5c3]     S8 reference run 2: 43/43 feature passed, 73.2s
+16:09:25 [g1c2]     S8 reference run 2: 71/71 feature passed, 72.53s
+16:10:11 [g4c3]     S8 reference run 3: 61/61 feature passed, 57.03s
+16:10:15 [g5c3]     S8 reference run 3: 43/43 feature passed, 55.28s
+16:10:19 [g1c2]     S8 reference run 3: 71/71 feature passed, 53.71s
+16:11:14 [g4c3] S8 round 2: f2p=61 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:11:14 [g4c3] packaged click-tuple-position-completion (192cf4f5334d)
+16:11:14 [g3c3] start: Pluggable help page class through `custom_help` / `custom_help_settings` on commands and groups
+16:11:14 [g3c3] S5 spec attempt 1: 12 requirements, G4 pass
+16:11:14 [g3c3] S7 tests attempt 1: 28 cases, G6 pass
+16:11:14 [g5c3] S8 round 2: f2p=43 p2p=2434 agree=False disagreements=0 examples_bad=[4]
+16:11:14 [g5c3]   route round 2: spec=1 tests=0 patch=0
+16:11:14 [g5c3] S5 spec attempt 3: 12 requirements, G4 pass
+16:11:14 [g5c3] S7 tests attempt 3: 31 cases, G6 pass
+16:11:15 [g1c2] S8 round 1: f2p=71 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:11:15 [g1c2] packaged click-multi-value-container (6b6aaa74ab78)
+16:11:15 [g3c3] S6 implement attempt 1: 239 changed lines, G5 pass
+16:11:15 [g5c3] S6 implement attempt 3: 209 changed lines, G5 pass
+16:11:37 [g3c3]     S8 base run 1: 0/28 feature passed, 22.41s
+16:11:42 [g5c3]     S8 base run 1: 0/43 feature passed, 26.73s
+16:11:59 [g3c3]     S8 base run 2: 0/28 feature passed, 21.03s
+16:12:03 [g5c3]     S8 base run 2: 0/43 feature passed, 20.89s
+16:12:16 [g3c3]     S8 base run 3: 0/28 feature passed, 17.24s
+16:12:25 [g5c3]     S8 base run 3: 0/43 feature passed, 21.96s
+16:12:34 [g3c3]     S8 reference run 1: 28/28 feature passed, 17.74s
+16:12:43 [g5c3]     S8 reference run 1: 43/43 feature passed, 18.35s
+16:12:52 [g3c3]     S8 reference run 2: 28/28 feature passed, 18.58s
+16:13:06 [g5c3]     S8 reference run 2: 43/43 feature passed, 23.02s
+16:13:15 [g3c3]     S8 reference run 3: 28/28 feature passed, 22.49s
+16:13:28 [g5c3]     S8 reference run 3: 43/43 feature passed, 21.47s
+16:13:38 [g3c3] S8 round 1: f2p=28 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:13:38 [g3c3] packaged click-pluggable-help-page (41d1956bf0ec)
+16:13:52 [g5c3] S8 round 3: f2p=43 p2p=2434 agree=True disagreements=0 examples_bad=[]
+16:13:52 [g5c3] packaged click-clirunner-prompt-responses (4472e1c3fd63)
+16:13:52 done: 0 valid of 5; model calls this process 0, drift 0
+  click-atomic-skip-unchanged: identical
+  click-multi-value-container: identical
+  click-defer-prompts-context-setting: identical
+  click-pluggable-help-page: identical
+  click-tuple-position-completion: identical
+  click-clirunner-prompt-responses: identical
+replay: 6 of 6 packages identical, request drift 0

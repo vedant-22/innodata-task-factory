@@ -1,0 +1,43 @@
+# base_commit = cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 (stored in [metadata], Harbor 1.4 schema)
+schema_version = "1.4"
+artifacts = [{ source = "/app/src/click", exclude = ["__pycache__", "*.pyc"] }]
+
+[task]
+name = "taskfactory/click-clirunner-prompt-responses"
+version = "1.0.0"
+description = "CliRunner: answer prompts by prompt text with a `responses` argument and report unused answers"
+authors = [{ name = "Vedant Tiwari" }]
+keywords = ["click", "feature", "test-runner utilities", "test-runner capability"]
+
+[metadata]
+repo = "pallets/click"
+repo_url = "https://github.com/pallets/click"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+base_ref = "8.5.1"
+license = "BSD-3-Clause"
+language = "python"
+test_runner = "pytest"
+task_kind = "opt_in_change"
+mechanism = "test-runner capability"
+phase = "test-runner utilities"
+interface_kind = "new kwarg"
+difficulty = "L"
+run_id = "click-cf19179e-s42-b1"
+seed = 42
+f2p_count = 43
+p2p_count = 2434
+spec_sha256 = "a5240e783fb3595460c2d3ec4bfeab404d4a56c57c457010256fdeca9f89f8dc"
+patch_sha256 = "ff4ca7efc9e207eb57f10c96bf71c00ece0cd57fe4f7ab96c4185909da9cbbbe"
+tests_sha256 = "2bb900523b4bac9b311c2cf3e381b3d838c908cb74280bc7ac34883041fe3fdc"
+runner_sha256 = "4937289c83727428fc9c92f6530c0506cc4fb8dc93377b3e13a7ea846a7ba93a"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 1800.0
+
+[environment]
+build_timeout_sec = 900.0
+os = "linux"

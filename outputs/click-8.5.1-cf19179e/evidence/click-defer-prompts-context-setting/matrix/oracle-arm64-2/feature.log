@@ -1,0 +1,10 @@
+.......................................F                                 [100%]
+=================================== FAILURES ===================================
+______________________________ test_bc872fe4a3284 ______________________________
+tests/test_sc872fe4a3284.py:6: in test_bc872fe4a3284
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_sc872fe4a3284.py::test_bc872fe4a3284 - assert False
+1 failed, 39 passed in 0.05s

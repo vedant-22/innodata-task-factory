@@ -1,0 +1,323 @@
+{
+  "attempt": 1,
+  "call": "spec",
+  "meta": {
+    "cost_usd": 4.8041682,
+    "duration_ms": 498618,
+    "input_tokens": 1629099,
+    "models": [
+      "claude-fable-5-2"
+    ],
+    "num_turns": 56,
+    "output_tokens": 52757,
+    "seconds": 499.3
+  },
+  "request": {
+    "effort": "xhigh",
+    "mode": "structured",
+    "model": "claude-fable-5-2",
+    "prompt": "You are the spec writer of a coding task factory. You turn one feature idea for the repository in your\nworking directory into a precise, testable specification. Two other engineers will work from your\nspec without talking to you: one implements the feature, one writes the tests. Neither sees the\nother's work. If your spec leaves a behaviour open, they will choose differently and the task fails.\nSo state every observable behaviour exactly.\n\nThe repository is pallets/click at release 8.5.1 (commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). It is checked out read-only\nin your working directory. Use Read, Glob and Grep to study the code that the feature touches and the\npublic API around it, so the interface you design fits the library's style and naming.\n\n## The feature idea\n```json\n{\n  \"grounding\": {\n    \"issue\": null,\n    \"kind\": \"precedent\",\n    \"precedent\": \"`iter_params_for_processing` already reorders parameter processing by a declared property: its sort key `(not item.is_eager, invocation index)` moves eager parameters ahead of all others so that `--help` and `--version` run first. The feature adds a third tier to the same sort for options about to prompt, switched on by a context setting that is inherited from the parent exactly like `Context.show_default`.\"\n  },\n  \"id\": \"g2c3\",\n  \"interaction_surfaces\": [\n    \"prompts (Option.prompt_for_value, prompt_required=False flag-needs-value path)\",\n    \"is_eager and the callback evaluation order from iter_params_for_processing\",\n    \"MissingParameter / BadParameter error messages for other parameters\",\n    \"environment variables and default_map deciding whether a prompt is needed\",\n    \"callable defaults and parameter callbacks reading ctx.params\",\n    \"get_parameter_source (PROMPT)\",\n    \"context inheritance of the setting to subcommands\",\n    \"CliRunner input\"\n  ],\n  \"interface_kind\": \"changed default behind an opt-in\",\n  \"mechanism\": \"dispatch or lifecycle protocol\",\n  \"new_names\": [\n    \"defer_prompts\",\n    \"Context.defer_prompts\"\n  ],\n  \"phase_group\": \"value sources and command lifecycle\",\n  \"predicted_phase\": \"dispatch and lifecycle\",\n  \"screen\": {\n    \"novelty_pre\": {\n      \"info\": {},\n      \"name_hits\": {},\n      \"names_checked\": [\n        \"defer_prompts\",\n        \"Context.defer_prompts\"\n      ],\n      \"pr_title_hits\": []\n    },\n    \"passed\": true,\n    \"rejects\": [],\n    \"verdict\": {\n      \"breaks_existing\": false,\n      \"exists_already\": false,\n      \"feasible\": true,\n      \"id\": \"g2c3\",\n      \"is_feature\": true,\n      \"realism\": 6,\n      \"reason\": \"No defer_prompts setting exists, and prompting before a Missing argument error is a real usability problem. A three-tier ordering in parse_args is moderate in size and testable through CliRunner input, with no real terminal needed.\",\n      \"risky\": false\n    }\n  },\n  \"size\": \"M\",\n  \"summary\": \"Add a `defer_prompts` context setting, inherited by child contexts the way `show_default` is. When on, options that would have to ask the user are processed last.\\n\\n- Today `iter_params_for_processing` orders parameters by eagerness, then invocation order, then declaration order. A prompting option declared before a required argument asks for input (a password, say) and only afterwards does the command fail with `Missing argument`.\\n- With `defer_prompts=True`, `Command.parse_args` uses three tiers: eager params, then params that resolve without interaction, then non-eager options that will prompt. Relative order inside each tier is unchanged.\\n- 'Will prompt' is decided without calling defaults: `prompt` is set, the context is not in `resilient_parsing`, and either the parser produced the flag-needs-value marker (`prompt_required=False` used as a bare flag) or neither the command line nor an env var supplied a value while `required` or `prompt_required` holds. A default_map entry does not prevent the prompt, matching the current rule.\\n- Missing-argument errors, bad env var or default_map values, and failing callbacks of non-prompting params are reported before any prompt is shown.\\n- A deferred option's `callback` and callable `default` run with `ctx.params` already holding every non-prompting parameter, so a prompt default can be computed from an option declared later.\\n- Eager options keep their eager position even if they prompt. `confirmation_option` and `password_option` are deferred like any other prompt. `get_parameter_source` still reports `PROMPT`.\\n- With the setting off the processing order is identical to today.\",\n  \"title\": \"`defer_prompts` context setting: prompt only after every non-interactive parameter has been processed\",\n  \"why_not_bugfix\": \"The current order (eager first, then invocation order, then declaration order) is the documented callback evaluation order and existing tests depend on it. Deferring prompts changes when callbacks run, so it has to be an opt-in setting, not a correction.\"\n}\n```\n\n## What to produce\nA JSON object that matches the given schema.\n- `slug`: short snake_case name for the task, for example `option_value_aliases`.\n- `title`: one line, written like a feature request title.\n- `context`: 3 to 6 sentences. Who needs this and why, what is missing today, the gist of the solution.\n  Plain words. Never cite an issue or pull request number. Never name files or internal functions.\n- `task_kind`: `additive` when the feature only adds new surface (new class, new keyword argument,\n  new method, new setting) and nothing that exists changes. `opt_in_change` when an existing argument\n  gets new behaviour that only happens when the user opts in through a new switch.\n- `requirements`: 5 to 12 items with ids R1, R2, ... Each one is a single observable behaviour in the\n  form \"GIVEN ... WHEN ... THEN ...\". Kinds: `happy`, `edge`, `error`, `interaction`.\n  At least 2 must be of kind `interaction`, each on a different existing surface of the library\n  (for example environment variables, default_map, prompts, help output, shell completion, to_info_dict, command chaining, CliRunner, get_parameter_source, error messages, callbacks, context inheritance). Name the surface in `surface`. For other kinds, `surface` may be empty.\n- `public_interface`: every new public name, with its full signature and where it is importable from.\n- `examples`: at least 2, at most 4. Each is a self-contained Python snippet that defines a command or group named `cli` using only the public API (import inside the snippet), plus the argv list, an env dict, optional stdin input, the exact text the user sees (stdout and stderr together, as `click.testing.CliRunner().invoke(cli, argv, env=env, input=input).output` returns it) and the exit code.\n  The factory runs every example on the original code and on the implementation. On the\n  implementation the output must match exactly. On the original code it must differ.\n- `out_of_scope`: things a reader might expect that this task does not ask for.\n\n## Rules that decide whether the task survives\n1. The feature must not exist yet at this commit, and must not be a bug fix. It adds a capability.\n2. Every existing test must keep passing. Existing behaviour may change only behind a new opt-in.\n3. Exact text: whenever the feature prints, raises or formats something, give the exact message or\n   format in the requirement text (quote it). Tests may only assert what you state. Anything you do not\n   state, tests will not check, so a requirement that says \"shows an error\" without the text is weak.\n   For errors, say which exception or exit code and the exact message.\n4. Deterministic and offline: no network, no real terminal, pager, editor, colours, clipboard,\n   timing, threads or platform-specific behaviour. Help text output depends on terminal width, so any example or requirement about help output must use `context_settings={\"terminal_width\": 80}` or only describe single short lines.\n5. Never tell the implementer which files or functions to change. Describe behaviour and interface only.\n6. Respect the repository rules below. They are given to the implementer too.\n   - click keeps its import-time dependencies small (tests/test_imports.py). Import any other module inside the function that needs it.\n\n7. Keep the scope to what a strong engineer implements in one sitting: roughly 40 to 250 changed lines\n   of library code.\n8. Interaction requirements are the heart of the task: they say how the new feature behaves together\n   with an existing mechanism (for example \"the value can also come from default_map\", \"the new\n   setting is inherited by subcommands\", \"the help output shows ...\"). Make them concrete.\n",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "context": {
+          "type": "string"
+        },
+        "examples": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "argv": {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              "code": {
+                "type": "string"
+              },
+              "env": {
+                "additionalProperties": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              "expected_exit_code": {
+                "type": "integer"
+              },
+              "expected_output": {
+                "type": "string"
+              },
+              "input": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "code",
+              "argv",
+              "env",
+              "input",
+              "expected_output",
+              "expected_exit_code"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "out_of_scope": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "public_interface": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "description": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "name",
+              "signature",
+              "description"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "requirements": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "pattern": "^R[0-9]+$",
+                "type": "string"
+              },
+              "kind": {
+                "enum": [
+                  "happy",
+                  "edge",
+                  "error",
+                  "interaction"
+                ],
+                "type": "string"
+              },
+              "surface": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "text",
+              "kind",
+              "surface"
+            ],
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "slug": {
+          "pattern": "^[a-z][a-z0-9_]{2,40}$",
+          "type": "string"
+        },
+        "task_kind": {
+          "enum": [
+            "additive",
+            "opt_in_change"
+          ],
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "slug",
+        "title",
+        "context",
+        "task_kind",
+        "requirements",
+        "public_interface",
+        "examples",
+        "out_of_scope"
+      ],
+      "type": "object"
+    },
+    "system": "You write precise, testable feature specifications. Answer only through the JSON schema.",
+    "tools": "Read,Glob,Grep"
+  },
+  "request_hash": "3bac1f92d9306de3b1cba80210aac2046bc9ca2b8a12904a6769e531dfbf2255",
+  "response": {
+    "context": "Commands that mix prompting options (passwords, confirmations) with other inputs can make the user type an answer and only afterwards fail on an unrelated problem, such as a missing required option, a bad value from an environment variable, or a failing validation callback. Today parameters are processed eager-first, then in command-line order, then in declaration order, so a prompting option declared early asks its question before later parameters are checked. This task adds an opt-in context setting, `defer_prompts`, that child contexts inherit the same way they inherit `show_default`. When it is on, options that are about to prompt are processed last, after every parameter that resolves without interaction, so non-interactive errors surface before any prompt and a prompt's default or callback can use the values of all other parameters. With the setting off, which stays the default, the processing order is exactly what it is today.",
+    "examples": [
+      {
+        "argv": [],
+        "code": "import click\n\n\n@click.command(context_settings={\"defer_prompts\": True})\n@click.option(\"--password\", prompt=True, hide_input=True)\n@click.option(\"--host\", required=True)\ndef cli(password, host):\n    click.echo(f\"{host}:{password}\")\n",
+        "env": {},
+        "expected_exit_code": 2,
+        "expected_output": "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Missing option '--host'.\n",
+        "input": "secret\n",
+        "title": "A missing required option is reported before the password prompt"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\ndef default_email():\n    user = click.get_current_context().params.get(\"user\")\n    return f\"{user}@example.com\"\n\n\n@click.command(context_settings={\"defer_prompts\": True})\n@click.option(\"--email\", prompt=True, default=default_email)\n@click.option(\"--user\", envvar=\"APP_USER\", default=\"guest\")\ndef cli(email, user):\n    click.echo(f\"{user} <{email}>\")\n",
+        "env": {
+          "APP_USER": "alice"
+        },
+        "expected_exit_code": 0,
+        "expected_output": "Email [alice@example.com]: \nalice <alice@example.com>\n",
+        "input": "\n",
+        "title": "A prompt default is computed from an option declared later whose value comes from an environment variable"
+      },
+      {
+        "argv": [
+          "login",
+          "-p"
+        ],
+        "code": "import click\n\n\n@click.group(context_settings={\"defer_prompts\": True})\ndef cli():\n    pass\n\n\n@cli.command()\n@click.option(\"-p\", \"--password\", prompt=True, prompt_required=False, hide_input=True)\n@click.argument(\"name\")\ndef login(password, name):\n    click.echo(f\"{name}:{password}\")\n",
+        "env": {},
+        "expected_exit_code": 2,
+        "expected_output": "Usage: cli login [OPTIONS] NAME\nTry 'cli login --help' for help.\n\nError: Missing argument 'NAME'.\n",
+        "input": "secret\n",
+        "title": "The setting is inherited by a subcommand and defers a bare-flag prompt behind a missing argument"
+      },
+      {
+        "argv": [],
+        "code": "import click\n\n\ndef seen(ctx, param, value):\n    click.echo(f\"{param.name}={value}\")\n    return value\n\n\n@click.command(context_settings={\"defer_prompts\": True})\n@click.option(\"--token\", prompt=True)\n@click.option(\"--region\", default=\"eu\", callback=seen)\n@click.option(\"--user\", prompt=True, envvar=\"APP_USER\", callback=seen)\n@click.pass_context\ndef cli(ctx, token, region, user):\n    click.echo(f\"token={token} ({ctx.get_parameter_source('token').name})\")\n    click.echo(f\"user={user} ({ctx.get_parameter_source('user').name})\")\n",
+        "env": {
+          "APP_USER": "bob"
+        },
+        "expected_exit_code": 0,
+        "expected_output": "region=eu\nuser=bob\nToken: t0k\ntoken=t0k (PROMPT)\nuser=bob (ENVIRONMENT)\n",
+        "input": "t0k\n",
+        "title": "Non-prompting callbacks run first, an env-supplied prompting option is not deferred, and the source is still PROMPT"
+      }
+    ],
+    "out_of_scope": [
+      "Changing the default: `defer_prompts` stays off unless explicitly enabled, and with it off the processing order must be byte-for-byte what it is today.",
+      "Changing how often a prompting option's callback, callable default or type conversion runs. Today these can run more than once for a prompted value; that is left as is, so nothing here specifies call counts for deferred options (only that they are not called at all before the deferred tier is reached).",
+      "Adding the setting to `Context.to_info_dict()` output, to help text, or to shell completion; none of these change.",
+      "A per-option switch (for example an `Option(defer=...)` argument), a new decorator, a command-line flag or an environment variable to toggle the behaviour.",
+      "Deferring calls to `click.prompt()` or `click.confirm()` made by user code inside callbacks or command bodies; only the built-in option prompts are reordered.",
+      "Deferring across commands: a group's own prompting options are still asked while the group is parsed, before the subcommand's parameters are looked at.",
+      "Changing prompt text, prompt retry behaviour, `hide_input`, `confirmation_prompt`, abort handling, or the rules that decide whether an option prompts at all.",
+      "Special handling for several options that share one parameter name, or for subclasses that override the option's value-resolution or prompting methods.",
+      "Re-evaluating which options are deferred after a callback changes the environment or the context during processing."
+    ],
+    "public_interface": [
+      {
+        "description": "New last keyword argument. `True` or `False` sets the value for this context. `None` (the default) means: take the parent context's `defer_prompts` if there is a parent, otherwise `False`. All existing arguments keep their position and meaning. Because command `context_settings` and the extra keywords of `Command.make_context`, `Command.main` and `CliRunner.invoke` are forwarded to the context constructor, `\"defer_prompts\"` is usable in all of those places.",
+        "name": "click.Context.__init__ (new keyword argument `defer_prompts`)",
+        "signature": "click.Context(command, parent=None, info_name=None, obj=None, auto_envvar_prefix=None, default_map=None, terminal_width=None, max_content_width=None, resilient_parsing=False, allow_extra_args=None, allow_interspersed_args=None, ignore_unknown_options=None, help_option_names=None, token_normalize_func=None, color=None, show_default=None, defer_prompts: bool | None = None)"
+      },
+      {
+        "description": "Resolved setting for this context (never `None`). It is read when a command processes its parameters for this context. When it is `False`, processing order is unchanged from today. When it is `True`, the command's parameters are processed in three tiers: (1) eager parameters, (2) non-eager parameters that are not deferred, (3) deferred options; inside each tier today's order applies (parameters given on the command line first, in command-line order, then the rest in declaration order; note that positional arguments always count as given on the command line, even when missing, exactly as today).\n\nAn option is *deferred* when all of these hold: (i) `ctx.defer_prompts` is true and `ctx.resilient_parsing` is false; (ii) the option has a prompt (`Option.prompt` is not `None`) and `is_eager` is false; (iii) under Click's existing rules processing it would show its prompt, that is either (a) it was given on the command line as a bare flag without a value (possible only with `prompt_required=False`; an option with `multiple=True` never prompts this way), or (b) it was not given on the command line, no environment variable supplies a value for it (neither its `envvar` nor the `auto_envvar_prefix` variable; unset or empty means not supplied), and `required` or `prompt_required` is true. A static `default`, a callable `default` or a `default_map` entry never prevents the prompt and therefore never prevents deferral. Arguments are never deferred.\n\nThe set of deferred options is decided once per command, after that command's command line has been parsed and before any of its parameters (eager ones included) is processed. Deciding it has no side effects: it must not call a callable `default`, a callable `default_map` value or any callback, and must not read input. Each command in a group/subcommand chain is ordered independently using its own context's value.",
+        "name": "click.Context.defer_prompts",
+        "signature": "Context.defer_prompts: bool"
+      },
+      {
+        "description": "Turns the setting on for the command's context and, through inheritance, for the contexts of all subcommands that do not set it themselves. A subcommand can override the inherited value with its own `context_settings={\"defer_prompts\": False}` (or `True`).",
+        "name": "context_settings key \"defer_prompts\"",
+        "signature": "click.Command(..., context_settings={\"defer_prompts\": True}) / @click.command(context_settings={\"defer_prompts\": True}) / @click.group(context_settings={\"defer_prompts\": True})"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "kind": "happy",
+        "surface": "Context",
+        "text": "GIVEN `click.Context` WHEN it is constructed THEN it accepts a new keyword argument `defer_prompts` (default `None`) and exposes the resolved value as the attribute `ctx.defer_prompts`, which is always a bool: `click.Context(cmd).defer_prompts is False`, `click.Context(cmd, defer_prompts=True).defer_prompts is True`. The key `\"defer_prompts\"` is accepted wherever context settings are accepted: `context_settings={\"defer_prompts\": True}` on `click.Command`, `click.Group`, `@click.command`, `@click.group`, and as an extra keyword to `Command.make_context`, `Command.main` and `CliRunner.invoke` (for example `cli.make_context(\"cli\", [], defer_prompts=True).defer_prompts is True`)."
+      },
+      {
+        "id": "R2",
+        "kind": "happy",
+        "surface": "error messages",
+        "text": "GIVEN a command `cli` with `context_settings={\"defer_prompts\": True}` whose option `--password` (`prompt=True, hide_input=True`) is declared before option `--host` (`required=True`) WHEN it is invoked through `CliRunner` with no arguments and input `\"secret\\n\"` THEN the missing option is reported before any prompt: the exit code is 2 and the output is exactly `Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--host'.\\n` (the text `Password` does not appear)."
+      },
+      {
+        "id": "R3",
+        "kind": "happy",
+        "surface": "get_parameter_source",
+        "text": "GIVEN `defer_prompts` is on WHEN a command's parameters are processed THEN the order has three tiers: (1) eager parameters, (2) non-eager parameters that are not deferred, (3) deferred options (options that are about to prompt, see the definition under `Context.defer_prompts`). Inside each tier today's rule is unchanged: parameters given on the command line first, in command-line order, then the others in declaration order. Example: options `--first` (`prompt=True`), `--second` (`prompt=True`) and `--plain` (`default=\"p\"`, callback that echoes `plain=p` and returns the value), declared in that order, invoked with no arguments and input `\"1\\n2\\n\"`, produce output that starts with exactly `plain=p\\nFirst: 1\\nSecond: 2\\n`; the command receives `first=\"1\"`, `second=\"2\"`, `plain=\"p\"`, and `ctx.get_parameter_source(\"first\")` is `click.core.ParameterSource.PROMPT`."
+      },
+      {
+        "id": "R4",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN the command from R2 but without the setting, or with `context_settings={\"defer_prompts\": False}` WHEN it is invoked with no arguments and input `\"secret\\n\"` THEN the processing order is identical to today: the prompt is shown first and the error afterwards, the output is exactly `Password: \\nUsage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--host'.\\n` and the exit code is 2."
+      },
+      {
+        "id": "R5",
+        "kind": "edge",
+        "surface": "",
+        "text": "GIVEN `defer_prompts` is on and an option `--a` that has `prompt=True` and a callback is declared before a plain option `--b` that has a callback WHEN `--a` does not actually need to prompt THEN `--a` is not deferred, no prompt is shown, and it keeps its normal position, so the callback of `--a` runs before the callback of `--b`. This holds (a) when `--a x` is given on the command line, (b) when `--a` is declared with `prompt_required=False` and a default, is not required, and is absent from the command line, and (c) when the context has `resilient_parsing=True` (for example `cli.make_context(\"cli\", [], resilient_parsing=True)`), in which case no option is ever deferred."
+      },
+      {
+        "id": "R6",
+        "kind": "edge",
+        "surface": "prompts",
+        "text": "GIVEN a command `cli` with `defer_prompts` on, option `-p/--password` (`prompt=True, prompt_required=False, hide_input=True`) and a required argument `name`, whose body echoes `f\"{name}:{password}\"` WHEN the option is used as a bare flag THEN it is deferred: (a) argv `[\"-p\"]` with input `\"secret\\n\"` gives exit code 2 and exactly `Usage: cli [OPTIONS] NAME\\nTry 'cli --help' for help.\\n\\nError: Missing argument 'NAME'.\\n` with no prompt (today the prompt comes first); (b) argv `[\"bob\", \"-p\"]` with input `\"secret\\n\"` gives exit code 0 and exactly `Password: \\nbob:secret\\n`. (c) Inside the deferred tier, bare-flag options come first: with `--alpha` (`prompt=True`) declared before `-b/--beta` (`prompt=True, prompt_required=False`), argv `[\"-b\"]` and input `\"B\\nA\\n\"`, the output starts with exactly `Beta: B\\nAlpha: A\\n`."
+      },
+      {
+        "id": "R7",
+        "kind": "edge",
+        "surface": "is_eager",
+        "text": "GIVEN a command `cli` with `defer_prompts` on, option `--host` (`required=True`) declared before option `--early` (`prompt=True, is_eager=True`) WHEN it is invoked with no arguments and input `\"x\\n\"` THEN the eager option keeps its eager position and still prompts before non-eager parameters are processed: the output is exactly `Early: x\\nUsage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Missing option '--host'.\\n` and the exit code is 2."
+      },
+      {
+        "id": "R8",
+        "kind": "error",
+        "surface": "callbacks",
+        "text": "GIVEN a command `cli` with `defer_prompts` on, option `--token` (`prompt=True`, with a callback and a callable `default`) declared before a non-prompting option `--mode` (`default=\"x\"`) whose callback raises `click.BadParameter(\"nope\")` WHEN it is invoked with no arguments and input `\"t\\n\"` THEN the failure is reported before any prompt: the exit code is 2, the output is exactly `Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--mode': nope\\n`, and neither the callback nor the callable default of `--token` has been called at all."
+      },
+      {
+        "id": "R9",
+        "kind": "interaction",
+        "surface": "environment variables",
+        "text": "GIVEN `defer_prompts` is on WHEN environment variables are involved THEN (a) a prompting option whose environment variable (its `envvar`, or the variable derived from `auto_envvar_prefix`) holds a non-empty value is not deferred: it does not prompt, takes the value from the environment, reports `ParameterSource.ENVIRONMENT`, and keeps its normal position (its callback runs before the callback of a non-prompting option declared after it); if the variable is unset or empty the option prompts and is deferred. (b) A bad environment value of a non-prompting option is reported before any prompt: with `--token` (`prompt=True`) declared before `--count` (`type=int, envvar=\"APP_COUNT\"`), no arguments and env `APP_COUNT=abc`, the exit code is 2 and the output is exactly `Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--count': 'abc' is not a valid integer.\\n`."
+      },
+      {
+        "id": "R10",
+        "kind": "interaction",
+        "surface": "default_map",
+        "text": "GIVEN `defer_prompts` is on WHEN the context has a `default_map` THEN (a) an entry for a prompting option does not prevent the prompt and does not prevent deferral (same as today's prompt rule): with `--name` (`prompt=True`) and `default_map={\"name\": \"mapped\"}`, the prompt reads exactly `Name [mapped]: ` and is shown after all non-deferred parameters were processed; answering with an empty line gives the value `\"mapped\"` with source `ParameterSource.PROMPT`. (b) A bad `default_map` value of a non-prompting option is reported before any prompt: with `--name` (`prompt=True`) declared before `--count` (`type=int`) and `default_map={\"count\": \"abc\"}`, invoking with no arguments gives exit code 2 and exactly `Usage: cli [OPTIONS]\\nTry 'cli --help' for help.\\n\\nError: Invalid value for '--count': 'abc' is not a valid integer.\\n`."
+      },
+      {
+        "id": "R11",
+        "kind": "interaction",
+        "surface": "callbacks and callable defaults reading ctx.params",
+        "text": "GIVEN `defer_prompts` is on WHEN a deferred option's callable `default` or its `callback` is invoked THEN `ctx.params` already holds the value of every non-deferred parameter that exposes its value, including parameters declared after the deferred option. Example: `--email` (`prompt=True`, `default` is a function returning `f\"{click.get_current_context().params.get('user')}@example.com\"`) declared before `--user` (`default=\"guest\"`), invoked with no arguments and input `\"\\n\"`: the prompt reads exactly `Email [guest@example.com]: ` and the command receives `email=\"guest@example.com\"`. A callback on `--email` likewise finds `ctx.params[\"user\"] == \"guest\"` every time it is called."
+      },
+      {
+        "id": "R12",
+        "kind": "interaction",
+        "surface": "context inheritance",
+        "text": "GIVEN a group `cli` with `context_settings={\"defer_prompts\": True}` and a subcommand `login` with option `-p/--password` (`prompt=True, prompt_required=False, hide_input=True`) and a required argument `name` WHEN `[\"login\", \"-p\"]` is invoked with input `\"secret\\n\"` THEN the subcommand's context inherits the setting (`ctx.defer_prompts is True` there, and `click.Context(sub, parent=parent_ctx).defer_prompts` equals the parent's value when the argument is omitted or `None`), the exit code is 2 and the output is exactly `Usage: cli login [OPTIONS] NAME\\nTry 'cli login --help' for help.\\n\\nError: Missing argument 'NAME'.\\n`. An explicit value on the child wins in both directions: if `login` declares `context_settings={\"defer_prompts\": False}` its context has `defer_prompts is False` and the same invocation shows `Password: ` before the error as today; a subcommand that declares `True` under a group without the setting defers its own prompts while the group's context keeps `False`."
+      }
+    ],
+    "slug": "defer_prompts_context_setting",
+    "task_kind": "opt_in_change",
+    "title": "Add a `defer_prompts` context setting so options prompt only after every non-interactive parameter has been processed"
+  },
+  "role": "spec_writer",
+  "task_id": "g2c3"
+}

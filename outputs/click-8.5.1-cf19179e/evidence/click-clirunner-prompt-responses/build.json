@@ -1,0 +1,350 @@
+{
+  "active_minutes": 46.8,
+  "attempts": {
+    "implement": 3,
+    "route": 1,
+    "spec": 3,
+    "tests": 3
+  },
+  "base_failures": {
+    "tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[list]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Age: abc\\nEr... 42\\nage=42\\n'\n  \n  - Age: abc\n  - Error: 'abc' is not a valid integer.\n  - Age: 42\n  - age=42",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[tuple]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Age: abc\\nEr... 42\\nage=42\\n'\n  \n  - Age: abc\n  - Error: 'abc' is not a valid integer.\n  - Age: 42\n  - age=42",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_callable_mapping_is_treated_as_mapping": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\ngot=Alice\\n'\n  \n  - Name: Alice\n  - got=Alice",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_callable_responses_called_once_per_prompt_with_none_fallback": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert [] == ['Favorite co...mit? [Y/n]: ']\n  \n  Right contains 3 more items, first extra item: 'Favorite color (red, blue): '\n  Use -v to get more diff",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_earlier_key_wins_and_matching_is_case_sensitive": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'First name: ...ace, London\\n'\n  \n  - First name: Ada\n  - Last name: Lovelace\n  - City: London\n  - Ada Lovelace, London",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_echo_stdin_shows_scripted_answer_once": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\...Alice Paris\\n'\n  \n  - Name: Alice\n  - City: Paris\n  - Alice Paris",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_entries_tried_in_order_skipping_exhausted_and_empty_key_matches_all": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'First name: ...ace, London\\n'\n  \n  - First name: Ada\n  - Last name: Lovelace\n  - City: London\n  - Ada Lovelace, London",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-set]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'name=Bob\\n'\n  \n  - name=Bob",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-unset]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\nname=Alice\\n'\n  \n  - Name: Alice\n  - name=Alice",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_err_prompt_writes_scripted_answer_to_stderr": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Token: abc\\n'\n  \n  - Token: abc",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_hidden_and_confirmation_prompts_matched_on_own_text": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Password: \\n...n: \\npw=two\\n'\n  \n  - Password: \n  - Repeat for confirmation: \n  - Error: The two entered values do not match.\n  - Password: \n  - Repeat for confirmation: \n  - pw=two",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_hidden_confirm_and_unmatched_prompt_with_unused_key": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'User: bob\\nP... bob:s3cret\\n'\n  \n  - User: bob\n  - Password: \n  - Repeat for confirmation: \n  - Save credentials? [y/N]: y\n  - saved bob:s3cret",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[int-value]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[later-tuple-with-int]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-of-pairs]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-with-int]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[none-value]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[repr-formatted-key]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[string]": {
+      "class": "behaviour_diff",
+      "message": "Failed: DID NOT RAISE <class 'TypeError'>",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_answers_prompts_from_responses": {
+      "class": "missing_surface",
+      "message": "TypeError: CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_falls_back_to_input_and_yields_byte_streams": {
+      "class": "missing_surface",
+      "message": "TypeError: CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[int-value]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == 'The response...t of strings.'\n  \n  - The response for 'Age' must be a string or a list of strings.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[later-tuple-with-int]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == 'The response...t of strings.'\n  \n  - The response for 'Age' must be a string or a list of strings.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-of-pairs]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == \"'responses' ...r a callable.\"\n  \n  - 'responses' must be a mapping or a callable.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-with-int]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == 'The response...t of strings.'\n  \n  - The response for 'Age' must be a string or a list of strings.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[none-value]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == 'The response...t of strings.'\n  \n  - The response for 'Age' must be a string or a list of strings.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[repr-formatted-key]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == 'The response...t of strings.'\n  \n  - The response for \"it's\" must be a string or a list of strings.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[string]": {
+      "class": "missing_surface",
+      "message": "assert \"CliRunner.is...t 'responses'\" == \"'responses' ...r a callable.\"\n  \n  - 'responses' must be a mapping or a callable.\n  + CliRunner.isolation() got an unexpected keyword argument 'responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[one-item-lists]": {
+      "class": "missing_surface",
+      "message": "assert TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[string-values]": {
+      "class": "missing_surface",
+      "message": "assert TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-off]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert [] == ['Name: ']\n  \n  Right contains one more item: 'Name: '\n  Use -v to get more diff",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-on]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert [] == ['\\x1b[31mName\\x1b[0m: ']\n  \n  Right contains one more item: '\\x1b[31mName\\x1b[0m: '\n  Use -v to get more diff",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_responses_keyword_not_forwarded_but_other_extras_are": {
+      "class": "missing_surface",
+      "message": "assert TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") is None\n +  where TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\")>.exception",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_result_constructor_stores_unused_responses_as_list": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[crlf]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\...: \\nAlice M\\n'\n  \n  - Name: Alice\n  - Size [M]: \n  - Alice M",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[lf]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\...: \\nAlice M\\n'\n  \n  - Name: Alice\n  - Size [M]: \n  - Alice M",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[plain]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\...: \\nAlice M\\n'\n  \n  - Name: Alice\n  - Size [M]: \n  - Alice M",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_aborts_when_input_runs_out": {
+      "class": "missing_surface",
+      "message": "assert False\n +  where False = isinstance(TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\"), SystemExit)\n +    where TypeError(\"Context.__init__() got an unexpected keyword argument 'responses'\") = <Result TypeError(\"Context.__init__() got an unexpected keyword argument ",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_reads_next_input_line": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'First: A\\nSe...ird: C\\nABC\\n'\n  \n  - First: A\n  - Second: B\n  - Third: C\n  - ABC",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unused_reported_when_invocation_aborts": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Age: abc\\nEr...teger.\\nAge: '\n  \n  - Age: abc\n  - Error: 'abc' is not a valid integer.\n  - Age:",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[none]": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Bob\\nname=Bob\\n'\n  \n  - Name: Bob\n  - name=Bob",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[omitted]": {
+      "class": "missing_surface",
+      "message": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+      "outcome": "failed"
+    },
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_lists_leftover_keys_and_mapping_is_not_modified": {
+      "class": "behaviour_diff",
+      "message": "AssertionError: assert '' == 'Name: Alice\\...Alice is 42\\n'\n  \n  - Name: Alice\n  - Age: abc\n  - Error: 'abc' is not a valid integer.\n  - Age: 42\n  - Alice is 42",
+      "outcome": "failed"
+    }
+  },
+  "candidate": "g5c3",
+  "counts": {
+    "f2p": 43,
+    "p2p": 2434
+  },
+  "examples": [
+    {
+      "base": {
+        "exception": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 1,
+      "expected_exit_code": 0,
+      "expected_output": "Name: Alice\nAge: abc\nError: 'abc' is not a valid integer.\nAge: 42\nAlice is 42\nexit=0 unused=[]\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Name: Alice\nAge: abc\nError: 'abc' is not a valid integer.\nAge: 42\nAlice is 42\nexit=0 unused=[]\n"
+      },
+      "title": "Answers keyed on prompt text, with an invalid value first and a valid one on the retry"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 2,
+      "expected_exit_code": 0,
+      "expected_output": "User: bob\nPassword: \nRepeat for confirmation: \nSave credentials? [y/N]: y\nsaved bob:s3cret\nexit=0 unused=['Token']\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "User: bob\nPassword: \nRepeat for confirmation: \nSave credentials? [y/N]: y\nsaved bob:s3cret\nexit=0 unused=['Token']\n"
+      },
+      "title": "Hidden prompt, confirmation re-prompt and confirm are matched; an unmatched prompt reads `input`; an unused key is reported"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+        "exit_code": 1,
+        "output": ""
+      },
+      "differs_on_base": true,
+      "example": 3,
+      "expected_exit_code": 0,
+      "expected_output": "Favorite color (red, blue): blue\nSize [M]: L\nSubmit? [Y/n]: \nblue L True\nexit=0 unused=[]\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "Favorite color (red, blue): blue\nSize [M]: L\nSubmit? [Y/n]: \nblue L True\nexit=0 unused=[]\n"
+      },
+      "title": "A callable chooses the answer from the prompt text; None falls back to `input`, an empty string accepts the default"
+    },
+    {
+      "base": {
+        "exception": "AttributeError: 'Result' object has no attribute 'unused_responses'",
+        "exit_code": 1,
+        "output": "stdout=''\nstderr=''\n"
+      },
+      "differs_on_base": true,
+      "example": 4,
+      "expected_exit_code": 0,
+      "expected_output": "stdout=\"Age: abc\\nError: 'abc' is not a valid integer.\\nAge: \"\nstderr='Aborted!\\n'\nexit=1 unused=['Name']\n",
+      "matches_on_reference": true,
+      "reference": {
+        "exception": null,
+        "exit_code": 0,
+        "output": "stdout=\"Age: abc\\nError: 'abc' is not a valid integer.\\nAge: \"\nstderr='Aborted!\\n'\nexit=1 unused=['Name']\n"
+      },
+      "title": "An environment variable skips a prompt (its answer is unused); a single string answers once, then the retry aborts. The wrapper command `cli` completes normally, so the exit code is 0; the exit code 1 of the inner `greet` invocation is the one shown in the output as `exit=1`"
+    }
+  ],
+  "labels": {
+    "declared": {
+      "interaction_surfaces": [
+        "click.prompt and click.confirm through the patched visible and hidden prompt functions",
+        "Option(prompt=True) with hide_input and confirmation_prompt",
+        "retry loop after a type conversion error in prompt",
+        "positional `input` stream fallback and EOF turning into Abort with exit code 1",
+        "Result.output / Result.stdout echo of answers",
+        "echo_stdin mode of the runner"
+      ],
+      "interface_kind": "new kwarg",
+      "mechanism": "test-runner capability",
+      "predicted_phase": "test-runner utilities"
+    },
+    "difficulty": "L",
+    "interface_added": {
+      "kwarg": [
+        "CliRunner.invoke(responses)",
+        "CliRunner.isolation(responses)",
+        "Result.__init__(unused_responses)"
+      ]
+    },
+    "interface_kind": "new kwarg",
+    "mechanism": "test-runner capability",
+    "phase": "test-runner utilities",
+    "phase_profile": {
+      "test-runner utilities": 209
+    },
+    "task_kind": "opt_in_change",
+    "task_kind_declared": "opt_in_change"
+  },
+  "package_dir": "runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses",
+  "quarantined": [],
+  "repair_calls": 7,
+  "routes": [
+    {
+      "reason": "No feature test fails on the reference. The only mismatch is Example 4's exit code: the spec says 1 and the reference gives 0, while the printed output matches exactly, including the line `exit=1 unused=['Name']`. The spec's exit-code sentence is wrong. The wrapper `cli` only echoes the inner result's fields and returns normally, so the outer `CliRunner().invoke(cli, [], env={\"GREET_NAME\": \"Bob\"})` exits 0. The 1 belongs to the inner `greet` invocation and is already shown in the output text. The implementation follows R4, R8 and R9 here, and the hidden test `test_unused_reported_when_invocation_aborts` checks the inner invocation directly and passes.",
+      "round": 2,
+      "route": "spec",
+      "tests": [
+        "Example 4"
+      ]
+    }
+  ],
+  "task_id": "click-clirunner-prompt-responses"
+}

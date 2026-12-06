@@ -1,0 +1,76 @@
+{
+  "R1": [
+    "tests/test_clirunner_prompt_responses.py::test_callable_mapping_is_treated_as_mapping",
+    "tests/test_clirunner_prompt_responses.py::test_echo_stdin_shows_scripted_answer_once",
+    "tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[one-item-lists]",
+    "tests/test_clirunner_prompt_responses.py::test_mapping_answers_prompts_by_substring_of_prompt_text[string-values]",
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-off]",
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-on]",
+    "tests/test_clirunner_prompt_responses.py::test_responses_keyword_not_forwarded_but_other_extras_are"
+  ],
+  "R10": [
+    "tests/test_clirunner_prompt_responses.py::test_err_prompt_writes_scripted_answer_to_stderr"
+  ],
+  "R11": [
+    "tests/test_clirunner_prompt_responses.py::test_isolation_answers_prompts_from_responses",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_falls_back_to_input_and_yields_byte_streams"
+  ],
+  "R12": [
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[int-value]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[later-tuple-with-int]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-of-pairs]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[list-with-int]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[none-value]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[repr-formatted-key]",
+    "tests/test_clirunner_prompt_responses.py::test_invoke_rejects_invalid_responses_before_running[string]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[int-value]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[later-tuple-with-int]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-of-pairs]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[list-with-int]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[none-value]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[repr-formatted-key]",
+    "tests/test_clirunner_prompt_responses.py::test_isolation_rejects_invalid_responses_on_enter[string]"
+  ],
+  "R2": [
+    "tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[list]",
+    "tests/test_clirunner_prompt_responses.py::test_answers_consumed_front_to_back_on_reprompt[tuple]"
+  ],
+  "R3": [
+    "tests/test_clirunner_prompt_responses.py::test_hidden_and_confirmation_prompts_matched_on_own_text",
+    "tests/test_clirunner_prompt_responses.py::test_hidden_confirm_and_unmatched_prompt_with_unused_key"
+  ],
+  "R4": [
+    "tests/test_clirunner_prompt_responses.py::test_hidden_confirm_and_unmatched_prompt_with_unused_key",
+    "tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_aborts_when_input_runs_out",
+    "tests/test_clirunner_prompt_responses.py::test_unanswered_prompt_reads_next_input_line",
+    "tests/test_clirunner_prompt_responses.py::test_unused_reported_when_invocation_aborts"
+  ],
+  "R5": [
+    "tests/test_clirunner_prompt_responses.py::test_earlier_key_wins_and_matching_is_case_sensitive",
+    "tests/test_clirunner_prompt_responses.py::test_entries_tried_in_order_skipping_exhausted_and_empty_key_matches_all"
+  ],
+  "R6": [
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[crlf]",
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[lf]",
+    "tests/test_clirunner_prompt_responses.py::test_trailing_newlines_stripped_and_empty_answer_takes_default[plain]"
+  ],
+  "R7": [
+    "tests/test_clirunner_prompt_responses.py::test_callable_responses_called_once_per_prompt_with_none_fallback",
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-off]",
+    "tests/test_clirunner_prompt_responses.py::test_prompt_text_ansi_codes_follow_color_setting[color-on]"
+  ],
+  "R8": [
+    "tests/test_clirunner_prompt_responses.py::test_callable_mapping_is_treated_as_mapping",
+    "tests/test_clirunner_prompt_responses.py::test_hidden_confirm_and_unmatched_prompt_with_unused_key",
+    "tests/test_clirunner_prompt_responses.py::test_result_constructor_stores_unused_responses_as_list",
+    "tests/test_clirunner_prompt_responses.py::test_unused_reported_when_invocation_aborts",
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[none]",
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_empty_without_responses[omitted]",
+    "tests/test_clirunner_prompt_responses.py::test_unused_responses_lists_leftover_keys_and_mapping_is_not_modified"
+  ],
+  "R9": [
+    "tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-set]",
+    "tests/test_clirunner_prompt_responses.py::test_envvar_value_skips_prompt_and_answer_is_unused[envvar-unset]",
+    "tests/test_clirunner_prompt_responses.py::test_unused_reported_when_invocation_aborts"
+  ]
+}

@@ -1,0 +1,22 @@
+uv run factory --repo adapters/click.yaml verify --set outputs/click-8.5.1-cf19179e/
+verify: 6 tasks in outputs/click-8.5.1-cf19179e, platform native
+task                                         nop  oracle  result
+click-atomic-skip-unchanged                  0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-atomic-skip-unchanged -a nop -k 1 -o jobs/verify-20261206-161359/click-atomic-skip-unchanged/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-atomic-skip-unchanged -a oracle -k 1 -o jobs/verify-20261206-161359/click-atomic-skip-unchanged/oracle --no-delete -y
+click-clirunner-prompt-responses             0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-clirunner-prompt-responses -a nop -k 1 -o jobs/verify-20261206-161359/click-clirunner-prompt-responses/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-clirunner-prompt-responses -a oracle -k 1 -o jobs/verify-20261206-161359/click-clirunner-prompt-responses/oracle --no-delete -y
+click-defer-prompts-context-setting          0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-defer-prompts-context-setting -a nop -k 1 -o jobs/verify-20261206-161359/click-defer-prompts-context-setting/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-defer-prompts-context-setting -a oracle -k 1 -o jobs/verify-20261206-161359/click-defer-prompts-context-setting/oracle --no-delete -y
+click-multi-value-container                  0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-multi-value-container -a nop -k 1 -o jobs/verify-20261206-161359/click-multi-value-container/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-multi-value-container -a oracle -k 1 -o jobs/verify-20261206-161359/click-multi-value-container/oracle --no-delete -y
+click-pluggable-help-page                    0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-pluggable-help-page -a nop -k 1 -o jobs/verify-20261206-161359/click-pluggable-help-page/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-pluggable-help-page -a oracle -k 1 -o jobs/verify-20261206-161359/click-pluggable-help-page/oracle --no-delete -y
+click-tuple-position-completion              0.0     1.0  ok
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-tuple-position-completion -a nop -k 1 -o jobs/verify-20261206-161359/click-tuple-position-completion/nop --no-delete -y
+    $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-tuple-position-completion -a oracle -k 1 -o jobs/verify-20261206-161359/click-tuple-position-completion/oracle --no-delete -y
+verify: 6 of 6 tasks give nop 0.0 and oracle 1.0

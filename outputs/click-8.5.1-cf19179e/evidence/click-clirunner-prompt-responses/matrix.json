@@ -1,0 +1,226 @@
+{
+  "g15": {
+    "nop": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "oracle": {
+      "identical_outcomes": true,
+      "ok": true,
+      "rewards": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "passed": true
+  },
+  "g8": {
+    "lint": {
+      "clean": true,
+      "exit_code": 0,
+      "output": ""
+    },
+    "passed": true,
+    "runs": [
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-1/2026-12-06__13-51-15/click-clirunner-prompt-responses__h56GyiV/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 48.2
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-2/2026-12-06__13-52-33/click-clirunner-prompt-responses__gLS8Uxa/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 71.2
+      },
+      {
+        "agent": "nop",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-arm64-3/2026-12-06__13-53-44/click-clirunner-prompt-responses__YHXUWZG/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 69.8
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 43,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-1/2026-12-06__13-55-08/click-clirunner-prompt-responses__5Bfwi6J/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 84.4
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-2 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 43,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-2/2026-12-06__13-56-17/click-clirunner-prompt-responses__iSC2mAL/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 65.8
+      },
+      {
+        "agent": "oracle",
+        "arch": "native",
+        "command": "harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-3 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "native",
+        "report_summary": {
+          "feature_passed": 43,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-arm64-3/2026-12-06__13-57-24/click-clirunner-prompt-responses__URY4ncC/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 67.4
+      },
+      {
+        "agent": "nop",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a nop -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 0,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/nop-amd64-1/2026-12-06__13-58-55/click-clirunner-prompt-responses__PpXv2Pi/result.json",
+        "reward": 0.0,
+        "reward_json_on_host": false,
+        "seconds": 129.0
+      },
+      {
+        "agent": "oracle",
+        "arch": "amd64",
+        "command": "DOCKER_DEFAULT_PLATFORM=linux/amd64 harbor run -p runs/click-cf19179e-s42-b1/packages/click-clirunner-prompt-responses -a oracle -k 1 -o runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-amd64-1 --no-delete -y",
+        "exception": false,
+        "exit_code": 0,
+        "ok": true,
+        "platform": "linux/amd64",
+        "report_summary": {
+          "feature_passed": 43,
+          "feature_total": 43,
+          "privilege_drop": true,
+          "regression_not_passed_count": 0,
+          "regression_total": 2434,
+          "suspicious_source": [],
+          "tamper_suspected": false
+        },
+        "result_path": "runs/click-cf19179e-s42-b1/evidence/click-clirunner-prompt-responses/harbor/oracle-amd64-1/2026-12-06__14-01-23/click-clirunner-prompt-responses__vXUZ5Ve/result.json",
+        "reward": 1.0,
+        "reward_json_on_host": false,
+        "seconds": 150.8
+      }
+    ]
+  },
+  "parity": {
+    "fast": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "harbor": {
+      "nop": 0.0,
+      "oracle": 1.0
+    },
+    "ok": true
+  },
+  "runner_sha_ok": true,
+  "valid": true
+}

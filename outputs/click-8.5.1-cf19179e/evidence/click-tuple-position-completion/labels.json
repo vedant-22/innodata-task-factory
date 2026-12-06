@@ -1,0 +1,35 @@
+{
+  "declared": {
+    "interaction_surfaces": [
+      "nargs option detection in _is_incomplete_option",
+      "multiple=True repeated occurrences",
+      "nargs>1 arguments with interspersed options and the -- marker",
+      "resilient parsing dropping partial multi-value values",
+      "Choice / Path / File element completions and CompletionItem types",
+      "custom Parameter shell_complete callbacks",
+      "--opt=value splitting in _resolve_incomplete"
+    ],
+    "interface_kind": "new method",
+    "mechanism": "completion logic",
+    "predicted_phase": "completion logic"
+  },
+  "difficulty": "L",
+  "interface_added": {
+    "kwarg": [
+      "Tuple.__init__(complete_items)"
+    ],
+    "method": [
+      "Tuple.shell_complete"
+    ]
+  },
+  "interface_kind": "new kwarg",
+  "mechanism": "completion logic",
+  "phase": "completion logic",
+  "phase_profile": {
+    "completion logic": 163,
+    "conversion and validation": 22,
+    "dispatch and lifecycle": 20
+  },
+  "task_kind": "opt_in_change",
+  "task_kind_declared": "opt_in_change"
+}

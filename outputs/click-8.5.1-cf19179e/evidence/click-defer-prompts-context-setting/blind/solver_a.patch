@@ -1,0 +1,169 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..fe70f66 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -147,6 +147,7 @@ def augment_usage_errors(
+ def iter_params_for_processing(
+     invocation_order: cabc.Sequence[Parameter],
+     declaration_order: cabc.Sequence[Parameter],
++    deferred: cabc.Collection[Parameter] = (),
+ ) -> list[Parameter]:
+     """Returns all declared parameters in the order they should be processed.
+ 
+@@ -156,21 +157,53 @@ def iter_params_for_processing(
+     The invocation order takes precedence over the declaration order. I.e. the
+     order in which the user provided them to the CLI is respected.
+ 
++    Parameters listed in ``deferred`` are processed after all the other
++    parameters of the same eagerness. The same invocation and declaration
++    order rules apply among them.
++
+     This behavior and its effect on callback evaluation is detailed at:
+     https://click.palletsprojects.com/en/stable/advanced/#callback-evaluation-order
++
++    .. versionchanged:: 8.6
++        Added the ``deferred`` parameter.
+     """
++    deferred_ids = {id(param) for param in deferred}
+ 
+-    def sort_key(item: Parameter) -> tuple[bool, float]:
++    def sort_key(item: Parameter) -> tuple[bool, bool, float]:
+         try:
+             idx: float = invocation_order.index(item)
+         except ValueError:
+             idx = float("inf")
+ 
+-        return not item.is_eager, idx
++        return not item.is_eager, id(item) in deferred_ids, idx
+ 
+     return sorted(declaration_order, key=sort_key)
+ 
+ 
++def _get_deferred_prompts(
++    ctx: Context,
++    opts: cabc.Mapping[str, t.Any],
++    params: cabc.Sequence[Parameter],
++) -> list[Parameter]:
++    """Return the options of a command whose processing is deferred because
++    :attr:`Context.defer_prompts` is enabled and they are about to prompt.
++
++    This is decided once the command line is parsed, before any parameter is
++    processed. It has no side effects: no callable default or callback is
++    called and no input is read.
++    """
++    if not ctx.defer_prompts or ctx.resilient_parsing:
++        return []
++
++    return [
++        param
++        for param in params
++        if isinstance(param, Option)
++        and not param.is_eager
++        and param._will_prompt(ctx, opts)
++    ]
++
++
+ class ParameterSource(enum.IntEnum):
+     """This is an :class:`~enum.IntEnum` that indicates the source of a
+     parameter's value.
+@@ -280,6 +313,15 @@ class Context:
+         value is not set, it defaults to the value from the parent
+         context. ``Command.show_default`` overrides this default for the
+         specific command.
++    :param defer_prompts: Process options that are about to prompt only
++        after every other parameter of the command has been processed, so
++        errors that need no interaction are reported before any prompt, and
++        a prompt's default or callback can use the values of all other
++        parameters. If this value is not set, it defaults to the value from
++        the parent context, or ``False`` without a parent.
++
++    .. versionchanged:: 8.6
++        Added the ``defer_prompts`` parameter.
+ 
+     .. versionchanged:: 8.2
+         The ``protected_args`` attribute is deprecated and will be removed in
+@@ -336,6 +378,7 @@ class Context:
+     auto_envvar_prefix: str | None
+     color: bool | None
+     show_default: bool | None
++    defer_prompts: bool
+     _close_callbacks: list[t.Callable[[], t.Any]]
+     _depth: int
+     _parameter_source: dict[str, ParameterSource]
+@@ -360,6 +403,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        defer_prompts: bool | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -507,6 +551,16 @@ class Context:
+         #: Show option default values when formatting help text.
+         self.show_default = show_default
+ 
++        if defer_prompts is None:
++            defer_prompts = parent.defer_prompts if parent is not None else False
++
++        #: Process options that are about to prompt only after every other
++        #: parameter of the command has been processed. Read when the
++        #: command processes its parameters for this context.
++        #:
++        #: .. versionadded:: 8.6
++        self.defer_prompts = bool(defer_prompts)
++
+         self._close_callbacks = []
+         self._depth = 0
+         self._parameter_source = {}
+@@ -1370,8 +1424,13 @@ class Command:
+ 
+         parser = self.make_parser(ctx)
+         opts, args, param_order = parser.parse_args(args=args)
++        params = self.get_params(ctx)
++        # With ``ctx.defer_prompts``, options that are about to prompt are
++        # processed after all other parameters. Decided before any parameter
++        # (eager ones included) is processed.
++        deferred = _get_deferred_prompts(ctx, opts, params)
+ 
+-        for param in iter_params_for_processing(param_order, self.get_params(ctx)):
++        for param in iter_params_for_processing(param_order, params, deferred):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+@@ -3680,6 +3739,36 @@ class Option(Parameter):
+ 
+         return value, source
+ 
++    def _will_prompt(self, ctx: Context, opts: cabc.Mapping[str, t.Any]) -> bool:
++        """Tell if processing this option with the values produced by the parser
++        would show its prompt, following the same rules as :meth:`consume_value`.
++
++        This has no side effects: no callable default, default map value or
++        callback is called and no input is read. A default or a default map entry
++        never prevents the prompt, so they are not looked at.
++
++        :meta private:
++        """
++        if self.prompt is None or ctx.resilient_parsing:
++            return False
++
++        value = opts.get(self.name, UNSET)
++
++        # Given on the command line as a bare flag without a value.
++        if value is FLAG_NEEDS_VALUE:
++            return True
++
++        # Given on the command line with a value (a multiple option used as a bare
++        # flag takes its activation value instead of prompting).
++        if value is not UNSET:
++            return False
++
++        # Supplied by an environment variable.
++        if self.value_from_envvar(ctx) is not None:
++            return False
++
++        return self.required or self.prompt_required
++
+     def process_value(self, ctx: Context, value: t.Any) -> t.Any:
+         # process_value has to be overridden on Options in order to capture
+         # `value == UNSET` cases before `type_cast_value()` gets called.

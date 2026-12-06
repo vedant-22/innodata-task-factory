@@ -1,0 +1,11 @@
+........................................................................ [ 98%]
+F                                                                        [100%]
+=================================== FAILURES ===================================
+______________________________ test_be4f47607818e ______________________________
+tests/test_se4f47607818e.py:6: in test_be4f47607818e
+    assert False
+E   assert False
+------------------ generated xml file: /tmp/tfrun/feature.xml ------------------
+=========================== short test summary info ============================
+FAILED tests/test_se4f47607818e.py::test_be4f47607818e - assert False
+1 failed, 72 passed in 1.02s

@@ -1,0 +1,271 @@
+diff --git a/src/click/_compat.py b/src/click/_compat.py
+index 8507a50..9760b37 100644
+--- a/src/click/_compat.py
++++ b/src/click/_compat.py
+@@ -377,7 +377,11 @@ def open_stream(
+     encoding: str | None = None,
+     errors: str | None = "strict",
+     atomic: bool = False,
++    skip_unchanged: bool = False,
+ ) -> tuple[t.IO[t.Any], bool]:
++    if skip_unchanged and not atomic:
++        raise ValueError("'skip_unchanged' requires 'atomic=True'.")
++
+     binary = "b" in mode
+     filename = os.fspath(filename)
+ 
+@@ -448,15 +452,64 @@ def open_stream(
+         os.chmod(tmp_filename, perm)  # in case perm includes bits in umask
+ 
+     f = _wrap_io_open(fd, mode, encoding, errors)
+-    af = _AtomicFile(f, tmp_filename, os.path.realpath(filename))
++    af = _AtomicFile(
++        f,
++        tmp_filename,
++        os.path.realpath(filename),
++        skip_unchanged=skip_unchanged,
++    )
+     return t.cast(t.IO[t.Any], af), True
+ 
+ 
++def _files_have_same_bytes(new_filename: str, old_filename: str) -> bool:
++    """Check if the regular file ``old_filename`` currently contains
++    exactly the same bytes as ``new_filename``. Any problem reading
++    either file, or ``old_filename`` not being a regular file, counts as
++    a difference.
++    """
++    import stat
++
++    try:
++        new_st = os.stat(new_filename)
++        old_st = os.stat(old_filename)
++    except OSError:
++        return False
++
++    if not stat.S_ISREG(old_st.st_mode) or not stat.S_ISREG(new_st.st_mode):
++        return False
++
++    if new_st.st_size != old_st.st_size:
++        return False
++
++    bufsize = 64 * 1024
++
++    try:
++        with open(new_filename, "rb") as new_f, open(old_filename, "rb") as old_f:
++            while True:
++                new_chunk = new_f.read(bufsize)
++                old_chunk = old_f.read(bufsize)
++
++                if new_chunk != old_chunk:
++                    return False
++
++                if not new_chunk:
++                    return True
++    except OSError:
++        return False
++
++
+ class _AtomicFile:
+-    def __init__(self, f: t.IO[t.Any], tmp_filename: str, real_filename: str) -> None:
++    def __init__(
++        self,
++        f: t.IO[t.Any],
++        tmp_filename: str,
++        real_filename: str,
++        skip_unchanged: bool = False,
++    ) -> None:
+         self._f = f
+         self._tmp_filename = tmp_filename
+         self._real_filename = real_filename
++        self._skip_unchanged = skip_unchanged
+         self.closed = False
+ 
+     @property
+@@ -467,7 +520,16 @@ class _AtomicFile:
+         if self.closed:
+             return
+         self._f.close()
+-        os.replace(self._tmp_filename, self._real_filename)
++
++        if self._skip_unchanged and _files_have_same_bytes(
++            self._tmp_filename, self._real_filename
++        ):
++            # The target already holds exactly these bytes. Leave it
++            # untouched and discard the temporary file.
++            os.remove(self._tmp_filename)
++        else:
++            os.replace(self._tmp_filename, self._real_filename)
++
+         self.closed = True
+ 
+     def __getattr__(self, name: str) -> t.Any:
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..10ab049 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -936,8 +936,16 @@ class File(ParamType[t.IO[t.Any]]):
+     be moved over to the original location.  This is useful if a file
+     regularly read by other users is modified.
+ 
++    With ``atomic=True``, ``skip_unchanged=True`` additionally compares the
++    written bytes with the bytes currently in the target file when the file
++    is closed. If they are identical, the temporary file is discarded and
++    the target file is left untouched.
++
+     See :ref:`file-args` for more information.
+ 
++    .. versionchanged:: 8.6.0
++        Added the ``skip_unchanged`` parameter.
++
+     .. versionchanged:: 2.0
+         Added the ``atomic`` parameter.
+     """
+@@ -950,6 +958,7 @@ class File(ParamType[t.IO[t.Any]]):
+     errors: str | None
+     lazy: bool | None
+     atomic: bool
++    skip_unchanged: bool
+ 
+     def __init__(
+         self,
+@@ -958,12 +967,17 @@ class File(ParamType[t.IO[t.Any]]):
+         errors: str | None = "strict",
+         lazy: bool | None = None,
+         atomic: bool = False,
++        skip_unchanged: bool = False,
+     ) -> None:
++        if skip_unchanged and not atomic:
++            raise ValueError("'skip_unchanged' requires 'atomic=True'.")
++
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.lazy = lazy
+         self.atomic = atomic
++        self.skip_unchanged = skip_unchanged
+ 
+     def to_info_dict(self) -> FileInfoDict:
+         return {
+@@ -995,7 +1009,12 @@ class File(ParamType[t.IO[t.Any]]):
+ 
+             if lazy:
+                 lf = _LazyFile(
+-                    value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                    value,
++                    self.mode,
++                    self.encoding,
++                    self.errors,
++                    atomic=self.atomic,
++                    skip_unchanged=self.skip_unchanged,
+                 )
+ 
+                 if ctx is not None:
+@@ -1004,7 +1023,12 @@ class File(ParamType[t.IO[t.Any]]):
+                 return t.cast("t.IO[t.Any]", lf)
+ 
+             f, should_close = open_stream(
+-                value, self.mode, self.encoding, self.errors, atomic=self.atomic
++                value,
++                self.mode,
++                self.encoding,
++                self.errors,
++                atomic=self.atomic,
++                skip_unchanged=self.skip_unchanged,
+             )
+ 
+             # If a context is provided, we automatically close the file
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..ac70462 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -114,6 +114,7 @@ class _LazyFile:
+     encoding: str | None
+     errors: str | None
+     atomic: bool
++    skip_unchanged: bool
+     _f: t.IO[t.Any] | None
+     should_close: bool
+ 
+@@ -124,12 +125,17 @@ class _LazyFile:
+         encoding: str | None = None,
+         errors: str | None = "strict",
+         atomic: bool = False,
++        skip_unchanged: bool = False,
+     ) -> None:
++        if skip_unchanged and not atomic:
++            raise ValueError("'skip_unchanged' requires 'atomic=True'.")
++
+         self.name = os.fspath(filename)
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.atomic = atomic
++        self.skip_unchanged = skip_unchanged
+ 
+         if self.name == "-":
+             self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+@@ -159,7 +165,12 @@ class _LazyFile:
+             return self._f
+         try:
+             rv, self.should_close = open_stream(
+-                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
++                self.name,
++                self.mode,
++                self.encoding,
++                self.errors,
++                atomic=self.atomic,
++                skip_unchanged=self.skip_unchanged,
+             )
+         except OSError as e:
+             from .exceptions import FileError
+@@ -385,6 +396,7 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    skip_unchanged: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -411,15 +423,40 @@ def open_file(
+         early, then closed until it is read again.
+     :param atomic: Write to a temporary file and replace the given file
+         on close.
++    :param skip_unchanged: Requires ``atomic=True``. On close, compare
++        the written bytes with the bytes currently in the given file and,
++        if they are identical, discard the temporary file instead of
++        replacing the given file.
++
++    .. versionchanged:: 8.6.0
++        Added the ``skip_unchanged`` parameter.
+ 
+     .. versionadded:: 3.0
+     """
++    if skip_unchanged and not atomic:
++        raise ValueError("'skip_unchanged' requires 'atomic=True'.")
++
+     if lazy:
+         return t.cast(
+-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
++            "t.IO[t.Any]",
++            _LazyFile(
++                filename,
++                mode,
++                encoding,
++                errors,
++                atomic=atomic,
++                skip_unchanged=skip_unchanged,
++            ),
+         )
+ 
+-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
++    f, should_close = open_stream(
++        filename,
++        mode,
++        encoding,
++        errors,
++        atomic=atomic,
++        skip_unchanged=skip_unchanged,
++    )
+ 
+     if not should_close:
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
