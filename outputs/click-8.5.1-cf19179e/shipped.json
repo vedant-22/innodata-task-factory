@@ -3,5 +3,30 @@
     "candidate": "m1-atomic-unchanged",
     "run_id": "click-cf19179e-m1",
     "task_id": "click-atomic-skip-unchanged"
+  },
+  {
+    "candidate": "g1c2",
+    "run_id": "click-cf19179e-s42-b1",
+    "task_id": "click-multi-value-container"
+  },
+  {
+    "candidate": "g2c3",
+    "run_id": "click-cf19179e-s42-b1",
+    "task_id": "click-defer-prompts-context-setting"
+  },
+  {
+    "candidate": "g3c3",
+    "run_id": "click-cf19179e-s42-b1",
+    "task_id": "click-pluggable-help-page"
+  },
+  {
+    "candidate": "g4c3",
+    "run_id": "click-cf19179e-s42-b1",
+    "task_id": "click-tuple-position-completion"
+  },
+  {
+    "candidate": "g5c3",
+    "run_id": "click-cf19179e-s42-b1",
+    "task_id": "click-clirunner-prompt-responses"
   }
 ]
