@@ -2,8 +2,8 @@
 models:
   - {id: claude-fable-5-2, role: "pipeline: cartographer, ideator, screener, spec writer, implementer, arbiter, adversary, triage", effort: "xhigh (ideator, spec writer, implementer, adversary), high (others)", access: "Claude Code CLI, headless (claude -p), Max subscription login"}
   - {id: claude-opus-5-5, role: "pipeline: test author, blind solver A, cosmetic judge", effort: "xhigh (test author, solver A), high (judge)", access: "Claude Code CLI, headless"}
-  - {id: claude-sonnet-5-5, alias: sonnet, role: "pipeline: blind solver B (difficulty signal only)", effort: default, access: "Claude Code CLI, headless"}
-  - {id: claude-opus-5-5, role: "building this repository: Claude Code in auto mode wrote most of the code under my direction, plus two reviewer agents at every milestone gate", effort: xhigh, access: "Claude Code CLI"}
+  - {id: claude-sonnet-5-5, alias: sonnet, role: "pipeline: blind solver B (difficulty signal only, configured, not run for the shipped set)", effort: default, access: "Claude Code CLI, headless"}
+  - {id: claude-opus-5-5, role: "building this repository: Claude Code in auto mode wrote most of the code under my direction, plus two reviewer agents at the first milestone gate", effort: xhigh, access: "Claude Code CLI"}
 tools:
   - {name: Claude Code CLI, version: "2.1.337", use: "model calls of the pipeline (structured and agent mode), recorded to cassettes/"}
   - {name: Harbor, version: "0.25.0", use: "task format, official nop and oracle runs, harbor lint"}
@@ -13,6 +13,4 @@ tools:
   - {name: pytest, version: "8.4.1 inside task images", use: "click's own test runner"}
   - {name: git, version: "2.52.0", use: "checkouts, patches, novelty search over upstream history"}
   - {name: GitHub CLI, version: "2.98.0", use: "read-only snapshot of open issues and pull request titles"}
-  - {name: python-pptx, use: "deck builder on the organiser's template"}
-  - {name: LibreOffice, use: "deck PDF export"}
   - {name: Jinja2, use: "prompt and package templates"}

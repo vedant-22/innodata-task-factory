@@ -61,7 +61,7 @@ Rule guards from the organiser's rules and my own experiments: G0 (the suite pas
 | Ideator, spec writer, implementer, adversary | Fable 5.2 | xhigh | Idea and spec quality decide realism and variation |
 | Cartographer, screener, arbiter, triage | Fable 5.2 | high | Routing and screening, cheaper |
 | Test author, blind solver A | Opus 5.5 | xhigh | A different model from the implementer, so agreement is evidence |
-| Blind solver B | Sonnet 5.5 | default | Difficulty signal only, never a gate |
+| Blind solver B | Sonnet 5.5 | default | Difficulty signal only, never a gate. Configured but not run for this set |
 | Cosmetic judge | Opus 5.5 | high | Structured verdict per task pair |
 
 Every role is one line in `factory.yaml`, so anyone with a key can swap a model. All tools and models are listed in `docs/tools.yaml`.
@@ -97,4 +97,4 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 
 ## 9. How I built this
 
-I designed the pipeline and its guards, and I reviewed the architecture in five rounds. Claude Code (Opus 5.5) wrote most of the code under that plan, running unattended overnight. Two reviewer agents scored the build against the judging criteria at every milestone, and their required fixes are logged in `ops/REVIEWS.md`. Every design change made during the build, with its reason, is in `ops/DECISIONS.md`.
+I designed the pipeline and its guards, and I reviewed the architecture in five rounds. Claude Code (Opus 5.5) wrote most of the code under that plan, running unattended overnight. Two reviewer agents scored the first milestone against the judging criteria, and their required fixes are logged in `ops/REVIEWS.md`. After that I stopped the milestone reviews to keep the build on time. Every design change made during the build, with its reason, is in `ops/DECISIONS.md`.
