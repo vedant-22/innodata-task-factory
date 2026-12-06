@@ -5,7 +5,7 @@ SET ?= $(shell ls -d outputs/*/ 2>/dev/null | head -1)
 HARBOR ?= uv run harbor
 FACTORY := uv run factory --repo $(REPO)
 
-.PHONY: setup doctor test selfcheck image verify demo replay reproduce run docs prepush clean
+.PHONY: setup doctor test selfcheck image verify demo replay reproduce run docs diversity prepush clean
 
 setup:            ## python env, clone of the target repo at the base commit, novelty refs
 	bash scripts/setup.sh $(REPO)
@@ -38,7 +38,14 @@ reproduce: replay ## same as replay
 demo:             ## end to end in under three minutes, no key (replayed answers, live Docker and Harbor)
 	$(FACTORY) demo $(if $(SET),--set $(SET),)
 
-docs prepush:
+docs:             ## report.json, then the number blocks of README and docs, then claims_check
+	$(FACTORY) report $(if $(SET),--set $(SET),)
+	$(FACTORY) docs $(if $(SET),--set $(SET),)
+
+diversity:        ## G16: derived labels, execution footprints, banner canary (Docker)
+	$(FACTORY) diversity $(if $(SET),--set $(SET),)
+
+prepush:
 	@echo "make $@ is not built yet"; exit 1
 
 run:              ## live run, batch 1 (needs a key or a Claude Code login)

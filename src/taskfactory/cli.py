@@ -87,6 +87,32 @@ def cmd_report(args):
     return 0
 
 
+def cmd_diversity(args):
+    from .config import load_adapter
+    from .evidence import diversity
+    from .sandbox import image
+    from .util import ROOT
+    from pathlib import Path
+    sets = [Path(args.set)] if args.set else sorted((ROOT / "outputs").glob("*/"))
+    sd = sets[0] if sets[0].is_absolute() else ROOT / sets[0]
+    a = load_adapter(args.repo)
+    res = diversity.run(a, image.ensure_image(a), sd)
+    fp = res["footprint"]
+    print(f"diversity: {res['distinct']}, label violations {res['label_violations']}, footprint max pair "
+          f"{fp['max_pair']} (banner pair {fp['banner_pair_jaccard']}), all pairs below controls "
+          f"{fp['all_pairs_below_controls']}, banner refused by G3 {res['banner_canary']['g3_refuses']}")
+    return 0 if res["passed_p0"] else 1
+
+
+def cmd_docs(args):
+    from .util import ROOT
+    from pathlib import Path
+    from . import docs
+    sets = [Path(args.set)] if args.set else sorted((ROOT / "outputs").glob("*/"))
+    sd = sets[0] if sets[0].is_absolute() else ROOT / sets[0]
+    return docs.main(sd)
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory", description="Coding task factory")
     p.add_argument("--repo", default=None, help="adapter yaml (default: default_adapter in factory.yaml)")
@@ -139,6 +165,12 @@ def main(argv=None):
     s.add_argument("--set")
     s.add_argument("--task")
     s.set_defaults(fn=cmd_demo)
+    s = sub.add_parser("docs", help="render report numbers into the docs, then claims_check")
+    s.add_argument("--set")
+    s.set_defaults(fn=cmd_docs)
+    s = sub.add_parser("diversity", help="G16: derived labels, execution footprints, banner canary (Docker)")
+    s.add_argument("--set")
+    s.set_defaults(fn=cmd_diversity)
     s = sub.add_parser("report", help="S11: report.json, REPORT.md and evidence/index.html for a task set")
     s.add_argument("--set")
     s.add_argument("--runs", help="comma-separated run ids (default: the runs in shipped.json)")
