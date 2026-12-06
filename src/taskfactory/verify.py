@@ -28,12 +28,25 @@ def main(set_dir: str | None, platform: str | None = None, only: str | None = No
         for agent in ("nop", "oracle"):
             r[agent] = harbor_lane.run(t, agent, out_root / t.name / agent, platform=platform)
         ok = r["nop"]["reward"] == 0.0 and r["oracle"]["reward"] == 1.0
+        # The grader's own report must agree: no crash, privileges dropped, no tamper signal.
+        notes = []
+        for ag in ("nop", "oracle"):
+            rep = r[ag].get("report") or {}
+            if r[ag].get("exception"):
+                notes.append(f"{ag}: harbor exception")
+            if not rep:
+                notes.append(f"{ag}: no grader report")
+            elif not rep.get("privilege_drop") or rep.get("tamper_suspected"):
+                notes.append(f"{ag}: privilege_drop={rep.get('privilege_drop')} tamper={rep.get('tamper_suspected')}")
+        ok = ok and not notes
         bad += not ok
-        rows.append({"task": t.name, "nop": r["nop"]["reward"], "oracle": r["oracle"]["reward"], "ok": ok,
+        rows.append({"task": t.name, "nop": r["nop"]["reward"], "oracle": r["oracle"]["reward"], "ok": ok, "notes": notes,
                      "seconds": r["nop"]["seconds"] + r["oracle"]["seconds"],
                      "commands": [r["nop"]["command"], r["oracle"]["command"]]})
-        print(f"{t.name:42s} {str(r['nop']['reward']):>5s} {str(r['oracle']['reward']):>7s}  {'ok' if ok else 'MISMATCH'}",
-              flush=True)
+        print(f"{t.name:42s} {str(r['nop']['reward']):>5s} {str(r['oracle']['reward']):>7s}  {'ok' if ok else 'MISMATCH'}"
+              + (f"  ({'; '.join(notes)})" if notes else ""), flush=True)
+        for ag in ("nop", "oracle"):
+            print(f"    $ {r[ag]['command']}", flush=True)
     write_json(out_root / "summary.json", rows)
     print(f"verify: {len(rows) - bad} of {len(rows)} tasks give nop 0.0 and oracle 1.0"
           + ("" if not bad else f", {bad} MISMATCH"))
