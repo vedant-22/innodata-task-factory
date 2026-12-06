@@ -1,0 +1,69 @@
+uv run factory --repo adapters/click.yaml demo --set outputs/click-8.5.1-cf19179e/
+==============================================================================
+make demo: model answers are REPLAYED from cassettes/ (no key needed).
+Docker runs and the two Harbor commands are LIVE on this machine.
+Repository pallets/click at cf19179e8e2fd54c601378cec9e0d21bb12b6fb1, run click-cf19179e-s42-b1
+==============================================================================
+
+[1/4] S0 to S4: ingest, map, ideate, screen, select
+17:03:04 run click-cf19179e-s42-b1 mode=replay factory=512c3cfd81-54121d7c51
+17:03:09 S0 ingest  run 1/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  4.14s
+17:03:13 S0 ingest  run 2/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  4.06s
+17:03:17 S0 ingest  run 3/3: {'passed': 2434, 'xfailed': 1, 'skipped': 24}  4.08s
+17:03:17 S0 ingest  G0 pass  {'passed': 2434, 'xfailed': 1, 'skipped': 24}  identical=True
+17:03:17 S1 map: 74 issues, 16 usable as grounding
+17:03:17 S2 ideate value sources and command lifecycle: 4 candidates
+17:03:17 S2 ideate parsing and conversion: 4 candidates
+17:03:17 S2 ideate rendering and introspection: 4 candidates
+17:03:17 S2 ideate errors and completion: 4 candidates
+17:03:17 S2 ideate I/O and the test runner: 4 candidates
+17:03:21 S3 screen: 12 of 20 passed
+17:03:21 S4 select: ['g4c3', 'g5c3', 'g2c3', 'g1c2', 'g3c3'] spares ['g4c2', 'g5c2', 'g2c2'] checks {'distinct_mechanisms': 5, 'distinct_phases': 5, 'interface_kinds': 4, 'issue_grounded': 2, 'surface_union': ['CliRunner', 'callbacks', 'chaining', 'completion', 'context inheritance', 'default_map', 'envvar', 'error messages', 'help output', 'parameter source', 'prompt'], 'surfaces': {'g4c3': ['callbacks', 'completion'], 'g5c3': ['CliRunner', 'error messages', 'prompt'], 'g2c3': ['CliRunner', 'callbacks', 'chaining', 'context inheritance', 'default_map', 'envvar', 'error messages', 'parameter source', 'prompt'], 'g1c2': ['callbacks', 'default_map', 'envvar', 'help output'], 'g3c3': ['chaining', 'context inheritance', 'error messages', 'help output']}, 'violations': []}
+17:03:21 stopping after S4 as asked
+  rejected g1c1: Opt-in short options that refuse an attached value (all -> grounding issue 742 not usable (stance delegated, kind feature, exclud
+  rejected g2c1: Per-context parameters via `extra_params`, without touc -> keep-out: already on upstream main (the novelty canary)
+  rejected g3c1: Titled help sections for options and arguments via a `h -> keep-out: delegated to Cloup and rich-click (issue 373 thread)
+  rejected g3c2: `Context.to_args()`: serialize a parsed context back to -> grounding issue 1279 not usable (stance supportive, kind feature, excl
+  rejected g3c4: Context-inherited `show_range` and `show_envvar` switch -> grounding issue 2679 not usable (stance delegated, kind feature, exclu
+  rejected g4c1: Configurable styles for error output via an inherited ` -> keep-out: already on upstream main (the novelty canary)
+
+[2/4] S5 to S8 for one task: click-multi-value-container (spec, patch and tests replayed, states run live)
+17:03:21 run click-cf19179e-s42-b1 mode=replay factory=512c3cfd81-54121d7c51
+17:03:21 S0 ingest  G0 pass (cached)  {'passed': 2434, 'skipped': 24, 'xfailed': 1}
+17:03:21 [g1c2] start: container= for multi-value parameters: collect into list, set or frozenset
+17:03:21 [g1c2] S5 spec attempt 1: 12 requirements, G4 pass
+17:03:21 [g1c2] S7 tests attempt 1: 71 cases, G6 pass
+17:03:22 [g1c2] S6 implement attempt 1: 147 changed lines, G5 pass
+17:03:28 [g1c2]     S8 base run 1: 0/71 feature passed, 5.95s
+17:03:34 [g1c2]     S8 base run 2: 0/71 feature passed, 6.38s
+17:03:41 [g1c2]     S8 base run 3: 0/71 feature passed, 6.37s
+17:03:45 [g1c2]     S8 reference run 1: 71/71 feature passed, 4.73s
+17:03:50 [g1c2]     S8 reference run 2: 71/71 feature passed, 4.62s
+17:03:55 [g1c2]     S8 reference run 3: 71/71 feature passed, 4.54s
+17:03:55 [g1c2] S8 round 1: f2p=71 p2p=2434 agree=True disagreements=0 examples_bad=[]
+17:03:56 [g1c2] packaged click-multi-value-container (6b6aaa74ab78)
+17:03:56 done: 0 valid of 1; model calls this process 0, drift 0
+
+[3/4] The organiser's two commands on the shipped package outputs/click-8.5.1-cf19179e/tasks/click-multi-value-container
+  $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-multi-value-container -a nop -k 1 -o jobs/demo-20261206-170304/nop --no-delete -y
+    reward 0.0   feature tests passed 0/71   regressions failed 0/2434   (35.4 s)
+  $ harbor run -p outputs/click-8.5.1-cf19179e/tasks/click-multi-value-container -a oracle -k 1 -o jobs/demo-20261206-170304/oracle --no-delete -y
+    reward 1.0   feature tests passed 71/71   regressions failed 0/2434   (34.5 s)
+
+[4/4] Every shipped task (from report.json, re-check with `make verify`)
+  click-atomic-skip-unchanged                  I/O side effects           nop [0.0] oracle [1.0]  VALID
+  click-multi-value-container                  dispatch and lifecycle     nop [0.0] oracle [1.0]  VERIFIED
+  click-defer-prompts-context-setting          dispatch and lifecycle     nop [0.0] oracle [1.0]  VERIFIED
+  click-pluggable-help-page                    rendering                  nop [0.0] oracle [1.0]  VALID
+  click-tuple-position-completion              completion logic           nop [0.0] oracle [1.0]  VALID
+  click-clirunner-prompt-responses             test-runner utilities      nop [0.0] oracle [1.0]  VALID
+  click-choice-callable-choices                conversion and validation  nop [0.0] oracle [1.0]  VALID
+  click-param-processing-order-setting         dispatch and lifecycle     nop [0.0] oracle [1.0]  VALID
+  click-option-inherit-value                   dispatch and lifecycle     nop [0.0] oracle [1.0]  VALID
+  click-strict-default-map                     dispatch and lifecycle     nop [0.0] oracle [1.0]  VALID
+  click-command-error-handler                  dispatch and lifecycle     nop [0.0] oracle [1.0]  VALID
+
+demo finished in 121 s
+real 121.12
+user 12.05
+sys 4.00

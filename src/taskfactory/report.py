@@ -355,6 +355,23 @@ def render_md(rep: dict) -> str:
     return "\n".join(lines)
 
 
+def _div_html(div: dict, e) -> str:
+    """Diversity as a short summary and one table row per task. The raw numbers stay in diversity.json."""
+    d, fp, cos = div.get("distinct", {}), div.get("footprint", {}), div.get("instruction_cosine", {})
+    by_batch = div.get("label_violations_by_batch", {})
+    viol = "; ".join(f"{e(r)}: {e(', '.join(v)) if v else 'none'}" for r, v in by_batch.items()) or "none"
+    rows = "".join(f"<tr><td>{e(t)}</td><td>{e(x['predicted_phase'])}</td><td>{e(x['mechanism'])}</td>"
+                   f"<td>{e(x['interface_kind'])}</td><td>{len(x.get('interaction_surfaces', []))}</td></tr>"
+                   for t, x in div.get("derived_labels", {}).items())
+    return (f"<p>Labels derived from the finished patches: {d.get('phases')} phases, {d.get('mechanisms')} mechanisms, "
+            f"{d.get('interface_kinds')} interface kinds, {d.get('surfaces_union')} distinct interaction surfaces. "
+            f"Repeats of derived labels inside a batch: {viol}. "
+            f"Execution footprint overlap (Jaccard): largest pair {fp.get('max_pair')}, median {fp.get('median_pair')}, "
+            f"against the banner canary pair {fp.get('banner_pair_jaccard')}. "
+            f"Largest instruction text similarity (cosine): {cos.get('max')}. Raw numbers: diversity.json.</p>"
+            f"<table><tr><th>Task</th><th>Phase</th><th>Mechanism</th><th>Interface</th><th>Surfaces</th></tr>{rows}</table>")
+
+
 def render_html(rep: dict, set_dir: Path) -> str:
     e = lambda x: html.escape(str(x))  # noqa: E731
     c = rep["counts"]
@@ -391,9 +408,9 @@ def render_html(rep: dict, set_dir: Path) -> str:
                 f"<a href='{e(r['task_id'])}/'>evidence</a>.</p>"
                 + (f"<p>T3 wrong implementations:</p><ul>{vs}</ul>" if vs else ""))
     div = rep.get("diversity") or {}
-    div_html = f"<pre>{e(json.dumps(div, indent=1)[:4000])}</pre>" if div else "<p>Not computed for this set.</p>"
+    div_html = _div_html(div, e) if div else "<p>Not computed for this set.</p>"
     runs = "".join(f"<li>{e(rid)}: batch {e(p['batch'])}, seed {e(p['seed'])}, selected {p['selected']}, built "
-                   f"{p['built']}, {e(p['statuses'])}</li>" for rid, p in rep["runs"].items())
+                   f"{p['built']}, " + e(", ".join(f"{k} {v}" for k, v in p['statuses'].items())) + "</li>" for rid, p in rep["runs"].items())
     f = rep["funnel"]
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{e(rep['set'])}</title>
 <style>body{{font:15px/1.5 -apple-system,Segoe UI,sans-serif;max-width:1240px;margin:2rem auto;padding:0 1rem;color:#1d2433}}
@@ -406,13 +423,13 @@ th{{background:#eef1f5}}code,pre{{background:#f3f5f8;padding:0 .25rem}}pre{{padd
 Docker {e(rep['versions']['docker'])}. Every number on this page comes from <code>report.json</code>.</p>
 <div class="big"><div><b>{c['shipped']}</b>tasks shipped</div><div><b>{c['valid']}</b>VALID (nop 0.0, oracle 1.0)</div>
 <div><b>{c['verified']}</b>VERIFIED (all gates + blind solve)</div><div><b>{c['harbor_runs']}</b>official Harbor runs</div>
-<div><b>{rep['canaries']['runner']['ok']} of {rep['canaries']['runner']['total']}</b>runner canaries rejected</div></div>
+<div><b>{rep['canaries']['runner']['ok']} of {rep['canaries']['runner']['total']}</b>grader canaries score as expected</div></div>
 <h2>Results</h2><table><tr><th>Task</th><th>Batch</th><th>Phase (derived)</th><th>Mechanism</th><th>Interface</th><th>F2P</th><th>P2P</th>
 <th>nop arm64</th><th>oracle arm64</th><th>nop amd64</th><th>oracle amd64</th><th>T1 hunks killed</th><th>T3 wrong impls killed</th>
 <th>Blind solve</th><th>Novelty</th><th>Status</th></tr>{task_rows}</table>
 <p>Re-check without a key: <code>make verify</code> (organiser's commands), <code>make replay</code> (rebuild every package byte for byte),
 <code>make selfcheck</code> (canaries).</p>
-<h2>Guards and canaries</h2><p>Nine cheat patches and five normal cases against the hardened grader.</p>
+<h2>Guards and canaries</h2><p>Eight cheat patches, one hang and five normal cases against the hardened grader. Each must get exactly the expected reward.</p>
 <table><tr><th>Canary</th><th>What it tries</th><th>Expected</th><th>Observed</th><th>Tamper flag</th><th>OK</th></tr>{can}</table>
 {('<table><tr><th>Gate</th><th>Known-bad input</th><th>Expected</th><th>Observed</th><th>OK</th></tr>' + gcan + '</table>') if gcan else ''}
 <h2>Gate firings on real candidates</h2><table><tr><th>Gate</th><th>Checks</th><th>Evaluations</th><th>Fired</th><th>Examples</th></tr>{gates}</table>
