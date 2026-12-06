@@ -114,7 +114,7 @@ def results_block(rep: dict) -> str:
 def headline_block(rep: dict) -> str:
     c, imp, fun = rep["counts"], rep["impact"], rep["funnel"]
     lines = [f"- {c['shipped']} tasks shipped, {c['valid']} pass the organiser's nop and oracle commands, "
-             f"{c['machine_verified']} are machine-verified (every gate plus a blind solve).",
+             f"{c['verified']} are VERIFIED (every gate plus a blind solve).",
              f"- {fun['candidates']} ideas generated, {fun['screened_pass']} passed screening, "
              f"{fun['started']} built, {fun['dropped']} dropped by a gate.",
              f"- {imp['cost_usd_list_price_equivalent']} USD of model calls in total "
