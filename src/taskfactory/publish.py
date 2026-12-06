@@ -54,7 +54,9 @@ def publish(a: Adapter, run_ids: list[str], out_root: Path | None = None, status
                     run_name = res.parents[2].name
                     d = ev / "matrix" / run_name
                     d.mkdir(parents=True, exist_ok=True)
-                    shutil.copy2(res, d / "result.json")
+                    # Harbor writes absolute host paths. Shipped evidence uses repo-relative ones.
+                    txt = res.read_text().replace(f"file://{ROOT}/", "file://./").replace(f"{ROOT}/", "./")
+                    (d / "result.json").write_text(txt)
                     for f in ("report.json", "reward.txt", "test-stdout.txt", "regression.log", "feature.log"):
                         src = res.parent / "verifier" / f
                         if src.exists():

@@ -2,15 +2,15 @@
     "id": "7ba2c8aa-e119-4c78-9e44-7292921a2c15",
     "task_name": "taskfactory/click-atomic-skip-unchanged",
     "trial_name": "click-atomic-skip-unchanged__Dqwvu99",
-    "trial_uri": "file:///Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/evidence/click-atomic-skip-unchanged/harbor/oracle-arm64-1/2026-12-06__09-45-09/click-atomic-skip-unchanged__Dqwvu99",
+    "trial_uri": "file://./runs/click-cf19179e-m1/evidence/click-atomic-skip-unchanged/harbor/oracle-arm64-1/2026-12-06__09-45-09/click-atomic-skip-unchanged__Dqwvu99",
     "task_id": {
-        "path": "/Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged"
+        "path": "./runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged"
     },
     "source": null,
     "task_checksum": "85d94034b05260e84a2dffa3a3189114c18294b71569ee6b1dcf5517da63c92f",
     "config": {
         "task": {
-            "path": "/Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged",
+            "path": "./runs/click-cf19179e-m1/packages/click-atomic-skip-unchanged",
             "git_url": null,
             "git_commit_id": null,
             "name": null,
@@ -20,7 +20,7 @@
             "source": null
         },
         "trial_name": "click-atomic-skip-unchanged__Dqwvu99",
-        "trials_dir": "/Users/vedantiwari/Innodata-Hackathon/runs/click-cf19179e-m1/evidence/click-atomic-skip-unchanged/harbor/oracle-arm64-1/2026-12-06__09-45-09",
+        "trials_dir": "./runs/click-cf19179e-m1/evidence/click-atomic-skip-unchanged/harbor/oracle-arm64-1/2026-12-06__09-45-09",
         "install_only": false,
         "timeout_multiplier": 1.0,
         "agent_timeout_multiplier": null,
