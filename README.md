@@ -9,9 +9,25 @@ Base: pallets/click at release 8.5.1, commit `cf19179e8e2fd54c601378cec9e0d21bb1
 ## Results
 
 <!-- tf:headline -->
+- 11 tasks shipped, 11 pass the organiser's nop and oracle commands, 2 are VERIFIED (every gate plus a blind solve).
+- 20 ideas generated, 12 passed screening, 11 built, 0 dropped by a gate.
+- 145.13 USD of model calls in total (13.19 USD per valid task). API list-price equivalent reported by Claude Code. The run used a subscription.
 <!-- /tf:headline -->
 
 <!-- tf:results -->
+| Task | Area (derived phase) | Mechanism | nop | oracle | T1 hunks killed | T3 wrong impls killed | Blind solve | Status |
+|---|---|---|---|---|---|---|---|---|
+| `click-atomic-skip-unchanged` | I/O side effects | I/O side-effect semantics | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 10 of 10 | 5 of 6 | 1.00 | VALID |
+| `click-multi-value-container` | dispatch and lifecycle | conversion or validation rule | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 10 of 10 | 6 of 6 | 1.00 | VERIFIED |
+| `click-defer-prompts-context-setting` | dispatch and lifecycle | dispatch or lifecycle protocol | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 6 of 6 | 6 of 6 | 1.00 | VERIFIED |
+| `click-pluggable-help-page` | rendering | new extension hook | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 8 of 9 | 5 of 6 | 1.00 | VALID |
+| `click-tuple-position-completion` | completion logic | completion logic | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 9 of 9 | 6 of 6 | 1.00 | VALID |
+| `click-clirunner-prompt-responses` | test-runner utilities | test-runner capability | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 11 of 11 | 6 of 6 | 1.00 | VALID |
+| `click-choice-callable-choices` | conversion and validation | lazy or context-dependent configuration | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 5 of 6 | 6 of 6 | 1.00 | VALID |
+| `click-param-processing-order-setting` | dispatch and lifecycle | dispatch or lifecycle protocol | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 4 of 4 | 6 of 6 | 1.00 | VALID |
+| `click-option-inherit-value` | dispatch and lifecycle | value-source precedence | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 8 of 8 | 6 of 6 | 1.00 | VALID |
+| `click-strict-default-map` | dispatch and lifecycle | conversion or validation rule | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 5 of 5 | 6 of 6 | 0.97 | VALID |
+| `click-command-error-handler` | dispatch and lifecycle | dispatch or lifecycle protocol | 0.0, 0.0, 0.0 | 1.0, 1.0, 1.0 | 4 of 4 | 6 of 6 | 1.00 | VALID |
 <!-- /tf:results -->
 
 nop and oracle are the organiser's two Harbor commands, three runs each on arm64 (one more of each on amd64 is in the evidence). T1 reverts each hunk of the reference patch. T3 asks a model for plausible wrong implementations, each one aimed at a single requirement. The blind solve gives a fresh model session only `instruction.md`. VALID means the organiser's matrix passes. VERIFIED also needs every extra gate and the blind solve.
@@ -62,7 +78,7 @@ harbor run -p <task_dir> -a oracle -k 1 -o <out_dir> --no-delete -y
 6. **S9 matrix.** The organiser's two Harbor commands, plus 5 + 5 repeats in a fast lane that must give the same rewards.
 7. **S10 harden.** Requirement tracing, hunk-revert and targeted mutants, a blind solve, spec closure and leak checks. A novelty check runs the feature tests on three upstream heads.
 
-The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses from the agent container. Nine cheat patches (reward file writes, reporter patching, a daemon, forged results and more) all score 0.0.
+The grader runs Harbor's `separate` verifier mode. Only `/app/src/click` crosses from the agent container. Eight cheat patches (reward file writes, reporter patching, a daemon, forged results and more) all score 0.0. A ninth canary hangs inside the feature: it times out and keeps only the 0.2 its honest half earns.
 
 ## Where things are
 

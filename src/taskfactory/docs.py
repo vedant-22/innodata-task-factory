@@ -27,6 +27,7 @@ def _numbers(obj, out: set):
         if isinstance(obj, float):
             out.add(_canon(round(obj)))
             out.add(_canon(round(obj, 1)))
+            out.add(_canon(round(obj, 2)))  # rewards shown with two decimals
         return
     if isinstance(obj, dict):
         for v in obj.values():
@@ -129,6 +130,7 @@ def cue_block(rep: dict) -> str:
     blind = [t["blind_a"]["reward"] for t in rep["tasks"] if t["blind_a"].get("reward") is not None]
     solved = sum(1 for x in blind if x == 1.0)
     rp = rep.get("replay") or {}
+    cheats = [i for i in can.get("runner", {}).get("items", []) if re.match(r"c\d+_", i["canary"])]
     caught = rep.get("caught_after_matrix", {})
     lines = [
         f"- Tasks shipped: {c['shipped']}. VALID (organiser's nop 0.0 and oracle 1.0): {c['valid']}. "
@@ -142,7 +144,9 @@ def cue_block(rep: dict) -> str:
         f"- Hunk reverts killed (T1): {mut['t1_killed']} of {mut['t1_graded']}. "
         f"Targeted wrong implementations killed (T3): {mut['t3_killed']} of {mut['t3_valid']}.",
         f"- Blind solves at reward 1.0: {solved} of {len(blind)} tried.",
-        f"- Cheat canaries scored 0.0: {can.get('runner', {}).get('ok', 0)} of {can.get('runner', {}).get('total', 0)}.",
+        f"- Grader canaries with the expected reward: {can.get('runner', {}).get('ok', 0)} of "
+        f"{can.get('runner', {}).get('total', 0)}. Cheat patches among them: {len(cheats)}, "
+        f"each scored {'at most the honest partial reward' if any(i['expected'] for i in cheats) else '0.0'}.",
         f"- Findings by the extra gates on tasks that already passed the official matrix: {caught.get('count', 0)}.",
         f"- Model cost: {imp['cost_usd_list_price_equivalent']} USD in total, {imp['cost_per_valid_task_usd']} USD "
         f"per valid task, {imp['model_calls_per_task']} model calls per task. {imp['cost_note']}",
@@ -160,8 +164,9 @@ def render_blocks(path: Path, blocks: dict[str, str]) -> bool:
     text = path.read_text()
     new = text
     for name, body in blocks.items():
-        pat = re.compile(rf"(<!-- tf:{name} -->\n).*?(\n<!-- /tf:{name} -->)", re.S)
-        new = pat.sub(lambda m: m.group(1) + body + m.group(2), new)
+        # The body may be empty on the first render, so the open and close markers can be adjacent.
+        pat = re.compile(rf"(<!-- tf:{name} -->\n)(?:.*?\n)?(<!-- /tf:{name} -->)", re.S)
+        new = pat.sub(lambda m: m.group(1) + body + "\n" + m.group(2), new)
     if new != text:
         path.write_text(new)
     return new != text

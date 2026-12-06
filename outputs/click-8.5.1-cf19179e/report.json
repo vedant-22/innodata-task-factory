@@ -127,33 +127,1098 @@
     }
   },
   "caught_after_matrix": {
-    "count": 0,
-    "items": []
+    "count": 14,
+    "items": [
+      {
+        "gate": "T3",
+        "task": "click-atomic-skip-unchanged"
+      },
+      {
+        "gate": "T1",
+        "task": "click-pluggable-help-page"
+      },
+      {
+        "gate": "T3",
+        "task": "click-pluggable-help-page"
+      },
+      {
+        "gate": "G11",
+        "task": "click-pluggable-help-page"
+      },
+      {
+        "gate": "G11",
+        "task": "click-tuple-position-completion"
+      },
+      {
+        "gate": "G10",
+        "task": "click-clirunner-prompt-responses"
+      },
+      {
+        "gate": "G11",
+        "task": "click-clirunner-prompt-responses"
+      },
+      {
+        "gate": "T1",
+        "task": "click-choice-callable-choices"
+      },
+      {
+        "gate": "G11",
+        "task": "click-choice-callable-choices"
+      },
+      {
+        "gate": "G10",
+        "task": "click-param-processing-order-setting"
+      },
+      {
+        "gate": "G11",
+        "task": "click-option-inherit-value"
+      },
+      {
+        "gate": "G13",
+        "task": "click-strict-default-map"
+      },
+      {
+        "gate": "G11",
+        "task": "click-strict-default-map"
+      },
+      {
+        "gate": "G11",
+        "task": "click-command-error-handler"
+      }
+    ]
   },
   "counts": {
-    "amd64_checked": 6,
-    "batches": 1,
-    "distinct_interface_kinds": 3,
-    "distinct_mechanisms": 6,
-    "distinct_phases": 5,
-    "f2p_total": 288,
-    "harbor_runs": 48,
+    "amd64_checked": 11,
+    "batches": 2,
+    "distinct_interface_kinds": 4,
+    "distinct_mechanisms": 8,
+    "distinct_phases": 6,
+    "f2p_total": 497,
+    "harbor_runs": 88,
     "p2p_per_task": 2434,
-    "shipped": 6,
-    "valid": 6,
-    "verified": 0
+    "shipped": 11,
+    "valid": 11,
+    "verified": 2
   },
-  "diversity": {},
+  "diversity": {
+    "banner_canary": {
+      "g3_reasons": [
+        "mechanism repeated",
+        "phase repeated",
+        "banner-byte_size and banner-duration share more than half of their surfaces"
+      ],
+      "g3_refuses": true,
+      "jaccard": 1.0
+    },
+    "derived_labels": {
+      "click-atomic-skip-unchanged": {
+        "id": "click-atomic-skip-unchanged",
+        "interaction_surfaces": [
+          "environment variables",
+          "lazy files",
+          "the '-' stdout convention",
+          "to_info_dict"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "I/O side-effect semantics",
+        "predicted_phase": "I/O side effects"
+      },
+      "click-choice-callable-choices": {
+        "id": "click-choice-callable-choices",
+        "interaction_surfaces": [
+          "context inheritance (parent context of a subcommand)",
+          "environment variables, default_map and option defaults",
+          "help output",
+          "parameter processing order and is_eager",
+          "prompts",
+          "shell completion",
+          "to_info_dict"
+        ],
+        "interface_kind": "new method",
+        "mechanism": "lazy or context-dependent configuration",
+        "predicted_phase": "conversion and validation"
+      },
+      "click-clirunner-prompt-responses": {
+        "id": "click-clirunner-prompt-responses",
+        "interaction_surfaces": [
+          "CliRunner `input` stream (positional fallback and abort on end of input)",
+          "environment variables (Option envvar)",
+          "options with hide_input and confirmation_prompt (password_option)",
+          "prompt retry loop after a type conversion error",
+          "prompts written to stderr (err=True) and the separate Result.stdout / Result.stderr streams"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "test-runner capability",
+        "predicted_phase": "test-runner utilities"
+      },
+      "click-command-error-handler": {
+        "id": "click-command-error-handler",
+        "interaction_surfaces": [
+          "Context.invoke / Context.forward",
+          "Group.result_callback",
+          "command chaining",
+          "context inheritance (parent context chain)",
+          "error messages (UsageError context augmentation)",
+          "resource cleanup (Context.call_on_close / Context.with_resource)"
+        ],
+        "interface_kind": "new method",
+        "mechanism": "dispatch or lifecycle protocol",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-defer-prompts-context-setting": {
+        "id": "click-defer-prompts-context-setting",
+        "interaction_surfaces": [
+          "callbacks and callable defaults reading ctx.params",
+          "context inheritance",
+          "default_map",
+          "environment variables"
+        ],
+        "interface_kind": "new context setting",
+        "mechanism": "dispatch or lifecycle protocol",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-multi-value-container": {
+        "id": "click-multi-value-container",
+        "interaction_surfaces": [
+          "default_map",
+          "environment variables",
+          "help output (show_default)",
+          "multi flags with flag_value",
+          "parameter callbacks",
+          "required check and MissingParameter error messages"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "conversion or validation rule",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-option-inherit-value": {
+        "id": "click-option-inherit-value",
+        "interaction_surfaces": [
+          "context inheritance across nested groups and command chaining",
+          "default_map nested by info_name",
+          "deprecated-parameter warning",
+          "environment variables and auto_envvar_prefix",
+          "get_parameter_source / set_parameter_source",
+          "prompts",
+          "type conversion and parameter callbacks"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "value-source precedence",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-param-processing-order-setting": {
+        "id": "click-param-processing-order-setting",
+        "interaction_surfaces": [
+          "automatic --help option and version_option eager callbacks",
+          "context inheritance to subcommands and context_settings override",
+          "ctx.get_parameter_source inside callbacks",
+          "multiple=True options",
+          "prompts via CliRunner input"
+        ],
+        "interface_kind": "new context setting",
+        "mechanism": "dispatch or lifecycle protocol",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-pluggable-help-page": {
+        "id": "click-pluggable-help-page",
+        "interaction_surfaces": [
+          "--help option output",
+          "Context.formatter_class / make_formatter / terminal_width",
+          "context inheritance (group to subcommand through the context chain)",
+          "existing Command subclass format_* overrides",
+          "no_args_is_help",
+          "usage line in usage error messages"
+        ],
+        "interface_kind": "new class",
+        "mechanism": "new extension hook",
+        "predicted_phase": "rendering"
+      },
+      "click-strict-default-map": {
+        "id": "click-strict-default-map",
+        "interaction_surfaces": [
+          "callbacks (eager options loading a config into ctx.default_map)",
+          "command chaining",
+          "context inheritance",
+          "shell completion / resilient_parsing"
+        ],
+        "interface_kind": "new context setting",
+        "mechanism": "conversion or validation rule",
+        "predicted_phase": "dispatch and lifecycle"
+      },
+      "click-tuple-position-completion": {
+        "id": "click-tuple-position-completion",
+        "interaction_surfaces": [
+          "--opt=value splitting of the incomplete word in shell completion",
+          "Path / File completion markers and shell output formatting",
+          "command-line parsing: interspersed options and the -- marker",
+          "custom shell_complete= callbacks on parameters",
+          "groups and subcommand contexts",
+          "multiple=True options (repeated occurrences)"
+        ],
+        "interface_kind": "new kwarg",
+        "mechanism": "completion logic",
+        "predicted_phase": "completion logic"
+      }
+    },
+    "distinct": {
+      "interface_kinds": 4,
+      "mechanisms": 8,
+      "phases": 6,
+      "surfaces_union": 53
+    },
+    "footprint": {
+      "all_pairs_below_controls": false,
+      "banner_pair_jaccard": 1.0,
+      "core_size": 84,
+      "max_pair": 0.775,
+      "median_pair": 0.45,
+      "pairs": [
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-choice-callable-choices",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.194
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-clirunner-prompt-responses",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.227
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-command-error-handler",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.224
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-defer-prompts-context-setting",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.24
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-multi-value-container",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.222
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.233
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.227
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.185
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.125
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.301
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-clirunner-prompt-responses",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.219
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-command-error-handler",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.45
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-defer-prompts-context-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.542
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-multi-value-container",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.567
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.551
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.682
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.615
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.601
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.452
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-command-error-handler",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.2
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-defer-prompts-context-setting",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.318
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-multi-value-container",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.228
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.293
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.252
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.162
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.161
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.237
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-defer-prompts-context-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.728
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-multi-value-container",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.479
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.597
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.547
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.613
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.451
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.365
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-multi-value-container",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.523
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.775
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.702
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.582
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.449
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.409
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-option-inherit-value",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.489
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.688
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.657
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.497
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.327
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-param-processing-order-setting",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.693
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.545
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.47
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.384
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-pluggable-help-page",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.704
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.627
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.353
+        },
+        {
+          "a": "click-pluggable-help-page",
+          "b": "click-strict-default-map",
+          "below_banner": true,
+          "below_halves": false,
+          "jaccard": 0.612
+        },
+        {
+          "a": "click-pluggable-help-page",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.315
+        },
+        {
+          "a": "click-strict-default-map",
+          "b": "click-tuple-position-completion",
+          "below_banner": true,
+          "below_halves": true,
+          "jaccard": 0.38
+        }
+      ],
+      "phase_profiles": {
+        "click-atomic-skip-unchanged": {
+          "I/O side effects": 0.492,
+          "conversion and validation": 0.098,
+          "dispatch and lifecycle": 0.213,
+          "introspection and serialization": 0.082,
+          "test-runner utilities": 0.049,
+          "tokenize": 0.066
+        },
+        "click-choice-callable-choices": {
+          "I/O side effects": 0.141,
+          "completion logic": 0.106,
+          "conversion and validation": 0.049,
+          "dispatch and lifecycle": 0.225,
+          "error and exit": 0.085,
+          "introspection and serialization": 0.049,
+          "other": 0.014,
+          "rendering": 0.225,
+          "test-runner utilities": 0.035,
+          "tokenize": 0.063,
+          "value sourcing": 0.007
+        },
+        "click-clirunner-prompt-responses": {
+          "I/O side effects": 0.404,
+          "conversion and validation": 0.149,
+          "dispatch and lifecycle": 0.149,
+          "error and exit": 0.064,
+          "test-runner utilities": 0.213,
+          "value sourcing": 0.021
+        },
+        "click-command-error-handler": {
+          "I/O side effects": 0.165,
+          "conversion and validation": 0.039,
+          "dispatch and lifecycle": 0.369,
+          "error and exit": 0.165,
+          "other": 0.01,
+          "rendering": 0.126,
+          "test-runner utilities": 0.029,
+          "tokenize": 0.087,
+          "value sourcing": 0.01
+        },
+        "click-defer-prompts-context-setting": {
+          "I/O side effects": 0.202,
+          "conversion and validation": 0.043,
+          "dispatch and lifecycle": 0.298,
+          "error and exit": 0.128,
+          "other": 0.011,
+          "rendering": 0.128,
+          "test-runner utilities": 0.064,
+          "tokenize": 0.106,
+          "value sourcing": 0.021
+        },
+        "click-multi-value-container": {
+          "I/O side effects": 0.125,
+          "conversion and validation": 0.125,
+          "dispatch and lifecycle": 0.192,
+          "error and exit": 0.115,
+          "other": 0.019,
+          "rendering": 0.298,
+          "test-runner utilities": 0.029,
+          "tokenize": 0.087,
+          "value sourcing": 0.01
+        },
+        "click-option-inherit-value": {
+          "I/O side effects": 0.194,
+          "conversion and validation": 0.058,
+          "dispatch and lifecycle": 0.301,
+          "error and exit": 0.107,
+          "introspection and serialization": 0.039,
+          "other": 0.01,
+          "rendering": 0.136,
+          "test-runner utilities": 0.049,
+          "tokenize": 0.097,
+          "value sourcing": 0.01
+        },
+        "click-param-processing-order-setting": {
+          "I/O side effects": 0.161,
+          "conversion and validation": 0.036,
+          "dispatch and lifecycle": 0.295,
+          "error and exit": 0.098,
+          "other": 0.018,
+          "rendering": 0.25,
+          "test-runner utilities": 0.045,
+          "tokenize": 0.089,
+          "value sourcing": 0.009
+        },
+        "click-pluggable-help-page": {
+          "I/O side effects": 0.127,
+          "conversion and validation": 0.025,
+          "dispatch and lifecycle": 0.263,
+          "error and exit": 0.136,
+          "other": 0.017,
+          "rendering": 0.322,
+          "test-runner utilities": 0.025,
+          "tokenize": 0.076,
+          "value sourcing": 0.008
+        },
+        "click-strict-default-map": {
+          "I/O side effects": 0.134,
+          "completion logic": 0.134,
+          "conversion and validation": 0.025,
+          "dispatch and lifecycle": 0.252,
+          "error and exit": 0.101,
+          "other": 0.017,
+          "rendering": 0.269,
+          "test-runner utilities": 0.025,
+          "tokenize": 0.042
+        },
+        "click-tuple-position-completion": {
+          "I/O side effects": 0.131,
+          "completion logic": 0.202,
+          "conversion and validation": 0.131,
+          "dispatch and lifecycle": 0.263,
+          "error and exit": 0.061,
+          "introspection and serialization": 0.061,
+          "rendering": 0.01,
+          "test-runner utilities": 0.03,
+          "tokenize": 0.101,
+          "value sourcing": 0.01
+        }
+      },
+      "self_halves": {
+        "click-atomic-skip-unchanged": 0.787,
+        "click-choice-callable-choices": 0.782,
+        "click-clirunner-prompt-responses": 0.809,
+        "click-command-error-handler": 0.845,
+        "click-defer-prompts-context-setting": 1.0,
+        "click-multi-value-container": 0.962,
+        "click-option-inherit-value": 0.748,
+        "click-param-processing-order-setting": 0.491,
+        "click-pluggable-help-page": 0.924,
+        "click-strict-default-map": 0.79,
+        "click-tuple-position-completion": 0.727
+      },
+      "sizes": {
+        "click-atomic-skip-unchanged": 61,
+        "click-choice-callable-choices": 142,
+        "click-clirunner-prompt-responses": 47,
+        "click-command-error-handler": 103,
+        "click-defer-prompts-context-setting": 94,
+        "click-multi-value-container": 104,
+        "click-option-inherit-value": 103,
+        "click-param-processing-order-setting": 112,
+        "click-pluggable-help-page": 118,
+        "click-strict-default-map": 119,
+        "click-tuple-position-completion": 99
+      }
+    },
+    "instruction_cosine": {
+      "max": 0.129,
+      "pairs": [
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-choice-callable-choices",
+          "cosine": 0.003
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-clirunner-prompt-responses",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-command-error-handler",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-defer-prompts-context-setting",
+          "cosine": 0.004
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-multi-value-container",
+          "cosine": 0.004
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-option-inherit-value",
+          "cosine": 0.004
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.011
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.008
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-strict-default-map",
+          "cosine": 0.02
+        },
+        {
+          "a": "click-atomic-skip-unchanged",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.046
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-clirunner-prompt-responses",
+          "cosine": 0.03
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-command-error-handler",
+          "cosine": 0.011
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-defer-prompts-context-setting",
+          "cosine": 0.032
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-multi-value-container",
+          "cosine": 0.036
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-option-inherit-value",
+          "cosine": 0.036
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.016
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.013
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-strict-default-map",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-choice-callable-choices",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.049
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-command-error-handler",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-defer-prompts-context-setting",
+          "cosine": 0.129
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-multi-value-container",
+          "cosine": 0.025
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-option-inherit-value",
+          "cosine": 0.054
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.02
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.015
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-strict-default-map",
+          "cosine": 0.029
+        },
+        {
+          "a": "click-clirunner-prompt-responses",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.025
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-defer-prompts-context-setting",
+          "cosine": 0.021
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-multi-value-container",
+          "cosine": 0.011
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-option-inherit-value",
+          "cosine": 0.029
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.022
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.021
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-strict-default-map",
+          "cosine": 0.05
+        },
+        {
+          "a": "click-command-error-handler",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.009
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-multi-value-container",
+          "cosine": 0.012
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-option-inherit-value",
+          "cosine": 0.087
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.062
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.016
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-strict-default-map",
+          "cosine": 0.04
+        },
+        {
+          "a": "click-defer-prompts-context-setting",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.019
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-option-inherit-value",
+          "cosine": 0.019
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.012
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-strict-default-map",
+          "cosine": 0.01
+        },
+        {
+          "a": "click-multi-value-container",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.082
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-param-processing-order-setting",
+          "cosine": 0.036
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.025
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-strict-default-map",
+          "cosine": 0.101
+        },
+        {
+          "a": "click-option-inherit-value",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.026
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-pluggable-help-page",
+          "cosine": 0.012
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-strict-default-map",
+          "cosine": 0.031
+        },
+        {
+          "a": "click-param-processing-order-setting",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.014
+        },
+        {
+          "a": "click-pluggable-help-page",
+          "b": "click-strict-default-map",
+          "cosine": 0.024
+        },
+        {
+          "a": "click-pluggable-help-page",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.011
+        },
+        {
+          "a": "click-strict-default-map",
+          "b": "click-tuple-position-completion",
+          "cosine": 0.027
+        }
+      ],
+      "tripwire_ok": true
+    },
+    "label_violations": [
+      "click-cf19179e-s42-b1: phase repeated",
+      "click-cf19179e-s43-b2: mechanism repeated",
+      "click-cf19179e-s43-b2: phase repeated"
+    ],
+    "label_violations_by_batch": {
+      "click-cf19179e-m1": [],
+      "click-cf19179e-s42-b1": [
+        "phase repeated"
+      ],
+      "click-cf19179e-s43-b2": [
+        "mechanism repeated",
+        "phase repeated"
+      ]
+    },
+    "passed_p0": false,
+    "set_level_repeats": [
+      "mechanism repeated",
+      "phase repeated"
+    ]
+  },
   "funnel": {
     "candidates": 20,
     "dropped": 0,
     "screened_pass": 12,
-    "started": 6,
-    "valid": 5
+    "started": 11,
+    "valid": 11
   },
   "gates": {
     "G0": {
-      "evaluations": 3,
+      "evaluations": 4,
       "examples": [
         {
           "attempt": 1,
@@ -166,31 +1231,64 @@
       "name": "suite passes 3 times offline at base"
     },
     "G10": {
-      "evaluations": 1,
-      "examples": [],
-      "fired": 0,
+      "evaluations": 11,
+      "examples": [
+        {
+          "finding": "G10 did not pass",
+          "task": "click-clirunner-prompt-responses"
+        },
+        {
+          "finding": "G10 did not pass",
+          "task": "click-param-processing-order-setting"
+        }
+      ],
+      "fired": 2,
       "name": "tests use no unstated names or literals"
     },
     "G11": {
-      "evaluations": 1,
-      "examples": [],
-      "fired": 0,
+      "evaluations": 11,
+      "examples": [
+        {
+          "finding": "G11 did not pass",
+          "task": "click-pluggable-help-page"
+        },
+        {
+          "finding": "G11 did not pass",
+          "task": "click-tuple-position-completion"
+        },
+        {
+          "finding": "G11 did not pass",
+          "task": "click-clirunner-prompt-responses"
+        }
+      ],
+      "fired": 7,
       "name": "no answer leaked into the instruction"
     },
+    "G13": {
+      "evaluations": 11,
+      "examples": [
+        {
+          "finding": "G13 did not pass",
+          "task": "click-strict-default-map"
+        }
+      ],
+      "fired": 1,
+      "name": "blind solve from instruction.md only"
+    },
     "G14": {
-      "evaluations": 1,
+      "evaluations": 11,
       "examples": [],
       "fired": 0,
       "name": "0 feature tests pass on any upstream head"
     },
     "G15": {
-      "evaluations": 8,
+      "evaluations": 14,
       "examples": [],
       "fired": 0,
       "name": "5 + 5 repeats identical"
     },
     "G1G2": {
-      "evaluations": 20,
+      "evaluations": 40,
       "examples": [
         {
           "attempt": 1,
@@ -211,24 +1309,30 @@
           "task": "g3c1"
         }
       ],
-      "fired": 8,
+      "fired": 16,
       "name": "screen: feature not bug fix, not upstream, grounded"
     },
     "G3": {
-      "evaluations": 2,
+      "evaluations": 4,
       "examples": [
         {
           "attempt": 1,
           "finding": "{\"distinct_mechanisms\": 3, \"distinct_phases\": 3, \"interface_kinds\": 3, \"issue_grounded\": 1, \"surface_union\": [\"callbacks\", \"chaining\", \"completion\", \"context inheritance\", \"default_map\", \"envvar\", \"error messages\", \"h...",
           "run": "click-cf19179e-s42-b1",
           "task": null
+        },
+        {
+          "attempt": 1,
+          "finding": "{\"distinct_mechanisms\": 3, \"distinct_phases\": 3, \"interface_kinds\": 3, \"issue_grounded\": 2, \"surface_union\": [\"CliRunner\", \"callbacks\", \"chaining\", \"completion\", \"context inheritance\", \"default_map\", \"envvar\", \"error ...",
+          "run": "click-cf19179e-s43-b2",
+          "task": null
         }
       ],
-      "fired": 1,
+      "fired": 2,
       "name": "selection: distinct phases, mechanisms, interfaces"
     },
     "G4": {
-      "evaluations": 18,
+      "evaluations": 26,
       "examples": [
         {
           "attempt": 1,
@@ -249,11 +1353,11 @@
           "task": "g4c3"
         }
       ],
-      "fired": 3,
+      "fired": 4,
       "name": "spec lint (no file hints, testable)"
     },
     "G4b": {
-      "evaluations": 14,
+      "evaluations": 19,
       "examples": [
         {
           "attempt": 2,
@@ -266,26 +1370,38 @@
       "name": "spec examples run on base and reference"
     },
     "G5": {
-      "evaluations": 14,
+      "evaluations": 19,
       "examples": [],
       "fired": 0,
       "name": "patch hygiene"
     },
     "G6": {
-      "evaluations": 16,
+      "evaluations": 24,
       "examples": [
         {
           "attempt": 1,
           "finding": "[\"asserts help output without pinning terminal_width\"]",
           "run": "click-cf19179e-s42-b1",
           "task": "g2c3"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"asserts help output without pinning terminal_width\"]",
+          "run": "click-cf19179e-s43-b2",
+          "task": "g2c2"
+        },
+        {
+          "attempt": 1,
+          "finding": "[\"asserts help output without pinning terminal_width\"]",
+          "run": "click-cf19179e-s43-b2",
+          "task": "g2c2"
         }
       ],
-      "fired": 1,
+      "fired": 3,
       "name": "test hygiene"
     },
     "G7": {
-      "evaluations": 14,
+      "evaluations": 19,
       "examples": [
         {
           "attempt": 2,
@@ -310,41 +1426,65 @@
       "name": "F2P and P2P agree over 3 repeats"
     },
     "G8": {
-      "evaluations": 8,
+      "evaluations": 14,
       "examples": [],
       "fired": 0,
       "name": "organiser's Harbor commands, arm64 and amd64"
     },
     "G9": {
-      "evaluations": 1,
+      "evaluations": 11,
       "examples": [],
       "fired": 0,
       "name": "every requirement has a test"
     },
     "T1": {
-      "evaluations": 1,
-      "examples": [],
-      "fired": 0,
+      "evaluations": 11,
+      "examples": [
+        {
+          "finding": "T1 did not pass",
+          "task": "click-pluggable-help-page"
+        },
+        {
+          "finding": "T1 did not pass",
+          "task": "click-choice-callable-choices"
+        }
+      ],
+      "fired": 2,
       "name": "hunk-revert mutants killed"
+    },
+    "T3": {
+      "evaluations": 11,
+      "examples": [
+        {
+          "finding": "T3 did not pass",
+          "task": "click-atomic-skip-unchanged"
+        },
+        {
+          "finding": "T3 did not pass",
+          "task": "click-pluggable-help-page"
+        }
+      ],
+      "fired": 2,
+      "name": "requirement-targeted wrong implementations killed"
     }
   },
   "impact": {
-    "active_minutes_per_task": 26.9,
-    "agent_calls": 10,
+    "active_minutes_per_task": 18.8,
+    "agent_calls": 25,
     "cost_note": "API list-price equivalent reported by Claude Code. The run used a subscription.",
-    "cost_per_valid_task_usd": 17.51,
-    "cost_per_verified_task_usd": null,
-    "cost_usd_list_price_equivalent": 105.05,
+    "cost_per_valid_task_usd": 13.19,
+    "cost_per_verified_task_usd": 72.56,
+    "cost_usd_list_price_equivalent": 145.13,
     "infra_waits": {
       "cli_crash": 3,
-      "usage_limit": 30
+      "usage_limit": 37
     },
-    "model_calls": 44,
+    "model_calls": 80,
     "model_calls_per_task": 7.3,
-    "model_minutes": 250.0,
+    "model_minutes": 349.9,
     "projection_100_tasks_usd": {
       "note": "assumption: the cost per valid task of this set stays the same",
-      "value": 1751
+      "value": 1319
     },
     "uses": [
       {
@@ -363,15 +1503,26 @@
         "use": "track quality across releases"
       }
     ],
-    "yield_valid_over_started": 0.83
+    "yield_valid_over_started": 1.0
   },
   "mutation": {
-    "t1_graded": 10,
-    "t1_killed": 10,
-    "t3_killed": 0,
-    "t3_valid": 0
+    "t1_graded": 82,
+    "t1_killed": 80,
+    "t3_killed": 64,
+    "t3_valid": 66
   },
-  "replay": {},
+  "replay": {
+    "covered": 11,
+    "drift": 0,
+    "identical": 11,
+    "runs": [
+      "outputs-replay/20261206-154827",
+      "outputs-replay/20261206-162401",
+      "outputs-replay/20261206-165912",
+      "outputs-replay/20261206-170207"
+    ],
+    "total": 11
+  },
   "repo": "pallets/click",
   "runs": {
     "click-cf19179e-m1": {
@@ -397,19 +1548,31 @@
       "selected": 5,
       "spares": 3,
       "statuses": {
-        "built": 1,
-        "valid": 4
+        "valid": 5
+      }
+    },
+    "click-cf19179e-s43-b2": {
+      "batch": 2,
+      "built": 5,
+      "candidates": 20,
+      "pool_from": "click-cf19179e-s42-b1",
+      "screened_pass": 12,
+      "seed": 43,
+      "selected": 3,
+      "spares": 3,
+      "statuses": {
+        "valid": 5
       }
     }
   },
   "s10_coverage": {
-    "G10": 1,
-    "G11": 1,
-    "G13": 0,
-    "G14": 1,
-    "G9": 1,
-    "T1": 1,
-    "T3": 0
+    "G10": 11,
+    "G11": 11,
+    "G13": 11,
+    "G14": 11,
+    "G9": 11,
+    "T1": 11,
+    "T3": 11
   },
   "set": "click-8.5.1-cf19179e",
   "tasks": [
@@ -423,10 +1586,10 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.557
       },
       "candidate": "m1-atomic-unchanged",
       "cost_usd": 8.52,
@@ -477,11 +1640,11 @@
       "s10": {
         "G10": true,
         "G11": true,
-        "G13": null,
+        "G13": true,
         "G14": true,
         "G9": true,
         "T1": true,
-        "T3": null
+        "T3": false
       },
       "seed": 0,
       "status": "VALID",
@@ -496,11 +1659,54 @@
         "killed": 31
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 5,
+        "passed": false,
+        "survivors": 1,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Off-by-one in the chunk loop's end-of-file test: `len(real_chunk) <= chunk_size` is always true, so only the first 64 KiB of the two files are compared. A target larger than 64 KiB that differs from the written bytes only after that offset (or only by extra trailing bytes) is wrongly treated as unchanged and not replaced. Files up to 64 KiB behave correctly.",
+            "killed": true,
+            "requirement": "R2",
+            "reward": 0.9782608695652174,
+            "status": "graded"
+          },
+          {
+            "description": "In text mode the comparison is made on decoded strings (both files read back with the stream's encoding and universal newlines) instead of raw bytes; a decode error counts as different. The spec's latin-1/utf-8 example still passes, but a target holding b\"a\\r\\n\" is treated as equal to a written \"a\\n\" (likewise BOM-only differences with utf-8-sig or utf-16), so it is left untouched although its bytes differ.",
+            "killed": false,
+            "requirement": "R4",
+            "reward": 1.0,
+            "status": "graded"
+          },
+          {
+            "description": "`open_file` no longer validates the flags itself and relies on `open_stream` to do it. The non-lazy path (including \"-\") still raises immediately, but `click.open_file(path, mode, lazy=True, skip_unchanged=True)` returns a lazy file without raising; the ValueError only surfaces at first I/O, or never for \"-\".",
+            "killed": true,
+            "requirement": "R8",
+            "reward": 0.9347826086956522,
+            "status": "graded"
+          },
+          {
+            "description": "`File.convert` forwards `skip_unchanged` only on the lazy path; the eager `open_stream` call was left as it was. With `click.File(\"w\", lazy=False, atomic=True, skip_unchanged=True)` writing identical content still replaces the target (new inode and mtime). The default-lazy parameter, `open_file` and \"-\" are unaffected.",
+            "killed": true,
+            "requirement": "R9",
+            "reward": 0.9782608695652174,
+            "status": "graded"
+          },
+          {
+            "description": "The target's content is snapshotted when the atomic file is opened, and the written bytes are compared with that snapshot on close instead of with the target's content at close time. If the target is rewritten in place to the same bytes before close it is still replaced; if it held the written bytes at open time and was changed afterwards, the replacement is wrongly skipped.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.9565217391304348,
+            "status": "graded"
+          },
+          {
+            "description": "The skip branch returns early after discarding the temporary file and never marks the atomic file as closed. The first close behaves correctly, but a second `f.close()` runs the logic again, finds no temporary file and raises FileNotFoundError from `os.replace` instead of doing nothing.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9565217391304348,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-atomic-skip-unchanged",
       "task_kind": "opt_in_change",
@@ -516,13 +1722,13 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.339
       },
       "candidate": "g1c2",
-      "cost_usd": 8.53,
+      "cost_usd": 11.44,
       "declared": {
         "interface_kind": "new kwarg",
         "mechanism": "conversion or validation rule",
@@ -536,7 +1742,7 @@
       "interface_kind": "new kwarg",
       "lint_clean": true,
       "mechanism": "conversion or validation rule",
-      "model_calls": 3,
+      "model_calls": 5,
       "nop_amd64": [
         0.0
       ],
@@ -546,8 +1752,12 @@
         0.0
       ],
       "novelty": {
-        "heads": {},
-        "passed": null
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
       },
       "oracle_amd64": [
         1.0
@@ -564,20 +1774,20 @@
       "requirements": 12,
       "run_id": "click-cf19179e-s42-b1",
       "s10": {
-        "G10": null,
-        "G11": null,
-        "G13": null,
-        "G14": null,
-        "G9": null,
-        "T1": null,
-        "T3": null
+        "G10": true,
+        "G11": true,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
       },
       "seed": 42,
-      "status": "VALID",
+      "status": "VERIFIED",
       "t1": {
-        "graded": null,
-        "killed": null,
-        "passed": null
+        "graded": 10,
+        "killed": 10,
+        "passed": true
       },
       "t2": {
         "f2p_kill_rate": null,
@@ -585,11 +1795,54 @@
         "killed": null
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "The multi-value check runs before the container-type check, so an invalid container (dict, \"list\", [] ...) on a single-value parameter raises the \"only valid with 'multiple=True' or 'nargs=-1'\" message instead of the \"must be tuple, list, set, or frozenset\" one. Precedence of the two errors is swapped; each error alone is still correct.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.8873239436619719,
+            "status": "graded"
+          },
+          {
+            "description": "The None path of type_cast_value was left returning the old empty tuple. A parameter with no default still gets C() through the UNSET path, but default=None and a direct param.type_cast_value(ctx, None) return () instead of the empty container.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9577464788732394,
+            "status": "graded"
+          },
+          {
+            "description": "Item type inference from a set default uses isinstance instead of exact class identity. Homogeneous str/int/float/bool sets and the documented fallbacks ({1, \"a\"}, {1, 2.5}, empty, tuples) still behave, but subclasses match: {True, 2} or a set of int-subclass/IntEnum members infers click.INT instead of falling back to click.STRING.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.971830985915493,
+            "status": "graded"
+          },
+          {
+            "description": "The sorted, comma-joined help rendering of a set/frozenset default is only applied when the container itself is set or frozenset. With container=list or container=tuple and a set default, help falls back to the repr (e.g. \"[default: {1, 2, 3}]\") instead of \"1, 2, 3\".",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9859154929577465,
+            "status": "graded"
+          },
+          {
+            "description": "value_is_missing checks for an empty list or set, assuming set covers frozenset (it does not; tuple is still caught by the earlier == () check). A required multi-value parameter with container=frozenset and no value is not reported missing: the command runs with frozenset() and value_is_missing(frozenset()) returns False.",
+            "killed": true,
+            "requirement": "R9",
+            "reward": 0.9859154929577465,
+            "status": "graded"
+          },
+          {
+            "description": "After the callback runs, a returned tuple/list/set/frozenset is defensively re-wrapped into the declared container. The callback still receives the exact container type, and non-collection returns (such as a string) pass through, but a callback returning sorted(value) for a set container makes the command receive a set instead of the list.",
+            "killed": true,
+            "requirement": "R11",
+            "reward": 0.9577464788732394,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-multi-value-container",
       "task_kind": "additive",
@@ -605,13 +1858,13 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.398
       },
       "candidate": "g2c3",
-      "cost_usd": 12.78,
+      "cost_usd": 13.84,
       "declared": {
         "interface_kind": "changed default behind an opt-in",
         "mechanism": "dispatch or lifecycle protocol",
@@ -625,7 +1878,7 @@
       "interface_kind": "new context setting",
       "lint_clean": true,
       "mechanism": "dispatch or lifecycle protocol",
-      "model_calls": 5,
+      "model_calls": 6,
       "nop_amd64": [
         0.0
       ],
@@ -635,8 +1888,12 @@
         0.0
       ],
       "novelty": {
-        "heads": {},
-        "passed": null
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
       },
       "oracle_amd64": [
         1.0
@@ -653,20 +1910,20 @@
       "requirements": 12,
       "run_id": "click-cf19179e-s42-b1",
       "s10": {
-        "G10": null,
-        "G11": null,
-        "G13": null,
-        "G14": null,
-        "G9": null,
-        "T1": null,
-        "T3": null
+        "G10": true,
+        "G11": true,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
       },
       "seed": 42,
-      "status": "VALID",
+      "status": "VERIFIED",
       "t1": {
-        "graded": null,
-        "killed": null,
-        "passed": null
+        "graded": 6,
+        "killed": 6,
+        "passed": true
       },
       "t2": {
         "f2p_kill_rate": null,
@@ -674,11 +1931,54 @@
         "killed": null
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Context resolves the setting with a falsy check instead of a None check, so a subcommand's explicit `defer_prompts=False` is overridden by a parent that has it on. Inheritance when omitted/None, and explicit True on the child, still work; a root context with False stays False.",
+            "killed": true,
+            "requirement": "R12",
+            "reward": 0.9473684210526315,
+            "status": "graded"
+          },
+          {
+            "description": "The deferral decision treats a `default_map` entry as a supplied value, so a prompting option with a default_map entry is not deferred. It still prompts with the mapped default (`Name [mapped]: `, source PROMPT), but in its normal position, before later non-deferred parameters are processed.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9473684210526315,
+            "status": "graded"
+          },
+          {
+            "description": "The deferral decision only reads the environment when the option declares an explicit `envvar`, so a value supplied through the `auto_envvar_prefix` variable is ignored. Such an option does not prompt and reports ENVIRONMENT, but is wrongly moved to the deferred tier, so its callback runs after later non-prompting options.",
+            "killed": true,
+            "requirement": "R9",
+            "reward": 0.9736842105263158,
+            "status": "graded"
+          },
+          {
+            "description": "Deferred options are appended after the others in plain declaration order instead of being sorted with the command-line-first rule. A bare-flag option (`-b`) no longer comes first inside the deferred tier, so with `--alpha` declared before `-b/--beta` the Alpha prompt is shown before the Beta prompt. R6(a) and R6(b) still hold.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.9473684210526315,
+            "status": "graded"
+          },
+          {
+            "description": "The deferral decision forgets the `required or prompt_required` condition and treats every absent prompting option with no env value as about to prompt. An option with `prompt_required=False` and a default that is absent from the command line is deferred although it never prompts, so its callback runs after the callback of a later plain option. Cases (a) and (c) still hold.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.9736842105263158,
+            "status": "graded"
+          },
+          {
+            "description": "Eager prompting options are not excluded from deferral and the deferred tier is sorted ahead of eagerness. An `is_eager=True` prompting option is pushed behind all non-eager parameters, so the missing `--host` error is reported with no `Early:` prompt before it.",
+            "killed": true,
+            "requirement": "R7",
+            "reward": 0.9736842105263158,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-defer-prompts-context-setting",
       "task_kind": "opt_in_change",
@@ -694,13 +1994,13 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.08
       },
       "candidate": "g3c3",
-      "cost_usd": 8.16,
+      "cost_usd": 11.45,
       "declared": {
         "interface_kind": "new class",
         "mechanism": "new extension hook",
@@ -714,7 +2014,7 @@
       "interface_kind": "new class",
       "lint_clean": true,
       "mechanism": "new extension hook",
-      "model_calls": 3,
+      "model_calls": 5,
       "nop_amd64": [
         0.0
       ],
@@ -724,8 +2024,12 @@
         0.0
       ],
       "novelty": {
-        "heads": {},
-        "passed": null
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
       },
       "oracle_amd64": [
         1.0
@@ -742,20 +2046,20 @@
       "requirements": 12,
       "run_id": "click-cf19179e-s42-b1",
       "s10": {
-        "G10": null,
-        "G11": null,
-        "G13": null,
-        "G14": null,
-        "G9": null,
-        "T1": null,
-        "T3": null
+        "G10": true,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": false,
+        "T3": false
       },
       "seed": 42,
       "status": "VALID",
       "t1": {
-        "graded": null,
-        "killed": null,
-        "passed": null
+        "graded": 9,
+        "killed": 8,
+        "passed": false
       },
       "t2": {
         "f2p_kill_rate": null,
@@ -763,18 +2067,61 @@
         "killed": null
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 5,
+        "passed": false,
+        "survivors": 1,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "The page is constructed with command and context as keyword arguments (`P(command=cmd, ctx=ctx, **settings)`) instead of positionally. Page subclasses that name their parameters `command`/`ctx` keep working, so all rendered output is unchanged. A page whose `__init__` uses other parameter names, or a spy recording `*args`, sees no positional arguments, which breaks the `P(cmd, ctx, a=1, b=2)` contract.",
+            "killed": true,
+            "requirement": "R2",
+            "reward": 0.9285714285714286,
+            "status": "graded"
+          },
+          {
+            "description": "Base `HelpPage.format_help` uses the older four-section list and never calls `self.format_arguments`. A command with `custom_help=click.HelpPage` and a documented argument loses its `Positional arguments:` section, so its help is no longer identical to the default. Commands without documented arguments render exactly as before.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.8928571428571429,
+            "status": "graded"
+          },
+          {
+            "description": "The merge starts from the page-setting command's own `custom_help_settings` dict instead of a fresh empty dict, so that dict is updated in place. One render gives the right result, but rendering a subcommand that has its own settings permanently writes them into the group's settings. Later renders of the group or of siblings then get the wrong settings; for example, rendering `migrate` and then `cli` gives `cli` the settings `{title: Database, style: fancy}`.",
+            "killed": true,
+            "requirement": "R8",
+            "reward": 0.9642857142857143,
+            "status": "graded"
+          },
+          {
+            "description": "Settings are always inherited from the parent chain up to the nearest parent that sets a page class, even when the rendered command sets its own `custom_help`. A subcommand with `custom_help=click.HelpPage` under a group with a custom page and settings still gets the default layout, because the base page accepts any keywords. Its page, however, receives the group's settings instead of only its own. Class resolution and settings for subcommands that inherit the class are unchanged.",
+            "killed": true,
+            "requirement": "R9",
+            "reward": 0.9642857142857143,
+            "status": "graded"
+          },
+          {
+            "description": "The page hook sits in `Command.format_help` instead of `get_help`. Normal help output is unchanged, and exactly one page is still built per `get_help` call. A direct `cmd.format_help(ctx, formatter)` now consults the page and writes the custom layout. A Command subclass that overrides `format_help` is still called by `get_help` even when a page is resolved, so the page is bypassed.",
+            "killed": true,
+            "requirement": "R11",
+            "reward": 0.9285714285714286,
+            "status": "graded"
+          },
+          {
+            "description": "The validation tests truthiness instead of `is not None`. Truthy invalid values such as `dict`, `\"HelpPage\"` and `object()` still raise the exact `TypeError` at construction. Falsy invalid values such as `\"\"`, `0`, `False` and `[]` are accepted silently and only fail later, at render time, with an unrelated error.",
+            "killed": false,
+            "requirement": "R12",
+            "reward": 1.0,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-pluggable-help-page",
       "task_kind": "additive",
       "title": "Pluggable help page class via `custom_help` / `custom_help_settings` on commands and groups"
     },
     {
-      "active_minutes": 39.0,
+      "active_minutes": 17.6,
       "attempts": {
         "implement": 2,
         "route": 0,
@@ -783,13 +2130,13 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.232
       },
       "candidate": "g4c3",
-      "cost_usd": 29.38,
+      "cost_usd": 30.71,
       "declared": {
         "interface_kind": "new method",
         "mechanism": "completion logic",
@@ -797,13 +2144,13 @@
       },
       "difficulty": "L",
       "examples": 4,
-      "f2p": 62,
+      "f2p": 61,
       "flake_ok": true,
       "interaction_requirements": 6,
       "interface_kind": "new kwarg",
       "lint_clean": true,
       "mechanism": "completion logic",
-      "model_calls": 11,
+      "model_calls": 13,
       "nop_amd64": [
         0.0
       ],
@@ -813,8 +2160,12 @@
         0.0
       ],
       "novelty": {
-        "heads": {},
-        "passed": null
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
       },
       "oracle_amd64": [
         1.0
@@ -831,20 +2182,20 @@
       "requirements": 12,
       "run_id": "click-cf19179e-s42-b1",
       "s10": {
-        "G10": null,
-        "G11": null,
-        "G13": null,
-        "G14": null,
-        "G9": null,
-        "T1": null,
-        "T3": null
+        "G10": true,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
       },
       "seed": 42,
       "status": "VALID",
       "t1": {
-        "graded": null,
-        "killed": null,
-        "passed": null
+        "graded": 9,
+        "killed": 9,
+        "passed": true
       },
       "t2": {
         "f2p_kill_rate": null,
@@ -852,11 +2203,54 @@
         "killed": null
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Option partial values are taken after the FIRST occurrence of the option name instead of the last, so a repeated multiple option includes values of earlier complete occurrences.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.9344262295081968,
+            "status": "graded"
+          },
+          {
+            "description": "Positional classification forgets to skip a '--name=value' token of an nargs=1 option, so it is counted as a positional value of the argument.",
+            "killed": true,
+            "requirement": "R9",
+            "reward": 0.9836065573770492,
+            "status": "graded"
+          },
+          {
+            "description": "When descending into a non-chained subcommand, the complete args are not narrowed to the subcommand's own args, so parent group options and the subcommand name are counted as positional values.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9508196721311475,
+            "status": "graded"
+          },
+          {
+            "description": "Context.partial_values is inherited from the parent context instead of always starting as an empty tuple.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9836065573770492,
+            "status": "graded"
+          },
+          {
+            "description": "Tuple types created by Click from a tuple literal or inferred from a default have complete_items enabled, so they start returning completions.",
+            "killed": true,
+            "requirement": "R4",
+            "reward": 0.9508196721311475,
+            "status": "graded"
+          },
+          {
+            "description": "Off-by-one bounds check: when the number of partial values equals the number of element types, indexing self.types raises IndexError instead of returning [].",
+            "killed": true,
+            "requirement": "R2",
+            "reward": 0.9836065573770492,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-tuple-position-completion",
       "task_kind": "opt_in_change",
@@ -872,13 +2266,13 @@
       },
       "batch": 1,
       "blind_a": {
-        "model": null,
-        "passed": null,
-        "reward": null,
-        "similarity": null
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.313
       },
       "candidate": "g5c3",
-      "cost_usd": 20.21,
+      "cost_usd": 20.99,
       "declared": {
         "interface_kind": "new kwarg",
         "mechanism": "test-runner capability",
@@ -892,7 +2286,7 @@
       "interface_kind": "new kwarg",
       "lint_clean": true,
       "mechanism": "test-runner capability",
-      "model_calls": 10,
+      "model_calls": 12,
       "nop_amd64": [
         0.0
       ],
@@ -902,8 +2296,12 @@
         0.0
       ],
       "novelty": {
-        "heads": {},
-        "passed": null
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
       },
       "oracle_amd64": [
         1.0
@@ -920,20 +2318,20 @@
       "requirements": 12,
       "run_id": "click-cf19179e-s42-b1",
       "s10": {
-        "G10": null,
-        "G11": null,
-        "G13": null,
-        "G14": null,
-        "G9": null,
-        "T1": null,
-        "T3": null
+        "G10": false,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
       },
       "seed": 42,
       "status": "VALID",
       "t1": {
-        "graded": null,
-        "killed": null,
-        "passed": null
+        "graded": 11,
+        "killed": 11,
+        "passed": true
       },
       "t2": {
         "f2p_kill_rate": null,
@@ -941,18 +2339,748 @@
         "killed": null
       },
       "t3": {
-        "killed": null,
-        "passed": null,
-        "survivors": null,
-        "valid": null,
-        "variants": []
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Stops at the first key that matches the prompt text even when that entry has no answers left, so it does not move on to later entries and the prompt falls back to input.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.9767441860465116,
+            "status": "graded"
+          },
+          {
+            "description": "With a mapping, an empty-string answer is treated as no answer. It is consumed but the prompt still reads from input, so the default is never taken from a scripted empty answer.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.9302325581395349,
+            "status": "graded"
+          },
+          {
+            "description": "Uses the caller's list objects directly instead of copying them, so consuming answers pops items from the caller's mapping and a second invoke with the same dict behaves differently.",
+            "killed": true,
+            "requirement": "R8",
+            "reward": 0.9767441860465116,
+            "status": "graded"
+          },
+          {
+            "description": "Checks only that the container is a list or tuple and does not check that its items are strings, so {'Age': ['1', 2]} is accepted with no TypeError.",
+            "killed": true,
+            "requirement": "R12",
+            "reward": 0.9069767441860465,
+            "status": "graded"
+          },
+          {
+            "description": "Passes the prompt text to the callable with trailing whitespace removed, so it receives 'Submit? [Y/n]:' instead of the full prompt text.",
+            "killed": true,
+            "requirement": "R7",
+            "reward": 0.9302325581395349,
+            "status": "graded"
+          },
+          {
+            "description": "Hidden prompts print the scripted answer after the prompt text, as visible prompts do, so password answers leak into the output.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9534883720930233,
+            "status": "graded"
+          }
+        ]
       },
       "task_id": "click-clirunner-prompt-responses",
       "task_kind": "opt_in_change",
       "title": "CliRunner: answer prompts by prompt text with a `responses` argument and report unused answers"
+    },
+    {
+      "active_minutes": 9.5,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 2,
+      "blind_a": {
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.421
+      },
+      "candidate": "g1c3",
+      "cost_usd": 8.72,
+      "declared": {
+        "interface_kind": "new semantics of an existing argument behind an opt-in",
+        "mechanism": "lazy or context-dependent configuration",
+        "phase": "conversion and validation"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 49,
+      "flake_ok": true,
+      "interaction_requirements": 7,
+      "interface_kind": "new method",
+      "lint_clean": true,
+      "mechanism": "lazy or context-dependent configuration",
+      "model_calls": 5,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "conversion and validation",
+      "repair_calls": 0,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s43-b2",
+      "s10": {
+        "G10": true,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": false,
+        "T3": true
+      },
+      "seed": 43,
+      "status": "VALID",
+      "t1": {
+        "graded": 6,
+        "killed": 5,
+        "passed": false
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "get_choices prefers the active context over an explicitly passed ctx, so a passed Context is ignored whenever another context is active.",
+            "killed": true,
+            "requirement": "R1",
+            "reward": 0.9795918367346939,
+            "status": "graded"
+          },
+          {
+            "description": "Callable detection only excludes lists/tuples, so an Enum class (callable and iterable) is treated as a lazy callable instead of being iterated.",
+            "killed": true,
+            "requirement": "R2",
+            "reward": 0.0,
+            "status": "graded"
+          },
+          {
+            "description": "get_metavar reads the choices attribute instead of get_choices(ctx), so subclasses overriding get_choices show their original choices in help.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9591836734693877,
+            "status": "graded"
+          },
+          {
+            "description": "Plural selection counts entries from the joined string; when no choices are resolved this counts 1 and yields the singular \"'apple' is not .\" wording.",
+            "killed": true,
+            "requirement": "R7",
+            "reward": 0.9795918367346939,
+            "status": "graded"
+          },
+          {
+            "description": "shell_complete resolves choices without passing the completion context; during completion no context is active so the callable gets None and always offers the default set.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9387755102040817,
+            "status": "graded"
+          },
+          {
+            "description": "Resolved callable values are coerced to strings, so enum members returned by the callable cannot be selected by name and the callback would not receive the original member.",
+            "killed": true,
+            "requirement": "R4",
+            "reward": 0.9795918367346939,
+            "status": "graded"
+          }
+        ]
+      },
+      "task_id": "click-choice-callable-choices",
+      "task_kind": "opt_in_change",
+      "title": "Let click.Choice take a callable that resolves its choices from the context, exposed through Choice.get_choices(ctx)"
+    },
+    {
+      "active_minutes": 14.8,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 2,
+      "blind_a": {
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.661
+      },
+      "candidate": "g1c4",
+      "cost_usd": 1.72,
+      "declared": {
+        "interface_kind": "new context setting",
+        "mechanism": "dispatch or lifecycle protocol",
+        "phase": "conversion and validation"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 19,
+      "flake_ok": true,
+      "interaction_requirements": 5,
+      "interface_kind": "new context setting",
+      "lint_clean": true,
+      "mechanism": "dispatch or lifecycle protocol",
+      "model_calls": 5,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 0,
+      "requirements": 10,
+      "run_id": "click-cf19179e-s43-b2",
+      "s10": {
+        "G10": false,
+        "G11": true,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
+      },
+      "seed": 43,
+      "status": "VALID",
+      "t1": {
+        "graded": 4,
+        "killed": 4,
+        "passed": true
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "A context created without its own setting always falls back to \"invocation\" and never inherits the parent's value. A subcommand under a group set to declaration mode therefore runs in invocation mode.",
+            "killed": true,
+            "requirement": "R8",
+            "reward": 0.8421052631578947,
+            "status": "graded"
+          },
+          {
+            "description": "Declaration mode returns parameters strictly in declaration order and ignores is_eager. An eager option declared after a non-eager one now runs second.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.8947368421052632,
+            "status": "graded"
+          },
+          {
+            "description": "The Context constructor no longer checks the value. An invalid value is only caught later, during parsing in iter_params_for_processing. So click.Context(cmd, param_processing_order='random') creates the context instead of raising ValueError.",
+            "killed": true,
+            "requirement": "R4",
+            "reward": 0.8947368421052632,
+            "status": "graded"
+          },
+          {
+            "description": "iter_params_for_processing no longer checks the order argument. An unknown value like 'random' silently falls through to the invocation-order sort instead of raising ValueError.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9473684210526315,
+            "status": "graded"
+          },
+          {
+            "description": "Declaration mode always moves the automatic help option to the front of the eager group. With --help and --version both given, help is processed before the declared version option and the help page is printed.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.9473684210526315,
+            "status": "graded"
+          },
+          {
+            "description": "A root context created without the setting stores None instead of \"invocation\". parse_args treats None as invocation order, so parsing behaves the same, but reading ctx.param_processing_order on a default root context returns None.",
+            "killed": true,
+            "requirement": "R1",
+            "reward": 0.8947368421052632,
+            "status": "graded"
+          }
+        ]
+      },
+      "task_id": "click-param-processing-order-setting",
+      "task_kind": "additive",
+      "title": "Add a param_processing_order context setting to process parameters in declaration order"
+    },
+    {
+      "active_minutes": 3.3,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 2
+      },
+      "batch": 2,
+      "blind_a": {
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.379
+      },
+      "candidate": "g2c2",
+      "cost_usd": 8.41,
+      "declared": {
+        "interface_kind": "new kwarg",
+        "mechanism": "value-source precedence",
+        "phase": "value sourcing"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 31,
+      "flake_ok": true,
+      "interaction_requirements": 7,
+      "interface_kind": "new kwarg",
+      "lint_clean": true,
+      "mechanism": "value-source precedence",
+      "model_calls": 6,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 1,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s43-b2",
+      "s10": {
+        "G10": true,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
+      },
+      "seed": 43,
+      "status": "VALID",
+      "t1": {
+        "graded": 8,
+        "killed": 8,
+        "passed": true
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Tie-break on both-DEFAULT checks `self.default is UNSET` instead of `_default_explicit`; count options get an auto default of 0, so they are wrongly treated as having an explicit default and don't inherit the group's count default.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.967741935483871,
+            "status": "graded"
+          },
+          {
+            "description": "Ancestor lookup skips ancestors whose stored value is None instead of stopping at the nearest context holding the name, so a mid group with a None value lets the root's value leak through.",
+            "killed": true,
+            "requirement": "R11",
+            "reward": 0.967741935483871,
+            "status": "graded"
+          },
+          {
+            "description": "When the ancestor holds the name but has no recorded parameter source, the ancestor candidate is discarded instead of being ranked as DEFAULT.",
+            "killed": true,
+            "requirement": "R4",
+            "reward": 0.967741935483871,
+            "status": "graded"
+          },
+          {
+            "description": "Deprecation warning ignores whether the value was inherited, so an inherited COMMANDLINE/ENVIRONMENT value triggers a warning for the subcommand's deprecated option.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.9354838709677419,
+            "status": "graded"
+          },
+          {
+            "description": "Any inherited value suppresses the prompt, even when the inherited source is only DEFAULT_MAP or DEFAULT, so the subcommand silently takes the parent's default instead of prompting.",
+            "killed": true,
+            "requirement": "R7",
+            "reward": 0.967741935483871,
+            "status": "graded"
+          },
+          {
+            "description": "Ancestor wins on ties (<= instead of <), so when both group and subcommand read their own environment variables the parent's env value overrides the child's.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.8709677419354839,
+            "status": "graded"
+          }
+        ]
+      },
+      "task_id": "click-option-inherit-value",
+      "task_kind": "additive",
+      "title": "Add `inherit_value=True` to options so a subcommand option falls back to the same-named value of an ancestor context"
+    },
+    {
+      "active_minutes": 9.7,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 1,
+        "tests": 1
+      },
+      "batch": 2,
+      "blind_a": {
+        "model": "claude-opus-5-5",
+        "passed": false,
+        "reward": 0.96875,
+        "similarity": 0.296
+      },
+      "candidate": "g2c4",
+      "cost_usd": 2.22,
+      "declared": {
+        "interface_kind": "new context setting",
+        "mechanism": "conversion or validation rule",
+        "phase": "value sourcing"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 32,
+      "flake_ok": true,
+      "interaction_requirements": 4,
+      "interface_kind": "new context setting",
+      "lint_clean": true,
+      "mechanism": "conversion or validation rule",
+      "model_calls": 5,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 0,
+      "requirements": 10,
+      "run_id": "click-cf19179e-s43-b2",
+      "s10": {
+        "G10": true,
+        "G11": false,
+        "G13": false,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
+      },
+      "seed": 43,
+      "status": "VALID",
+      "t1": {
+        "graded": 5,
+        "killed": 5,
+        "passed": true
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "The automatic help option is listed under its internal storage name `_click_default_help` instead of `help`, so a valid `help` key in default_map is reported as unknown.",
+            "killed": true,
+            "requirement": "R1",
+            "reward": 0.96875,
+            "status": "graded"
+          },
+          {
+            "description": "The subcommand check runs before the parameter-name check. A key that names both a group parameter and a subcommand, and holds a non-mapping value, is rejected when it should be accepted.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.96875,
+            "status": "graded"
+          },
+          {
+            "description": "Keys whose value is the UNSET sentinel are not skipped, so an unknown key holding UNSET raises an error.",
+            "killed": true,
+            "requirement": "R4",
+            "reward": 0.96875,
+            "status": "graded"
+          },
+          {
+            "description": "The default-map check runs before parameters are processed. It therefore misses maps assigned by eager callbacks and fires before --help or --version can exit.",
+            "killed": true,
+            "requirement": "R5",
+            "reward": 0.875,
+            "status": "graded"
+          },
+          {
+            "description": "strict_default_map is not inherited from the parent context. It always defaults to False, so subcommands never check their own sub-map.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.875,
+            "status": "graded"
+          },
+          {
+            "description": "The check also runs during resilient parsing, so shell completion raises an error when default_map contains bad keys.",
+            "killed": true,
+            "requirement": "R8",
+            "reward": 0.9375,
+            "status": "graded"
+          }
+        ]
+      },
+      "task_id": "click-strict-default-map",
+      "task_kind": "additive",
+      "title": "Add a `strict_default_map` context setting that rejects unknown `default_map` keys and suggests close matches"
+    },
+    {
+      "active_minutes": 29.6,
+      "attempts": {
+        "implement": 1,
+        "route": 0,
+        "spec": 2,
+        "tests": 1
+      },
+      "batch": 2,
+      "blind_a": {
+        "model": "claude-opus-5-5",
+        "passed": true,
+        "reward": 1.0,
+        "similarity": 0.308
+      },
+      "candidate": "g4c2",
+      "cost_usd": 9.66,
+      "declared": {
+        "interface_kind": "new method",
+        "mechanism": "dispatch or lifecycle protocol",
+        "phase": "error and exit"
+      },
+      "difficulty": "L",
+      "examples": 4,
+      "f2p": 79,
+      "flake_ok": true,
+      "interaction_requirements": 6,
+      "interface_kind": "new method",
+      "lint_clean": true,
+      "mechanism": "dispatch or lifecycle protocol",
+      "model_calls": 6,
+      "nop_amd64": [
+        0.0
+      ],
+      "nop_arm64": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "novelty": {
+        "heads": {
+          "main": 0,
+          "parser-rewrite-1": 0,
+          "stable": 0
+        },
+        "passed": true
+      },
+      "oracle_amd64": [
+        1.0
+      ],
+      "oracle_arm64": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "p2p": 2434,
+      "parity_ok": true,
+      "phase": "dispatch and lifecycle",
+      "repair_calls": 1,
+      "requirements": 12,
+      "run_id": "click-cf19179e-s43-b2",
+      "s10": {
+        "G10": true,
+        "G11": false,
+        "G13": true,
+        "G14": true,
+        "G9": true,
+        "T1": true,
+        "T3": true
+      },
+      "seed": 43,
+      "status": "VALID",
+      "t1": {
+        "graded": 4,
+        "killed": 4,
+        "passed": true
+      },
+      "t2": {
+        "f2p_kill_rate": null,
+        "graded": null,
+        "killed": null
+      },
+      "t3": {
+        "killed": 6,
+        "passed": true,
+        "survivors": 0,
+        "valid": 6,
+        "variants": [
+          {
+            "description": "Handler selection on a command uses isinstance over handlers in registration order instead of walking the exception's MRO, so a broad handler registered first (e.g. Exception) wins over a more specific one (KeyError).",
+            "killed": true,
+            "requirement": "R2",
+            "reward": 0.9620253164556962,
+            "status": "graded"
+          },
+          {
+            "description": "Lookup walks the MRO in the outer loop and the context chain in the inner loop, so a farther command with a more specific class beats a nearer command with a broader class.",
+            "killed": true,
+            "requirement": "R3",
+            "reward": 0.9873417721518988,
+            "status": "graded"
+          },
+          {
+            "description": "The failing command's context is closed (running call_on_close / with_resource cleanup) before the handler is called, instead of after it.",
+            "killed": true,
+            "requirement": "R10",
+            "reward": 0.8987341772151899,
+            "status": "graded"
+          },
+          {
+            "description": "The handler call is no longer wrapped in augment_usage_errors, so a UsageError raised by a handler without a ctx is shown without the usage/try-help lines.",
+            "killed": true,
+            "requirement": "R6",
+            "reward": 0.9746835443037974,
+            "status": "graded"
+          },
+          {
+            "description": "Exit and Abort raised by a callback are no longer excluded from dispatch, so an Exception handler intercepts ctx.exit()/ctx.abort().",
+            "killed": true,
+            "requirement": "R7",
+            "reward": 0.9367088607594937,
+            "status": "graded"
+          },
+          {
+            "description": "Validation accepts any BaseException subclass, so error_handler(KeyboardInterrupt) or error_handler(SystemExit) registers without raising TypeError.",
+            "killed": true,
+            "requirement": "R12",
+            "reward": 0.9746835443037974,
+            "status": "graded"
+          }
+        ]
+      },
+      "task_id": "click-command-error-handler",
+      "task_kind": "additive",
+      "title": "Add `Command.error_handler(*exc_types)` decorator to dispatch command callback exceptions to handlers along the context chain"
     }
   ],
-  "verify": {},
+  "verify": {
+    "covered": 11,
+    "jobs": [
+      "verify-20261206-164626"
+    ],
+    "ok": 11,
+    "total": 11
+  },
   "versions": {
     "claude_code": "2.1.337 (Claude Code)",
     "docker": "29.5.2",

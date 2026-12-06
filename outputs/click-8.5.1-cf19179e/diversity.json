@@ -987,8 +987,23 @@
     "tripwire_ok": true
   },
   "label_violations": [
+    "click-cf19179e-s42-b1: phase repeated",
+    "click-cf19179e-s43-b2: mechanism repeated",
+    "click-cf19179e-s43-b2: phase repeated"
+  ],
+  "label_violations_by_batch": {
+    "click-cf19179e-m1": [],
+    "click-cf19179e-s42-b1": [
+      "phase repeated"
+    ],
+    "click-cf19179e-s43-b2": [
+      "mechanism repeated",
+      "phase repeated"
+    ]
+  },
+  "passed_p0": false,
+  "set_level_repeats": [
     "mechanism repeated",
     "phase repeated"
-  ],
-  "passed_p0": false
+  ]
 }
