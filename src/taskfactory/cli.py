@@ -69,6 +69,19 @@ def cmd_harden(args):
     return harden_main.main(args)
 
 
+def cmd_report(args):
+    from .config import load_adapter
+    from .report import build
+    from .util import ROOT, read_json
+    from pathlib import Path
+    sets = [Path(args.set)] if args.set else sorted((ROOT / "outputs").glob("*/"))
+    sd = sets[0] if sets[0].is_absolute() else ROOT / sets[0]
+    runs = args.runs.split(",") if args.runs else sorted({r["run_id"] for r in read_json(sd / "shipped.json", [])})
+    rep = build(load_adapter(args.repo), sd, runs)
+    print(f"report: {len(rep['tasks'])} tasks, written {sd.name}/report.json, REPORT.md, evidence/index.html")
+    return 0
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="factory", description="Coding task factory")
     p.add_argument("--repo", default=None, help="adapter yaml (default: default_adapter in factory.yaml)")
@@ -115,6 +128,10 @@ def main(argv=None):
     s.add_argument("--mode", default="auto", choices=["auto", "record", "replay"])
     s.add_argument("--detach", action="store_true")
     s.set_defaults(fn=cmd_harden)
+    s = sub.add_parser("report", help="S11: report.json, REPORT.md and evidence/index.html for a task set")
+    s.add_argument("--set")
+    s.add_argument("--runs", help="comma-separated run ids (default: the runs in shipped.json)")
+    s.set_defaults(fn=cmd_report)
     args = p.parse_args(argv)
     if not args.repo:
         from .config import load_factory
