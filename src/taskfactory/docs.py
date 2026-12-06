@@ -11,8 +11,8 @@ import yaml
 
 from .util import ROOT, read_json
 
-DOCS = ["README.md", "docs/TECHNICAL.md", "docs/VIDEO_SCRIPT.md", "ops/VIDEO_BRIEF.md", "ops/PORTAL.md",
-        "docs/DATASET_CARD.md"]
+DOCS = [d for d in ["README.md", "docs/TECHNICAL.md", "docs/VIDEO_SCRIPT.md", "ops/VIDEO_BRIEF.md", "ops/PORTAL.md",
+        "docs/DATASET_CARD.md"] if (ROOT / d).exists()]
 NUM = re.compile(r"(?<![\w.\-/:#])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(%?)(?![\w\-/]|\.\d)")
 
 

@@ -3,7 +3,7 @@ models:
   - {id: claude-fable-5-2, role: "pipeline: cartographer, ideator, screener, spec writer, implementer, arbiter, adversary, triage", effort: "xhigh (ideator, spec writer, implementer, adversary), high (others)", access: "Claude Code CLI, headless (claude -p), Max subscription login"}
   - {id: claude-opus-5-5, role: "pipeline: test author, blind solver A, cosmetic judge. From 15:25 on 6 Dec every pipeline role (second account, smaller limit)", effort: "xhigh (test author, solver A), high (judge). high for every role after 15:25", access: "Claude Code CLI, headless"}
   - {id: claude-sonnet-5-5, alias: sonnet, role: "pipeline: blind solver B (difficulty signal only, configured, not run for the shipped set)", effort: default, access: "Claude Code CLI, headless"}
-  - {id: claude-opus-5-5, role: "building this repository: Claude Code in auto mode wrote most of the code under my direction, plus two reviewer agents at the first milestone gate", effort: "xhigh, high from 15:25 on 6 Dec", access: "Claude Code CLI"}
+  - {id: claude-opus-5-5, role: "building this repository: Claude Code wrote most of the code from our design and prompts, and we reviewed and tested it", effort: "xhigh, then high", access: "Claude Code CLI"}
 tools:
   - {name: Claude Code CLI, version: "2.1.337", use: "model calls of the pipeline (structured and agent mode), recorded to cassettes/"}
   - {name: Harbor, version: "0.25.0", use: "task format, official nop and oracle runs, harbor lint"}

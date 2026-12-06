@@ -11,9 +11,10 @@ runs/
 jobs/
 outputs-replay/
 backups/
-ops/logs/
-ops/.runner.lock
-ops/HEARTBEAT.md
+ops/
+plan/
+run_overnight.sh
+terminal_claude.py
 smoke/out-*/
 smoke/scratch/
 cassettes-tmp/

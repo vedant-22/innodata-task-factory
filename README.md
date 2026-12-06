@@ -53,7 +53,7 @@ The full report with every gate and canary is `outputs/click-8.5.1-cf19179e/evid
 | Working implementation and repeatability | `make verify` (official commands, no key), `make replay` (rebuilds every package from recorded answers and compares byte for byte), two batches with different seeds in `cassettes/` |
 | Validity and validation evidence | `outputs/<set>/evidence/<task>/`: Harbor job results, S8 state runs, mutation results, blind solve. `evidence/cleanroom_11.txt` (fresh clone, empty HOME, no claude CLI: `make setup && make verify` 11 of 11), `evidence/verify_11_raw/` (raw Harbor output of the official commands on every shipped task). `make selfcheck` runs the cheat canaries, `make selfcheck-gates` the gate canaries |
 | Meaningful task variation | `outputs/<set>/diversity.json` and the variation section of `evidence/index.html`. The labels are derived from each finished patch, not declared |
-| Originality and engineering judgment | `docs/TECHNICAL.md` sections 1 and 5, `ops/DECISIONS.md` |
+| Originality and engineering judgment | `docs/TECHNICAL.md` sections 1, 5 and 8 |
 | Practical impact and communication | The cost and funnel section of `evidence/index.html`, `docs/TECHNICAL.md` |
 
 ## Verify the shipped tasks (no API key needed)

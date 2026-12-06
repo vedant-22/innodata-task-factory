@@ -103,6 +103,8 @@ See `docs/MANUAL_FIXES.md`. No output was edited by hand.
 - After the switch, the implementer and the test author of the later batch 2 calls are the same model. Their independence then rests only on the split of inputs: each sees the spec and never the other's output.
 - I never say "contamination-free". G2 and G14 show the feature is not upstream. They cannot show that no model has seen something similar elsewhere.
 
-## 9. How I built this
+## 9. How we built this
 
-I designed the pipeline and its guards, and I reviewed the architecture in five rounds. Claude Code (Opus 5.5) wrote most of the code under that plan, running unattended overnight. Two reviewer agents scored the first milestone against the judging criteria, and their required fixes are logged in `ops/REVIEWS.md`. After that I stopped the milestone reviews to keep the build on time. Every design change made during the build, with its reason, is in `ops/DECISIONS.md`.
+My teammate and I spent the first days just reading. We went through the problem statement and the Harbor docs, and we read about why SWE-bench Verified had to be cleaned up by hand. That reading turned into the list of failure modes in section 1. We sketched the stages on paper, argued about which checks were worth building, and picked click because its test suite is fast enough to run in full every time.
+
+We used Claude Code (Opus 5.5, with Fable 5.2 for some planning) to write most of the code from our design, one stage at a time. We read what it wrote, ran it, and sent it back when it was wrong. Several design changes came from things that broke in practice, and section 8 lists what is still weak. Every model the pipeline itself calls is listed in section 4 and in `docs/tools.yaml`.

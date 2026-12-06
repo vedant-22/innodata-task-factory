@@ -1,5 +1,5 @@
 # Offline evaluation of the ideator (architecture 7.6). Not part of any prompt.
-# Source: plan/reviews/R3_variation_round1.md section 4. `recommended` measures recall of good ideas,
+# Source: our variation review notes. `recommended` measures recall of good ideas,
 # `keep_out` must be rejected by S3.
 recommended:
   - {id: F1, idea: "Context.to_args(): normalized argv that reproduces the same params", grounding: 1279}

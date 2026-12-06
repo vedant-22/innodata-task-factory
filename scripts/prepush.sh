@@ -21,7 +21,7 @@ dirty=$(git status --porcelain --untracked-files=no)
 # 5. unit tests and writing style
 uv run pytest -q -m "not docker" >/tmp/prepush_tests.log 2>&1 && ok "unit tests" || bad "unit tests (see /tmp/prepush_tests.log)"
 for f in README.md docs/TECHNICAL.md docs/VIDEO_SCRIPT.md; do
-  python3 plan/slop_scan.py "$f" >/dev/null 2>&1 && ok "style scan $f" || bad "style scan $f"
+  python3 scripts/style_scan.py "$f" >/dev/null 2>&1 && ok "style scan $f" || bad "style scan $f"
 done
 [ $fail -eq 0 ] && echo "prepush: all checks passed" || echo "prepush: fix the FAIL lines above"
 exit $fail
